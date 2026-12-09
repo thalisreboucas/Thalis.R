@@ -1,0 +1,5 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="spray"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+  <filter id="warp" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="turbulence" baseFrequency=".008 .026" numOctaves="2" seed="3" result="t"><animate attributeName="baseFrequency" dur="16s" values=".008 .026;.014 .04;.008 .026" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="t" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="marble" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .014" numOctaves="4" seed="11"><animate attributeName="baseFrequency" dur="30s" values=".006 .014;.008 .019;.006 .014" repeatCount="indefinite"/></feTurbulence><feComponentTransfer><feFuncR type="discrete" tableValues="0 1 0 0 1 0 1 1 0 1 0 0"/></feComponentTransfer><feColorMatrix type="matrix" values="0 0 0 0 .95  0 0 0 0 .95  0 0 0 0 .94  1 0 0 0 0"/></filter>
+</svg>

@@ -1,0 +1,4 @@
+name = "thr"
+license = "Proprietary"
+description = "Tema do site de Thalis Rebouças: moldura Zonar, pôsteres, WebGL, GSAP e Lenis."
+min_version = "0.120.0"

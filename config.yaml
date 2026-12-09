@@ -1,69 +1,36 @@
 baseURL: https://thalisreboucas.com.br/
 title: Thalis Rebouças
 languageCode: pt-br
-googleAnalytics: 'G-1KYRN03V60'
+theme: thr
+relativeURLs: true
+enableEmoji: false
 ignoreFiles:
   - \.Rmd$
   - \.Rmarkdown$
+  - \.rmd$
   - _cache$
   - \.knit\.md$
   - \.utf8\.md$
 markup:
   goldmark:
     renderer:
-      unsafe: yes
-
+      unsafe: true
+  highlight:
+    noClasses: false
 permalinks:
   post: /:year/:month/:day/:slug/
-
+services:
+  googleAnalytics:
+    ID: G-1KYRN03V60
+taxonomies:
+  tag: tags
+  category: categories
 params:
-  author: Thalis
-  favicon: images/favicon.ico
-  logo2: images/logo2.png
-  logo: images/logo.png
-  pg404: images/bg/16.jpg
-  plugins:
-     css:
-       - link: https://fonts.googleapis.com/css?family=Rubik:300,400,500,700,900&display=swap
-       - link: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css
-       - link: plugins/css/github.css
-       - link: plugins/css/reset.css
-       - link: plugins/css/plugins.css
-       - link: plugins/css/style.css
-       - link: plugins/css/table.css
-       - link: plugins/css/color.css
-     js:
-      - link: plugins/js/jquery.min.js
-      - link: plugins/js/plugins.js
-      - link: plugins/js/scripts.js
-      - link: //cdnjs.cloudflare.com/ajax/libs/validate.js/0.13.1/validate.min.js
-      - link: plugins/js/highlight.pack.js
-     MathJaxVersion: 2.7.5
-     highlightjsCDN: "//cdnjs.cloudflare.com/ajax/libs"
-     highlightjsLang:
-      - "r"
-      - "yaml"
-     highlightjsTheme: "github"
-     highlightjsVersion: 10.5.0 
-
-
-menu:
-       main:
-        - name: Home
-          url: /
-          weight: 1
-        - name: Sobre Mim
-          pre: '#'
-          url: sec2
-          weight: 2
-        - name: Resumo
-          pre: '#'
-          url: sec3
-          weight: 3
-        - name: Blog
-          url: post
-          weight: 4
-        - name: Contato
-          pre: '#'
-          url: sec6
-          weight: 5
+  author: Thalis Rebouças
+  description: Thalis Rebouças, estatístico e data hacker. Análise de dados, machine learning, dashboards e automação, com posts em R e Python.
+  email: thalisreboucasdeoliveira@gmail.com
+  location: Fortaleza, CE
+  linkedin: https://www.linkedin.com/in/thalisreboucas/
+  github: https://github.com/thalisreboucas
+  instagram: https://www.instagram.com/thalisreboucas/
+  cvpdf: /Thalis_Reboucas_CV_EN.pdf

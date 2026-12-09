@@ -1,0 +1,126 @@
+{{ define "tag" }}Currículo{{ end }}
+{{ define "main" }}
+<section class="ph cv-h">
+  <canvas class="topo" data-topo aria-hidden="true"></canvas>
+  <div class="ph-marq an" aria-hidden="true"><span>Power BI · DAX · Python · R · SQL · APIs REST · RPA · IA · Airflow · Docker · </span><span>Power BI · DAX · Python · R · SQL · APIs REST · RPA · IA · Airflow · Docker · </span></div>
+  <div class="ph-in">
+    <span class="lb k" data-rv><span class="br">08</span>&nbsp;Currículo</span>
+    <h1 class="cv-name an" data-rv><span>Thalis</span><span>Rebouças</span><span class="ol">de Oliveira</span></h1>
+    <p class="cv-role lb" data-rv>Estatístico · Desenvolvedor de Dados e BI · Power BI · Integrações com APIs · Automação e IA</p>
+    <div class="cv-links" data-rv>
+      <span class="pill" style="text-transform:none;letter-spacing:0">{{ .Site.Params.email }}</span>
+      <a class="pill" href="{{ .Site.Params.linkedin }}">LinkedIn ↗</a>
+      <a class="pill" href="{{ .Site.Params.github }}">GitHub ↗</a>
+      <span class="pill">Fortaleza, Ceará, Brasil</span>
+    </div>
+    <div class="cv-cta" data-rv><a class="btn" href="{{ .Site.Params.cvpdf | relURL }}">Baixar PDF em inglês ↗</a></div>
+  </div>
+  <div class="cv-kpis" data-rv>
+    <div><b class="an">7+</b><span class="lb">anos de experiência profissional</span></div>
+    <div><b class="an">C1</b><span class="lb">inglês avançado · EF SET 68/100</span></div>
+    <div><b class="an">2025</b><span class="lb">bacharel em Estatística · UFC</span></div>
+    <div><b class="an">2024</b><span class="lb">publicação científica</span></div>
+  </div>
+</section>
+
+<section class="cv-sec">
+  <div class="cv-lbl"><span class="lb k">01 · Resumo</span><h2 class="an">Resumo</h2></div>
+  <div class="cv-txt" data-rv>
+    <p class="cv-lead">Estatístico (bacharel pela Universidade Federal do Ceará) e profissional de dados full-stack com <b>7 anos de experiência</b> transformando dados de negócio e operação em dashboards, KPIs e ferramentas de apoio à decisão.</p>
+    <p>Construo soluções em Power BI de ponta a ponta: modelagem em esquema estrela, DAX, Power Query (M), segurança em nível de linha e distribuição por workspaces e apps. Também construo as integrações que alimentam esses painéis: consumo de APIs REST e bancos SQL, pipelines de ETL em Python e robôs de RPA que substituem exportações manuais.</p>
+    <p>Trabalhos recentes incluem conectar agentes de LLM a modelos semânticos do Power BI para consultá-los, auditá-los e mantê-los em linguagem natural. Costumo trabalhar direto com diretores e líderes de projeto para transformar necessidades de negócio em relatórios que as pessoas de fato usam.</p>
+  </div>
+</section>
+
+<section class="cv-sec">
+  <div class="cv-lbl"><span class="lb k">02 · Experiência</span><h2 class="an">Experiência</h2>
+    <div class="cv-dn"><span class="lb mut">Anos por empresa</span><div class="dnt" data-donut='[{"l":"PWR Gestão","v":"since:2023-09"},{"l":"GAUSS","v":31},{"l":"Liberdata","v":20}]' data-fmt="anos" data-unit="anos" data-title="Anos de experiência por empresa"></div></div>
+  </div>
+  <div class="cv-jobs">
+    <article class="job" data-rv>
+      <header><span class="an job-y">2023</span><div><h3>Analista de Dados (Pleno)</h3><span class="lb mut">PWR Gestão (Grupo PWR) · Tecnologia & Dados · Fortaleza · set/2023 – atual</span></div></header>
+      <ul>
+        <li>Estruturei do zero a área de Tecnologia & Dados da empresa.</li>
+        <li><b>Dashboards em Power BI</b> para decisões de clientes e internas:
+          <ul>
+            <li>Acompanhamento estratégico (estilo PMO): ETL em Python sobre a API REST do Trello que transforma quadros, cartões, checklists, membros e histórico em um esquema estrela (6 fatos e 4 dimensões), com status derivado, dias de atraso e conclusão de checklists.</li>
+            <li>Produção e comissões para uma confecção: modelo semântico com origem em SQL, KPIs diários de produção e cálculo de bônus semanal e mensal; atualização mais rápida filtrando já na consulta de origem.</li>
+            <li>Qualidade: taxa de defeitos, custo de refugo, retrabalho e ranking de fornecedores, normalizados por ordem de produção.</li>
+            <li>RH (headcount, turnover, faltas): migração de exportações manuais de Excel para ingestão via API REST, com paginação, chaves de API no cabeçalho e tratamento de campos conforme a LGPD.</li>
+          </ul></li>
+        <li><b>RPA e automação em Python:</b>
+          <ul>
+            <li>RPA web (Selenium) para um TMS (SSW): login headless, extração mensal de relatórios e arquivamento por período em pastas compartilhadas; credenciais em variáveis de ambiente, log completo e agendamento por scripts batch e Agendador de Tarefas do Windows.</li>
+            <li>RPA desktop para um ERP (Sagi) que emite NF-e a partir do faturamento: reconhecimento de imagem e OCR para os diálogos, cálculo de impostos por item, validação de regras de negócio, relatório de status em Excel e captura de tela em caso de falha.</li>
+          </ul></li>
+        <li><b>BI assistido por IA:</b> agentes de LLM conectados a modelos semânticos do Power BI via Model Context Protocol (MCP) para executar DAX, exportar TMDL, auditar medidas e editar modelos; escopo de um assistente de perguntas em linguagem natural com DAX somente leitura, identidade por usuário (RLS preservado) e conjunto de perguntas de teste.</li>
+        <li>Consultoria em governança e distribuição do Power BI: workspaces, apps com audiências, incorporação no Teams e SharePoint, licenciamento (Pro ou capacidade Fabric) e compartilhamento seguro de dados sensíveis.</li>
+        <li>Aplicações web SaaS e analíticas, incluindo uma ferramenta de otimização de rotas (OSRM, geocodificação, solver do caixeiro-viajante) implantável com Docker; projetos para grandes empresas, inclusive multinacionais, e otimização de processos financeiros e de vendas.</li>
+      </ul>
+    </article>
+    <article class="job" data-rv>
+      <header><span class="an job-y">2022</span><div><h3>Consultor de Negócios</h3><span class="lb mut">Liberdata Consultoria Empresarial · jan/2022 – set/2023</span></div></header>
+      <ul>
+        <li>Estruturei a área de Inteligência de Mercado e criei a área de Ciência de Dados.</li>
+        <li>Análises financeiras (DRE, fluxo de caixa), comerciais, logísticas, operacionais, de custos e de margens.</li>
+        <li>Dashboards em Power BI sobre bancos de dados relacionais e modelos de dados.</li>
+        <li>Projetos com Excel, Power BI e R.</li>
+      </ul>
+    </article>
+    <article class="job" data-rv>
+      <header><span class="an job-y">2019</span><div><h3>Presidente · Diretor de Projetos · Trainee</h3><span class="lb mut">GAUSS Empresa Júnior de Estatística (UFC) · jun/2019 – jan/2022</span></div></header>
+      <ul>
+        <li>Evoluí de trainee a diretor de projetos e presidente.</li>
+        <li>Gestão de equipes e de projetos de consultoria.</li>
+        <li>Análises exploratórias, inferenciais, preditivas e de correlação.</li>
+        <li>Relatórios, dashboards e análises de dados para pesquisas de mestrado e doutorado e para empresas.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="cv-sec">
+  <div class="cv-lbl"><span class="lb k">03 · Pesquisa e desenvolvimento</span><h2 class="an">Pesquisa</h2></div>
+  <div class="cv-grid2">
+    <div class="cv-card" data-rv><span class="lb mut">Marinha do Brasil</span><h3>CTecCFN e Hospital Naval Marcílio Dias</h3><p>Pesquisa aplicada na Marinha do Brasil, junto ao Centro Tecnológico do Corpo de Fuzileiros Navais e ao Hospital Naval Marcílio Dias, com métodos quantitativos em contexto de pesquisa e desenvolvimento.</p><span class="lb">Estatística · Ciência de dados · Tecnologia</span></div>
+    <div class="cv-card pp" data-rv><span class="lb">Publicação científica · 2024</span><h3>Revisão de escopo sobre direção veicular entre pessoas idosas</h3><p>Publicada na Revista Brasileira de Geriatria e Gerontologia.</p></div>
+  </div>
+</section>
+
+<section class="cv-sec">
+  <div class="cv-lbl"><span class="lb k">04 · Competências</span><h2 class="an">Competências</h2>
+    <div class="cv-dn"><span class="lb mut">Itens por área</span><div class="dnt" data-donut='[{"l":"Dashboards e BI","v":9},{"l":"Integração e APIs","v":6},{"l":"Automação e RPA","v":6},{"l":"Ciência de dados e ML","v":6},{"l":"IA e agentes","v":5},{"l":"Microsoft 365 e cloud","v":5},{"l":"Orquestração","v":3}]' data-unit="itens" data-title="Itens do currículo por área"></div></div>
+  </div>
+  <div class="cv-skills">
+    <div class="sk2" data-rv><h3>Dashboards e BI</h3><div class="chips"><span>Power BI Desktop e Service</span><span>DAX</span><span>Power Query (M)</span><span>Esquema estrela</span><span>Desenho de KPIs</span><span>RLS</span><span>Workspaces, apps e audiências</span><span>Atualização agendada e gateways</span><span>Shiny</span></div></div>
+    <div class="sk2" data-rv><h3>Integração de dados e APIs</h3><div class="chips"><span>APIs REST</span><span>JSON</span><span>SQL Server</span><span>Firebird via ODBC</span><span>ETL/ELT</span><span>Python (requests, pandas)</span></div></div>
+    <div class="sk2" data-rv><h3>IA e soluções estilo Copilot</h3><div class="chips"><span>Agentes de LLM + Power BI (MCP)</span><span>Perguntas em linguagem natural</span><span>Geração e validação de DAX</span><span>Engenharia de prompts</span><span>Avaliação de respostas de IA</span></div></div>
+    <div class="sk2" data-rv><h3>Microsoft 365 e cloud</h3><div class="chips"><span>Power BI no Teams e SharePoint</span><span>Microsoft Fabric</span><span>Azure</span><span>Azure Machine Learning</span><span>Google Cloud</span></div></div>
+    <div class="sk2" data-rv><h3>Automação e RPA</h3><div class="chips"><span>Python</span><span>Selenium</span><span>PyAutoGUI</span><span>OCR (Tesseract)</span><span>Agendador de Tarefas</span><span>Logs, retentativas e erros</span></div></div>
+    <div class="sk2" data-rv><h3>Ciência de dados e ML</h3><div class="chips"><span>scikit-learn</span><span>spaCy (NLP)</span><span>pandas</span><span>NumPy</span><span>Regressão, classificação e clusterização</span><span>Previsão e séries temporais</span></div></div>
+    <div class="sk2" data-rv><h3>Orquestração e DevOps</h3><div class="chips"><span>Apache Airflow</span><span>Prefect</span><span>Docker e contêineres</span></div></div>
+    <div class="sk2" data-rv><h3>Dados de projetos e PMO</h3><div class="chips"><span>API do Trello</span><span>Status e atrasos</span><span>Checklists e responsáveis</span><span>Histórico de atividades</span></div></div>
+  </div>
+</section>
+
+<section class="cv-sec">
+  <div class="cv-lbl"><span class="lb k">05 · Formação</span><h2 class="an">Formação e idiomas</h2></div>
+  <div class="cv-grid3">
+    <div class="cv-card" data-rv><span class="lb mut">2019 – 2025 · concluído</span><h3>Bacharelado em Estatística</h3><p>Universidade Federal do Ceará (UFC)</p></div>
+    <div class="cv-card" data-rv><span class="lb mut">Idiomas</span><h3>Português · nativo</h3><h3>Inglês · C1 avançado</h3><p>EF SET 68/100</p></div>
+    <div class="cv-card" data-rv><span class="lb mut">Certificações</span><ul class="cv-ul"><li>Google Cloud: Big Data &amp; Machine Learning</li><li>Google: Data Analytics</li><li>Azure Machine Learning</li><li>Machine Learning Pipelines</li><li>Microsoft Power BI for Data Science</li></ul></div>
+  </div>
+</section>
+
+<section class="cv-sec">
+  <div class="cv-lbl"><span class="lb k">06 · Stack</span><h2 class="an">Stack técnico</h2></div>
+  <div class="cv-stack mono" data-rv>
+    <div><b>CIÊNCIA DE DADOS E ESTATÍSTICA</b><span>Modelagem estatística · Machine learning · Regressão · Inferência · Previsão · Séries temporais · Clusterização · Análise preditiva · scikit-learn · spaCy</span></div>
+    <div><b>PROGRAMAÇÃO</b><span>Python · R · SQL · DAX · Power Query (M) · JavaScript · HTML · CSS</span></div>
+    <div><b>ENGENHARIA DE DADOS</b><span>ETL · Pipelines de dados · Apache Airflow · Prefect · Modelagem de dados · APIs REST · SQL · Automação · RPA</span></div>
+    <div><b>DEVOPS E INFRAESTRUTURA</b><span>Docker · Contêineres · Apache · Azure · Google Cloud</span></div>
+    <div><b>BI E DESENVOLVIMENTO</b><span>Power BI · Microsoft Fabric · Shiny · Dashboards · Visualização de dados · SaaS · Aplicações analíticas</span></div>
+  </div>
+</section>
+{{ partial "pfoot.html" . }}
+{{ end }}

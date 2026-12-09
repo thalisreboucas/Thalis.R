@@ -1,0 +1,52 @@
+{{ define "tag" }}{{ if eq .Kind "section" }}Blog{{ else }}{{ .Title }}{{ end }}{{ end }}
+{{ define "main" }}
+{{- $pages := .Pages.ByDate.Reverse -}}
+<section class="ph">
+  <canvas class="topo" data-topo aria-hidden="true"></canvas>
+  <div class="ph-marq an" aria-hidden="true"><span>R · Python · Estatística · Machine learning · Shiny · Webscraping · </span><span>R · Python · Estatística · Machine learning · Shiny · Webscraping · </span></div>
+  <div class="ph-in">
+    <span class="lb k" data-rv><span class="br">07</span>&nbsp;{{ if eq .Kind "section" }}Blog · R e Python{{ else }}Tag · {{ .Title }}{{ end }}</span>
+    <div class="echo an ph-t" data-rv><span class="ol">{{ if eq .Kind "section" }}Blog{{ else }}{{ .Title }}{{ end }}</span><span class="grg">{{ if eq .Kind "section" }}Blog{{ else }}{{ .Title }}{{ end }}</span><span class="ol">{{ if eq .Kind "section" }}Blog{{ else }}{{ .Title }}{{ end }}</span></div>
+    <p class="ph-d" data-rv>Um pouco do que estudo de estatística e machine learning, publicado com R e Python.</p>
+  </div>
+  <div class="ph-side" aria-hidden="true">
+    <div class="ph-mbl"><svg class="marble" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#marble)"/></svg><span class="lb">MMXXVI</span></div>
+    <div class="ph-col">
+    <svg class="badge" viewBox="0 0 200 200"><defs><path id="bcirc2" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#bcirc2" textLength="486" lengthAdjust="spacing">BLOG ® — R — PYTHON — ESTATÍSTICA — DADOS — </textPath></text><circle cx="100" cy="100" r="22"/><path d="M100 90v20M90 100h20"/></svg>
+    <div class="rlab"><b>R</b><span>Posts em R<br>blogdown · knitr</span></div>
+    <div class="rlab"><b>Py</b><span>Posts em Python<br>via reticulate</span></div>
+    </div>
+  </div>
+</section>
+<section class="plab">
+  <div class="plab-h" data-rv><span class="lb k"><span class="br">✱</span>&nbsp;Laboratório</span><h2 class="an">Distribuições<br><span class="ol">e modelos</span></h2><p>As curvas e os modelos que mais aparecem nos posts: densidades e massas de probabilidade, regressão linear, regressão logística e séries temporais, sobre dados simulados.</p></div>
+  <div class="plab-c" data-rv><div class="chart" data-chart="dist"></div></div>
+  <div class="plab-c" data-rv><div class="chart sc" data-chart="scatter" title="Clique para trocar o conjunto de dados"></div></div>
+</section>
+<section class="pbar" data-filter>
+  <button class="pill" aria-pressed="true" data-f="*">Todos</button><span class="chev">▶▶</span>
+  <button class="pill" aria-pressed="false" data-f="power bi">Power BI</button><span class="chev">▶▶</span>
+  <button class="pill" aria-pressed="false" data-f="r">R</button><span class="chev">▶▶</span>
+  <button class="pill" aria-pressed="false" data-f="python">Python</button><span class="chev">▶▶</span>
+  <button class="pill" aria-pressed="false" data-f="machine learning">Machine learning</button><span class="chev">▶▶</span>
+  <button class="pill" aria-pressed="false" data-f="shiny">Shiny</button>
+  <span class="mono pcount"><b data-count>{{ len $pages }}</b> / {{ len $pages }} posts</span>
+</section>
+<section class="pcards">
+  {{- range $i, $p := $pages }}
+  {{- $tags := apply (default (slice) $p.Params.tags) "lower" "." }}
+  <a class="pcard proj" href="{{ $p.RelPermalink }}" data-tags="|{{ delimit $tags "|" }}|" data-rv>
+    <div class="ht">{{ with $p.Params.image }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ else }}<svg class="marble" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" filter="url(#marble)"/></svg>{{ end }}<i class="duo"></i></div>
+    <span class="an ix ol">{{ printf "%02d" (add $i 1) }}</span>
+    <div class="pc-b">
+      <span class="lb mut">{{ $p.Date.Format "02.01.2006" }} · {{ $p.ReadingTime }} min</span>
+      <h2 class="an">{{ $p.Title }}</h2>
+      {{ with $p.Description }}{{ if ne . "AL.EM" }}<p>{{ . }}</p>{{ end }}{{ end }}
+      <div class="pc-tags">{{ range $p.Params.tags }}<span>{{ . }}</span>{{ end }}</div>
+      <span class="lb">Ler post ↗</span>
+    </div>
+  </a>
+  {{- end }}
+</section>
+{{ partial "pfoot.html" . }}
+{{ end }}

@@ -1,0 +1,46 @@
+---
+title: "R e Python no mesmo post"
+author: "Thalis Rebouças"
+date: 2026-12-05
+slug: r-e-python
+description: "Modelo de post com chunks em R e em Python, rodando juntos via reticulate."
+tags: ["r", "python"]
+categories: ["tutorial"]
+draft: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.width = 8, fig.height = 4.5)
+library(reticulate)
+# use_python("C:/caminho/para/python.exe")   # se precisar apontar o Python
+```
+
+Este post é o modelo para publicar trabalhos usando R e Python juntos. O blogdown renderiza o `.Rmd`, o `reticulate` executa os chunks de Python e os objetos passam de uma linguagem para a outra.
+
+## Dados em R
+
+```{r}
+dados <- data.frame(x = 1:50)
+dados$y <- 2 + 0.8 * dados$x + rnorm(50, sd = 4)
+modelo <- lm(y ~ x, data = dados)
+summary(modelo)$coefficients
+```
+
+## Os mesmos dados em Python
+
+```{python}
+import numpy as np
+df = r.dados                      # objeto do R dentro do Python
+b1, b0 = np.polyfit(df["x"], df["y"], 1)
+print(f"intercepto = {b0:.2f}, inclinação = {b1:.2f}")
+```
+
+## De volta ao R
+
+```{r}
+py$b1    # objeto do Python dentro do R
+plot(dados$x, dados$y, pch = 19, col = "grey30", xlab = "x", ylab = "y")
+abline(modelo, col = "#D2652F", lwd = 2)
+```
+
+A equação estimada é $\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$.

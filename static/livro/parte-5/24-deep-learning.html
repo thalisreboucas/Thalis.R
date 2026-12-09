@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>24&nbsp; Deep learning – Estatística Resumida.</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../parte-5/25-linguagem.html" rel="next">
+<link href="../parte-5/23-arvores-ensembles.html" rel="prev">
+<link href="../assets/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3236d8b9530235c9ed1bcbc1ee32af73.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-24f0c5a30176479e97ed7092a591241b.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-92d7ba6393248f8134858cc9f6cd3593.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f29183d33461725d74a3e4ee704027e9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,900;1,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080808">
+<meta name="claude:search" content="Livro online de estatística aplicada em português, da estatística descritiva à regressão, MLG, séries temporais e sobrevivência. O leitor navega por 17 capítulos com fórmulas, código em R, gráficos e exercícios com respostas. Visual editorial em preto, com tipografia Montserrat pesada e acento laranja discreto. Também conhecido como apostila, e-book ou manual de estatística com R.">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../parte-5/22-fundamentos-ml.html">Aprendizado de máquina e IA</a></li><li class="breadcrumb-item"><a href="../parte-5/24-deep-learning.html"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Deep learning</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../assets/thr-letras-branco.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Estatística Resumida.</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/thalisreboucas/Estatistica_Resumida_Book" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Procurar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefácio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fundamentos</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-1/01-introducao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Dados, variáveis e estudos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-1/02-probabilidade.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Probabilidade e distribuições</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-1/03-descritiva.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Estatística descritiva</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-1/04-visualizacao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualização de dados</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Inferência</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/05-amostragem-estimacao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Amostragem e estimação</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/06-testes-hipoteses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Testes de hipóteses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/07-testes-parametricos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Testes paramétricos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/08-dados-categoricos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados categóricos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/09-nao-parametricos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Testes não paramétricos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/10-correlacao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Correlação</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/11-anova.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">ANOVA e comparações múltiplas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/12-poder-tamanho-amostral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Poder e tamanho de amostra</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Modelagem</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-3/13-regressao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Regressão linear</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-3/14-mlg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Modelos lineares generalizados</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-3/15-multivariada.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Análise multivariada</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-3/16-series-temporais.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Séries temporais</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-3/17-sobrevivencia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Análise de sobrevivência</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Inferência avançada</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-4/18-bayes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Inferência bayesiana e MCMC</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-4/19-causal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Inferência causal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-4/20-mistos-gam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Modelos mistos e modelos aditivos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-4/21-alta-dimensao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Alta dimensão e regularização</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Aprendizado de máquina e IA</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-5/22-fundamentos-ml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Fundamentos de aprendizado de máquina</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-5/23-arvores-ensembles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Árvores, florestas, boosting e SVM</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-5/24-deep-learning.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Deep learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-5/25-linguagem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Linguagem: tokens, n-gramas e embeddings</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-5/26-transformers-llm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Transformers e grandes modelos de linguagem</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referências</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../apendices/a-formulario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formulário</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../apendices/b-qual-teste.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Qual teste usar</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../apendices/c-respostas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Respostas dos exercícios</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta seção</h2>
+   
+  <ul>
+  <li><a href="#de-neurônio-a-rede-profunda" id="toc-de-neurônio-a-rede-profunda" class="nav-link active" data-scroll-target="#de-neurônio-a-rede-profunda"><span class="header-section-number">24.1</span> De neurônio a rede profunda</a>
+  <ul class="collapse">
+  <li><a href="#saída-e-perda" id="toc-saída-e-perda" class="nav-link" data-scroll-target="#saída-e-perda">Saída e perda</a></li>
+  </ul></li>
+  <li><a href="#otimização" id="toc-otimização" class="nav-link" data-scroll-target="#otimização"><span class="header-section-number">24.2</span> Otimização</a>
+  <ul class="collapse">
+  <li><a href="#gradiente-descendente-estocástico" id="toc-gradiente-descendente-estocástico" class="nav-link" data-scroll-target="#gradiente-descendente-estocástico">Gradiente descendente estocástico</a></li>
+  <li><a href="#momento-e-adam" id="toc-momento-e-adam" class="nav-link" data-scroll-target="#momento-e-adam">Momento e Adam</a></li>
+  <li><a href="#inicialização" id="toc-inicialização" class="nav-link" data-scroll-target="#inicialização">Inicialização</a></li>
+  </ul></li>
+  <li><a href="#uma-rede-escrita-do-zero" id="toc-uma-rede-escrita-do-zero" class="nav-link" data-scroll-target="#uma-rede-escrita-do-zero"><span class="header-section-number">24.3</span> Uma rede escrita do zero</a></li>
+  <li><a href="#regularização-em-redes" id="toc-regularização-em-redes" class="nav-link" data-scroll-target="#regularização-em-redes"><span class="header-section-number">24.4</span> Regularização em redes</a></li>
+  <li><a href="#arquiteturas" id="toc-arquiteturas" class="nav-link" data-scroll-target="#arquiteturas"><span class="header-section-number">24.5</span> Arquiteturas</a>
+  <ul class="collapse">
+  <li><a href="#redes-convolucionais-cnn" id="toc-redes-convolucionais-cnn" class="nav-link" data-scroll-target="#redes-convolucionais-cnn">Redes convolucionais (CNN)</a></li>
+  <li><a href="#redes-recorrentes-rnn-lstm" id="toc-redes-recorrentes-rnn-lstm" class="nav-link" data-scroll-target="#redes-recorrentes-rnn-lstm">Redes recorrentes (RNN, LSTM)</a></li>
+  <li><a href="#autoencoders-e-modelos-generativos" id="toc-autoencoders-e-modelos-generativos" class="nav-link" data-scroll-target="#autoencoders-e-modelos-generativos">Autoencoders e modelos generativos</a></li>
+  </ul></li>
+  <li><a href="#deep-learning-e-estatística" id="toc-deep-learning-e-estatística" class="nav-link" data-scroll-target="#deep-learning-e-estatística"><span class="header-section-number">24.6</span> Deep learning e estatística</a></li>
+  <li><a href="#exercícios" id="toc-exercícios" class="nav-link" data-scroll-target="#exercícios">Exercícios</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/thalisreboucas/Estatistica_Resumida_Book/edit/main/parte-5/24-deep-learning.qmd" class="toc-action"><i class="bi bi-github"></i>Editar essa página</a></li><li><a href="https://github.com/thalisreboucas/Estatistica_Resumida_Book/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../parte-5/22-fundamentos-ml.html">Aprendizado de máquina e IA</a></li><li class="breadcrumb-item"><a href="../parte-5/24-deep-learning.html"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Deep learning</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-deep" class="quarto-section-identifier"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Deep learning</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="thr-lead">
+<p>Uma rede profunda é uma composição de funções simples, ajustada por gradiente. <strong>O que muda com a profundidade é a capacidade de aprender a representação, não só a previsão.</strong></p>
+</div>
+<section id="de-neurônio-a-rede-profunda" class="level2" data-number="24.1">
+<h2 data-number="24.1" class="anchored" data-anchor-id="de-neurônio-a-rede-profunda"><span class="header-section-number">24.1</span> De neurônio a rede profunda</h2>
+<p>O <a href="../parte-3/15-multivariada.html" class="quarto-xref"><span>Capítulo 15</span></a> apresentou o neurônio e o perceptron multicamadas. Uma rede com <span class="math inline">L</span> camadas é a composição</p>
+<p><span id="eq-rede"><span class="math display">
+f(\mathbf{x}) = f_L \circ f_{L-1} \circ \dots \circ f_1(\mathbf{x}), \qquad
+\mathbf{h}^{(\ell)} = \phi\!\left(\mathbf{W}^{(\ell)}\mathbf{h}^{(\ell-1)} + \mathbf{b}^{(\ell)}\right),\ \ \mathbf{h}^{(0)} = \mathbf{x}.
+\tag{24.1}</span></span></p>
+<p>Cada camada transforma a representação anterior. As primeiras camadas de uma rede de visão aprendem bordas; as intermediárias, texturas e partes; as finais, objetos. Esse <strong>aprendizado de representação</strong> é o que distingue o deep learning dos métodos com variáveis construídas à mão.</p>
+<section id="saída-e-perda" class="level3">
+<h3 class="anchored" data-anchor-id="saída-e-perda">Saída e perda</h3>
+<div id="tbl-perdas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-perdas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;24.1: Saídas, perdas e verossimilhanças
+</figcaption>
+<div aria-describedby="tbl-perdas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tarefa</th>
+<th>Ativação de saída</th>
+<th>Perda</th>
+<th>Equivalente estatístico</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Regressão</td>
+<td>identidade</td>
+<td>erro quadrático</td>
+<td>MV normal</td>
+</tr>
+<tr class="even">
+<td>Binária</td>
+<td>sigmoide</td>
+<td>entropia cruzada binária</td>
+<td>MV Bernoulli (logística)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">K</span> classes</td>
+<td>softmax</td>
+<td>entropia cruzada</td>
+<td>MV multinomial</td>
+</tr>
+<tr class="even">
+<td>Contagem</td>
+<td>exponencial</td>
+<td>deviance de Poisson</td>
+<td>MV Poisson</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A <strong>softmax</strong> transforma escores <span class="math inline">z_1, \dots, z_K</span> em probabilidades, e a entropia cruzada é a log-verossimilhança negativa:</p>
+<p><span id="eq-softmax"><span class="math display">
+\mathrm{softmax}(\mathbf{z})_k = \frac{e^{z_k}}{\sum_{j=1}^{K} e^{z_j}}, \qquad
+L = -\sum_{k=1}^{K} y_k \log \hat{p}_k.
+\tag{24.2}</span></span></p>
+<p>O gradiente da perda em relação aos escores tem a forma simples <span class="math inline">\partial L/\partial \mathbf{z} = \hat{\mathbf{p}} - \mathbf{y}</span>, a mesma da regressão logística.</p>
+</section>
+</section>
+<section id="otimização" class="level2" data-number="24.2">
+<h2 data-number="24.2" class="anchored" data-anchor-id="otimização"><span class="header-section-number">24.2</span> Otimização</h2>
+<section id="gradiente-descendente-estocástico" class="level3">
+<h3 class="anchored" data-anchor-id="gradiente-descendente-estocástico">Gradiente descendente estocástico</h3>
+<p>Com milhões de observações, calcular o gradiente na base inteira a cada passo é caro. O <strong>SGD</strong> usa um <strong>minilote</strong> <span class="math inline">\mathcal{B}</span> de exemplos sorteados:</p>
+<p><span id="eq-sgd"><span class="math display">
+\boldsymbol\theta_{t+1} = \boldsymbol\theta_t - \eta\,\frac{1}{|\mathcal{B}|}\sum_{i \in \mathcal{B}}\nabla_{\boldsymbol\theta} L_i(\boldsymbol\theta_t).
+\tag{24.3}</span></span></p>
+<p>O ruído do minilote ajuda a escapar de regiões ruins e funciona como regularização implícita.</p>
+</section>
+<section id="momento-e-adam" class="level3">
+<h3 class="anchored" data-anchor-id="momento-e-adam">Momento e Adam</h3>
+<p>O <strong>Adam</strong> (Kingma e Ba, 2015) mantém médias móveis do gradiente (<span class="math inline">\mathbf{m}</span>) e do seu quadrado (<span class="math inline">\mathbf{v}</span>), dando a cada parâmetro sua própria taxa de aprendizado:</p>
+<p><span id="eq-adam"><span class="math display">
+\begin{aligned}
+\mathbf{m}_t &amp;= \beta_1\mathbf{m}_{t-1} + (1-\beta_1)\mathbf{g}_t, &amp;
+\mathbf{v}_t &amp;= \beta_2\mathbf{v}_{t-1} + (1-\beta_2)\mathbf{g}_t^2,\\
+\hat{\mathbf{m}}_t &amp;= \frac{\mathbf{m}_t}{1-\beta_1^t}, \quad \hat{\mathbf{v}}_t = \frac{\mathbf{v}_t}{1-\beta_2^t}, &amp;
+\boldsymbol\theta_t &amp;= \boldsymbol\theta_{t-1} - \eta\,\frac{\hat{\mathbf{m}}_t}{\sqrt{\hat{\mathbf{v}}_t} + \epsilon}.
+\end{aligned}
+\tag{24.4}</span></span></p>
+<p>Valores padrão: <span class="math inline">\beta_1 = 0{,}9</span>, <span class="math inline">\beta_2 = 0{,}999</span>, <span class="math inline">\epsilon = 10^{-8}</span>. A variante <strong>AdamW</strong> aplica o decaimento de pesos separado do gradiente e é a usada no treino de transformers.</p>
+</section>
+<section id="inicialização" class="level3">
+<h3 class="anchored" data-anchor-id="inicialização">Inicialização</h3>
+<p>Pesos todos iguais fazem todos os neurônios aprenderem a mesma coisa. Pesos grandes demais ou pequenos demais fazem o sinal explodir ou sumir ao atravessar as camadas. As regras de <strong>Xavier/Glorot</strong> (para tanh) e <strong>He</strong> (para ReLU, <span class="math inline">\mathrm{Var}(W) = 2/n_{\text{entrada}}</span>) mantêm a variância estável entre camadas.</p>
+</section>
+</section>
+<section id="uma-rede-escrita-do-zero" class="level2" data-number="24.3">
+<h2 data-number="24.3" class="anchored" data-anchor-id="uma-rede-escrita-do-zero"><span class="header-section-number">24.3</span> Uma rede escrita do zero</h2>
+<p>Classificar três espirais entrelaçadas, que nenhum modelo linear separa. A rede tem duas camadas ocultas com ReLU, saída softmax, inicialização de He e otimizador Adam com minilotes, tudo em R base.</p>
+<div class="cell" data-layout-align="left">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>gerar_espirais <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">n_por =</span> <span class="dv">200</span>, <span class="at">K =</span> <span class="dv">3</span>) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>(<span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>K, <span class="cf">function</span>(k) {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    r <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.05</span>, <span class="dv">1</span>, <span class="at">length.out =</span> n_por)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    a <span class="ot">&lt;-</span> <span class="fu">seq</span>((k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="dv">4</span>, k <span class="sc">*</span> <span class="dv">4</span>, <span class="at">length.out =</span> n_por) <span class="sc">+</span> <span class="fu">rnorm</span>(n_por, <span class="at">sd =</span> <span class="fl">0.2</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">x1 =</span> r <span class="sc">*</span> <span class="fu">sin</span>(a), <span class="at">x2 =</span> r <span class="sc">*</span> <span class="fu">cos</span>(a), <span class="at">classe =</span> k)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  }))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>esp <span class="ot">&lt;-</span> <span class="fu">gerar_espirais</span>()</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(esp[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]); Y <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="dv">3</span>)[esp<span class="sc">$</span>classe, ]       <span class="co"># one-hot</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell" data-layout-align="left">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>relu <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="fu">pmax</span>(z, <span class="dv">0</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>softmax <span class="ot">&lt;-</span> <span class="cf">function</span>(Z) { E <span class="ot">&lt;-</span> <span class="fu">exp</span>(Z <span class="sc">-</span> <span class="fu">apply</span>(Z, <span class="dv">1</span>, max)); E <span class="sc">/</span> <span class="fu">rowSums</span>(E) }</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>he <span class="ot">&lt;-</span> <span class="cf">function</span>(n_in, n_out) <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n_in <span class="sc">*</span> n_out, <span class="at">sd =</span> <span class="fu">sqrt</span>(<span class="dv">2</span> <span class="sc">/</span> n_in)), n_in, n_out)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>params <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">W1 =</span> <span class="fu">he</span>(<span class="dv">2</span>, <span class="dv">64</span>), <span class="at">b1 =</span> <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">64</span>), <span class="at">W2 =</span> <span class="fu">he</span>(<span class="dv">64</span>, <span class="dv">64</span>), <span class="at">b2 =</span> <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">64</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>               <span class="at">W3 =</span> <span class="fu">he</span>(<span class="dv">64</span>, <span class="dv">3</span>), <span class="at">b3 =</span> <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">3</span>))</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>adam_m <span class="ot">&lt;-</span> <span class="fu">lapply</span>(params, \(p) p <span class="sc">*</span> <span class="dv">0</span>); adam_v <span class="ot">&lt;-</span> adam_m</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>forward <span class="ot">&lt;-</span> <span class="cf">function</span>(p, X) {</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  Z1 <span class="ot">&lt;-</span> <span class="fu">sweep</span>(X <span class="sc">%*%</span> p<span class="sc">$</span>W1, <span class="dv">2</span>, p<span class="sc">$</span>b1, <span class="st">"+"</span>);  H1 <span class="ot">&lt;-</span> <span class="fu">relu</span>(Z1)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  Z2 <span class="ot">&lt;-</span> <span class="fu">sweep</span>(H1 <span class="sc">%*%</span> p<span class="sc">$</span>W2, <span class="dv">2</span>, p<span class="sc">$</span>b2, <span class="st">"+"</span>); H2 <span class="ot">&lt;-</span> <span class="fu">relu</span>(Z2)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  P  <span class="ot">&lt;-</span> <span class="fu">softmax</span>(<span class="fu">sweep</span>(H2 <span class="sc">%*%</span> p<span class="sc">$</span>W3, <span class="dv">2</span>, p<span class="sc">$</span>b3, <span class="st">"+"</span>))</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">Z1 =</span> Z1, <span class="at">H1 =</span> H1, <span class="at">Z2 =</span> Z2, <span class="at">H2 =</span> H2, <span class="at">P =</span> P)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>backward <span class="ot">&lt;-</span> <span class="cf">function</span>(p, X, Y, f, <span class="at">lambda =</span> <span class="fl">1e-4</span>) {</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(X)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  dZ3 <span class="ot">&lt;-</span> (f<span class="sc">$</span>P <span class="sc">-</span> Y) <span class="sc">/</span> n                                   <span class="co"># softmax + entropia cruzada</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">W3 =</span> <span class="fu">t</span>(f<span class="sc">$</span>H2) <span class="sc">%*%</span> dZ3 <span class="sc">+</span> lambda <span class="sc">*</span> p<span class="sc">$</span>W3, <span class="at">b3 =</span> <span class="fu">colSums</span>(dZ3))</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  dZ2 <span class="ot">&lt;-</span> (dZ3 <span class="sc">%*%</span> <span class="fu">t</span>(p<span class="sc">$</span>W3)) <span class="sc">*</span> (f<span class="sc">$</span>Z2 <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  g<span class="sc">$</span>W2 <span class="ot">&lt;-</span> <span class="fu">t</span>(f<span class="sc">$</span>H1) <span class="sc">%*%</span> dZ2 <span class="sc">+</span> lambda <span class="sc">*</span> p<span class="sc">$</span>W2; g<span class="sc">$</span>b2 <span class="ot">&lt;-</span> <span class="fu">colSums</span>(dZ2)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  dZ1 <span class="ot">&lt;-</span> (dZ2 <span class="sc">%*%</span> <span class="fu">t</span>(p<span class="sc">$</span>W2)) <span class="sc">*</span> (f<span class="sc">$</span>Z1 <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  g<span class="sc">$</span>W1 <span class="ot">&lt;-</span> <span class="fu">t</span>(X) <span class="sc">%*%</span> dZ1 <span class="sc">+</span> lambda <span class="sc">*</span> p<span class="sc">$</span>W1;  g<span class="sc">$</span>b1 <span class="ot">&lt;-</span> <span class="fu">colSums</span>(dZ1)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  g[<span class="fu">names</span>(p)]</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>eta <span class="ot">&lt;-</span> <span class="fl">0.01</span>; beta1 <span class="ot">&lt;-</span> <span class="fl">0.9</span>; beta2 <span class="ot">&lt;-</span> <span class="fl">0.999</span>; passo <span class="ot">&lt;-</span> <span class="dv">0</span>; perdas <span class="ot">&lt;-</span> <span class="fu">c</span>()</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (epoca <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">300</span>) {</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  ordem <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">nrow</span>(X))</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (lote <span class="cf">in</span> <span class="fu">split</span>(ordem, <span class="fu">ceiling</span>(<span class="fu">seq_along</span>(ordem) <span class="sc">/</span> <span class="dv">64</span>))) {</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    passo <span class="ot">&lt;-</span> passo <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    f <span class="ot">&lt;-</span> <span class="fu">forward</span>(params, X[lote, , <span class="at">drop =</span> <span class="cn">FALSE</span>])</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    g <span class="ot">&lt;-</span> <span class="fu">backward</span>(params, X[lote, , <span class="at">drop =</span> <span class="cn">FALSE</span>], Y[lote, , <span class="at">drop =</span> <span class="cn">FALSE</span>], f)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (nm <span class="cf">in</span> <span class="fu">names</span>(params)) {</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>      adam_m[[nm]] <span class="ot">&lt;-</span> beta1 <span class="sc">*</span> adam_m[[nm]] <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> beta1) <span class="sc">*</span> g[[nm]]</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>      adam_v[[nm]] <span class="ot">&lt;-</span> beta2 <span class="sc">*</span> adam_v[[nm]] <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> beta2) <span class="sc">*</span> g[[nm]]<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>      params[[nm]] <span class="ot">&lt;-</span> params[[nm]] <span class="sc">-</span> eta <span class="sc">*</span> (adam_m[[nm]] <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> beta1<span class="sc">^</span>passo)) <span class="sc">/</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        (<span class="fu">sqrt</span>(adam_v[[nm]] <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> beta2<span class="sc">^</span>passo)) <span class="sc">+</span> <span class="fl">1e-8</span>)</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  P <span class="ot">&lt;-</span> <span class="fu">forward</span>(params, X)<span class="sc">$</span>P</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>  perdas[epoca] <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">mean</span>(<span class="fu">rowSums</span>(Y <span class="sc">*</span> <span class="fu">log</span>(P <span class="sc">+</span> <span class="fl">1e-12</span>)))</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">perda_final =</span> <span class="fu">tail</span>(perdas, <span class="dv">1</span>), <span class="at">acuracia =</span> <span class="fu">mean</span>(<span class="fu">max.col</span>(P) <span class="sc">==</span> esp<span class="sc">$</span>classe))</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; perda_final    acuracia </span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   0,0012728   1,0000000</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell" data-layout-align="left">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>grade <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">x1 =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.1</span>, <span class="fl">1.1</span>, <span class="at">length.out =</span> <span class="dv">160</span>), <span class="at">x2 =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.1</span>, <span class="fl">1.1</span>, <span class="at">length.out =</span> <span class="dv">160</span>))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>grade<span class="sc">$</span>classe <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">max.col</span>(<span class="fu">forward</span>(params, <span class="fu">as.matrix</span>(grade))<span class="sc">$</span>P))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_raster</span>(<span class="at">data =</span> grade, <span class="fu">aes</span>(x1, x2, <span class="at">fill =</span> classe), <span class="at">alpha =</span> <span class="fl">0.55</span>) <span class="sc">+</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> esp, <span class="fu">aes</span>(x1, x2, <span class="at">colour =</span> <span class="fu">factor</span>(classe)), <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#262626"</span>, <span class="st">"#141414"</span>, <span class="st">"#3A3A3A"</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(thr<span class="sc">$</span>branco, thr<span class="sc">$</span>cinza, thr<span class="sc">$</span>cinza_claro), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_equal</span>() <span class="sc">+</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"A rede desenrola as espirais."</span>, <span class="at">x =</span> <span class="fu">expression</span>(x[<span class="dv">1</span>]), <span class="at">y =</span> <span class="fu">expression</span>(x[<span class="dv">2</span>]))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div id="fig-espirais" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-espirais-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="24-deep-learning_files/figure-html/fig-espirais-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;24.1: Fronteiras de decisão aprendidas pela rede nas três espirais"><img src="24-deep-learning_files/figure-html/fig-espirais-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" width="1200"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-espirais-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;24.1: Fronteiras de decisão aprendidas pela rede nas três espirais
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="regularização-em-redes" class="level2" data-number="24.4">
+<h2 data-number="24.4" class="anchored" data-anchor-id="regularização-em-redes"><span class="header-section-number">24.4</span> Regularização em redes</h2>
+<p>Redes têm muito mais parâmetros que observações. O que evita o sobreajuste:</p>
+<ul>
+<li><strong>Decaimento de pesos</strong> (<span class="math inline">L_2</span>): o termo <code>lambda * W</code> do código acima.</li>
+<li><strong>Dropout</strong>: no treino, zera aleatoriamente uma fração <span class="math inline">p</span> dos neurônios a cada passo; equivale a treinar um conjunto enorme de sub-redes.</li>
+<li><strong>Parada antecipada</strong>: interrompe o treino quando o erro de validação para de cair.</li>
+<li><strong>Normalização</strong> em lote (<em>batch norm</em>) ou em camada (<em>layer norm</em>): padroniza as ativações e estabiliza o treino. A layer norm é a usada nos transformers.</li>
+<li><strong>Aumento de dados</strong>: rotações, cortes e ruído em imagens; paráfrases em texto.</li>
+</ul>
+</section>
+<section id="arquiteturas" class="level2" data-number="24.5">
+<h2 data-number="24.5" class="anchored" data-anchor-id="arquiteturas"><span class="header-section-number">24.5</span> Arquiteturas</h2>
+<section id="redes-convolucionais-cnn" class="level3">
+<h3 class="anchored" data-anchor-id="redes-convolucionais-cnn">Redes convolucionais (CNN)</h3>
+<p>Para imagens, uma camada densa ligaria cada pixel a cada neurônio. A <strong>convolução</strong> aplica o mesmo filtro pequeno (por exemplo, 3×3) em todas as posições, explorando duas propriedades das imagens: <strong>localidade</strong> e <strong>invariância à translação</strong>:</p>
+<p><span id="eq-convolucao"><span class="math display">
+(\mathbf{I} * \mathbf{K})_{ij} = \sum_{u}\sum_{v} I_{i+u,\,j+v}\,K_{uv}.
+\tag{24.5}</span></span></p>
+<p>Camadas de <strong>pooling</strong> reduzem a resolução. Empilhando convoluções, a rede aprende filtros cada vez mais abstratos.</p>
+<div class="cell" data-layout-align="left">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>conv2d <span class="ot">&lt;-</span> <span class="cf">function</span>(I, K) {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="fu">nrow</span>(K); out <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, <span class="fu">nrow</span>(I) <span class="sc">-</span> k <span class="sc">+</span> <span class="dv">1</span>, <span class="fu">ncol</span>(I) <span class="sc">-</span> k <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(out))) <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">ncol</span>(out)))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    out[i, j] <span class="ot">&lt;-</span> <span class="fu">sum</span>(I[i<span class="sc">:</span>(i <span class="sc">+</span> k <span class="sc">-</span> <span class="dv">1</span>), j<span class="sc">:</span>(j <span class="sc">+</span> k <span class="sc">-</span> <span class="dv">1</span>)] <span class="sc">*</span> K)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  out</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>img <span class="ot">&lt;-</span> <span class="fu">outer</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">40</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">40</span>, \(i, j) <span class="fu">as.numeric</span>((i <span class="sc">-</span> <span class="dv">20</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (j <span class="sc">-</span> <span class="dv">20</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">&lt;</span> <span class="dv">140</span>))   <span class="co"># disco</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>sobel_x <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>), <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>saida <span class="ot">&lt;-</span> <span class="fu">conv2d</span>(img, sobel_x)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>para_df <span class="ot">&lt;-</span> <span class="cf">function</span>(M, rotulo) <span class="fu">data.frame</span>(<span class="fu">expand.grid</span>(<span class="at">i =</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(M)), <span class="at">j =</span> <span class="fu">seq_len</span>(<span class="fu">ncol</span>(M))),</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">v =</span> <span class="fu">as.vector</span>(M), <span class="at">painel =</span> rotulo)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(<span class="fu">para_df</span>(img, <span class="st">"entrada"</span>), <span class="fu">para_df</span>(<span class="fu">abs</span>(saida) <span class="sc">/</span> <span class="fu">max</span>(<span class="fu">abs</span>(saida)), <span class="st">"após o filtro"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">painel =</span> <span class="fu">factor</span>(painel, <span class="fu">c</span>(<span class="st">"entrada"</span>, <span class="st">"após o filtro"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(j, <span class="sc">-</span>i, <span class="at">fill =</span> v)) <span class="sc">+</span> <span class="fu">geom_raster</span>() <span class="sc">+</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> thr<span class="sc">$</span>preto, <span class="at">high =</span> thr<span class="sc">$</span>branco, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>painel) <span class="sc">+</span> <span class="fu">coord_equal</span>() <span class="sc">+</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Um filtro, uma característica."</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_thr</span>(<span class="at">grade =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_blank</span>())</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div id="fig-convolucao" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-convolucao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="24-deep-learning_files/figure-html/fig-convolucao-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;24.2: Convolução 2D escrita do zero: o filtro de Sobel realça bordas verticais"><img src="24-deep-learning_files/figure-html/fig-convolucao-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" width="1200"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-convolucao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;24.2: Convolução 2D escrita do zero: o filtro de Sobel realça bordas verticais
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="redes-recorrentes-rnn-lstm" class="level3">
+<h3 class="anchored" data-anchor-id="redes-recorrentes-rnn-lstm">Redes recorrentes (RNN, LSTM)</h3>
+<p>Para sequências, a RNN carrega um estado oculto ao longo do tempo: <span class="math inline">\mathbf{h}_t = \tanh(\mathbf{W}_h\mathbf{h}_{t-1} + \mathbf{W}_x\mathbf{x}_t + \mathbf{b})</span>. O gradiente que volta por muitos passos é um produto de muitas matrizes e tende a sumir ou explodir. A <strong>LSTM</strong> (Hochreiter e Schmidhuber, 1997) resolve com uma célula de memória controlada por portões de entrada, esquecimento e saída. As recorrentes processam a sequência passo a passo, o que impede paralelizar o treino. O transformer (<a href="26-transformers-llm.html" class="quarto-xref"><span>Capítulo 26</span></a>) eliminou a recorrência e as substituiu em linguagem.</p>
+</section>
+<section id="autoencoders-e-modelos-generativos" class="level3">
+<h3 class="anchored" data-anchor-id="autoencoders-e-modelos-generativos">Autoencoders e modelos generativos</h3>
+<ul>
+<li><strong>Autoencoder</strong>: comprime <span class="math inline">\mathbf{x}</span> em um código de baixa dimensão <span class="math inline">\mathbf{z}</span> e reconstrói <span class="math inline">\hat{\mathbf{x}}</span>. Com ativações lineares e perda quadrática, recupera o subespaço da PCA.</li>
+<li><strong>Autoencoder variacional (VAE)</strong>: o código é uma distribuição <span class="math inline">q_\phi(\mathbf{z}\mid\mathbf{x})</span>, e o treino maximiza o ELBO (<a href="../parte-4/18-bayes.html#eq-elbo" class="quarto-xref">Equação&nbsp;<span>18.4</span></a>). Permite gerar novos exemplos sorteando <span class="math inline">\mathbf{z}</span>.</li>
+<li><strong>GAN</strong>: um gerador tenta enganar um discriminador; os dois treinam em um jogo de soma zero.</li>
+<li><strong>Modelos de difusão</strong>: corrompem os dados com ruído gaussiano em <span class="math inline">T</span> passos e treinam uma rede para desfazer cada passo. O processo direto tem forma fechada:</li>
+</ul>
+<p><span id="eq-difusao"><span class="math display">
+\mathbf{x}_t = \sqrt{\bar\alpha_t}\,\mathbf{x}_0 + \sqrt{1-\bar\alpha_t}\,\boldsymbol\varepsilon, \qquad \boldsymbol\varepsilon \sim N(\mathbf{0}, \mathbf{I}),\quad \bar\alpha_t = \prod_{s=1}^{t}(1-\beta_s).
+\tag{24.6}</span></span></p>
+<p>A rede aprende a prever o ruído <span class="math inline">\boldsymbol\varepsilon</span> a partir de <span class="math inline">\mathbf{x}_t</span>, o que equivale a estimar o <em>score</em> <span class="math inline">\nabla_{\mathbf{x}}\log p_t(\mathbf{x})</span>. Gerar é resolver a equação diferencial estocástica reversa, partindo de ruído puro. É a base dos geradores de imagem atuais.</p>
+<div class="cell" data-layout-align="left">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>x0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">3000</span>, <span class="sc">-</span><span class="dv">2</span>, <span class="fl">0.3</span>), <span class="fu">rnorm</span>(<span class="dv">3000</span>, <span class="dv">2</span>, <span class="fl">0.3</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>beta <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">1e-4</span>, <span class="fl">0.05</span>, <span class="at">length.out =</span> <span class="dv">200</span>); abar <span class="ot">&lt;-</span> <span class="fu">cumprod</span>(<span class="dv">1</span> <span class="sc">-</span> beta)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(<span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">20</span>, <span class="dv">60</span>, <span class="dv">200</span>), <span class="cf">function</span>(t)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">sqrt</span>(abar[t]) <span class="sc">*</span> x0 <span class="sc">+</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> abar[t]) <span class="sc">*</span> <span class="fu">rnorm</span>(<span class="fu">length</span>(x0)), <span class="at">passo =</span> <span class="fu">paste</span>(<span class="st">"t ="</span>, t)))) <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">passo =</span> <span class="fu">factor</span>(passo, <span class="fu">paste</span>(<span class="st">"t ="</span>, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">20</span>, <span class="dv">60</span>, <span class="dv">200</span>)))) <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(x)) <span class="sc">+</span> <span class="fu">geom_density</span>(<span class="at">fill =</span> <span class="st">"#1E1E1E"</span>) <span class="sc">+</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>passo, <span class="at">nrow =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Os dados se dissolvem em ruído."</span>, <span class="at">subtitle =</span> <span class="st">"O modelo generativo aprende o caminho de volta"</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div id="fig-difusao" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-difusao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="24-deep-learning_files/figure-html/fig-difusao-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;24.3: Processo direto de difusão: uma distribuição bimodal vira ruído gaussiano"><img src="24-deep-learning_files/figure-html/fig-difusao-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" width="1200"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-difusao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;24.3: Processo direto de difusão: uma distribuição bimodal vira ruído gaussiano
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="deep-learning-e-estatística" class="level2" data-number="24.6">
+<h2 data-number="24.6" class="anchored" data-anchor-id="deep-learning-e-estatística"><span class="header-section-number">24.6</span> Deep learning e estatística</h2>
+<ul>
+<li>Uma rede com saída sigmoide e sem camadas ocultas <strong>é</strong> a regressão logística.</li>
+<li>Treinar com entropia cruzada <strong>é</strong> máxima verossimilhança; decaimento de pesos <strong>é</strong> uma priori gaussiana (estimador MAP).</li>
+<li>Redes infinitamente largas se comportam como <strong>processos gaussianos</strong>, e no treino com gradiente, como regressão de kernel com o <em>Neural Tangent Kernel</em>.</li>
+<li>O que a estatística acrescenta: incerteza (conjuntos de redes, dropout de Monte Carlo, predição conformal), calibração (<a href="22-fundamentos-ml.html" class="quarto-xref"><span>Capítulo 22</span></a>) e desenho de avaliação sem vazamento.</li>
+</ul>
+</section>
+<section id="exercícios" class="level2 unnumbered thr-exercicios">
+<h2 class="unnumbered thr-exercicios anchored" data-anchor-id="exercícios">Exercícios</h2>
+<ol type="1">
+<li>Treine a rede das espirais com uma única camada oculta de 8 neurônios. A acurácia cai? Desenhe a fronteira.</li>
+<li>Troque Adam por SGD simples com <span class="math inline">\eta = 0{,}5</span>. Quantas épocas são necessárias para a mesma perda?</li>
+<li>Altere a inicialização para <code>sd = 1</code> em todas as camadas. O que acontece com a perda nas primeiras épocas?</li>
+<li>Implemente o filtro de Sobel na direção <span class="math inline">y</span> (a transposta) e combine os dois como <span class="math inline">\sqrt{G_x^2 + G_y^2}</span>.</li>
+<li>Mostre que, para a softmax com entropia cruzada, <span class="math inline">\partial L/\partial z_k = \hat p_k - y_k</span>.</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = true;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiada");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiada");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/thalisreboucas\.com\.br");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../parte-5/23-arvores-ensembles.html" class="pagination-link" aria-label="Árvores, florestas, boosting e SVM">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Árvores, florestas, boosting e SVM</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../parte-5/25-linguagem.html" class="pagination-link" aria-label="Linguagem: tokens, n-gramas e embeddings">
+        <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Linguagem: tokens, n-gramas e embeddings</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>thalisreboucas.com.br</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Estatística Resumida · 2ª edição · Dezembro, 2026</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/thalisreboucas/Estatistica_Resumida_Book/edit/main/parte-5/24-deep-learning.qmd" class="toc-action"><i class="bi bi-github"></i>Editar essa página</a></li><li><a href="https://github.com/thalisreboucas/Estatistica_Resumida_Book/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Menos ruído, mais clareza.</p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

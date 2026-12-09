@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>25&nbsp; Linguagem: tokens, n-gramas e embeddings – Estatística Resumida.</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../parte-5/26-transformers-llm.html" rel="next">
+<link href="../parte-5/24-deep-learning.html" rel="prev">
+<link href="../assets/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3236d8b9530235c9ed1bcbc1ee32af73.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-24f0c5a30176479e97ed7092a591241b.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-92d7ba6393248f8134858cc9f6cd3593.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f29183d33461725d74a3e4ee704027e9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,900;1,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080808">
+<meta name="claude:search" content="Livro online de estatística aplicada em português, da estatística descritiva à regressão, MLG, séries temporais e sobrevivência. O leitor navega por 17 capítulos com fórmulas, código em R, gráficos e exercícios com respostas. Visual editorial em preto, com tipografia Montserrat pesada e acento laranja discreto. Também conhecido como apostila, e-book ou manual de estatística com R.">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../parte-5/22-fundamentos-ml.html">Aprendizado de máquina e IA</a></li><li class="breadcrumb-item"><a href="../parte-5/25-linguagem.html"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Linguagem: tokens, n-gramas e embeddings</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../assets/thr-letras-branco.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Estatística Resumida.</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/thalisreboucas/Estatistica_Resumida_Book" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Procurar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefácio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fundamentos</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-1/01-introducao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Dados, variáveis e estudos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-1/02-probabilidade.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Probabilidade e distribuições</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-1/03-descritiva.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Estatística descritiva</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-1/04-visualizacao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualização de dados</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Inferência</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/05-amostragem-estimacao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Amostragem e estimação</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/06-testes-hipoteses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Testes de hipóteses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/07-testes-parametricos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Testes paramétricos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/08-dados-categoricos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados categóricos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/09-nao-parametricos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Testes não paramétricos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/10-correlacao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Correlação</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/11-anova.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">ANOVA e comparações múltiplas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-2/12-poder-tamanho-amostral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Poder e tamanho de amostra</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Modelagem</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-3/13-regressao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Regressão linear</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-3/14-mlg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Modelos lineares generalizados</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-3/15-multivariada.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Análise multivariada</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-3/16-series-temporais.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Séries temporais</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-3/17-sobrevivencia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Análise de sobrevivência</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Inferência avançada</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-4/18-bayes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Inferência bayesiana e MCMC</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-4/19-causal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Inferência causal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-4/20-mistos-gam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Modelos mistos e modelos aditivos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-4/21-alta-dimensao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Alta dimensão e regularização</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Aprendizado de máquina e IA</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-5/22-fundamentos-ml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Fundamentos de aprendizado de máquina</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-5/23-arvores-ensembles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Árvores, florestas, boosting e SVM</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-5/24-deep-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Deep learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-5/25-linguagem.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Linguagem: tokens, n-gramas e embeddings</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../parte-5/26-transformers-llm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Transformers e grandes modelos de linguagem</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referências</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../apendices/a-formulario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formulário</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../apendices/b-qual-teste.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Qual teste usar</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../apendices/c-respostas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Respostas dos exercícios</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta seção</h2>
+   
+  <ul>
+  <li><a href="#texto-como-dado" id="toc-texto-como-dado" class="nav-link active" data-scroll-target="#texto-como-dado"><span class="header-section-number">25.1</span> Texto como dado</a>
+  <ul class="collapse">
+  <li><a href="#corpus-do-capítulo" id="toc-corpus-do-capítulo" class="nav-link" data-scroll-target="#corpus-do-capítulo">Corpus do capítulo</a></li>
+  </ul></li>
+  <li><a href="#tokenização" id="toc-tokenização" class="nav-link" data-scroll-target="#tokenização"><span class="header-section-number">25.2</span> Tokenização</a>
+  <ul class="collapse">
+  <li><a href="#byte-pair-encoding-bpe" id="toc-byte-pair-encoding-bpe" class="nav-link" data-scroll-target="#byte-pair-encoding-bpe">Byte-Pair Encoding (BPE)</a></li>
+  </ul></li>
+  <li><a href="#modelos-de-n-gramas" id="toc-modelos-de-n-gramas" class="nav-link" data-scroll-target="#modelos-de-n-gramas"><span class="header-section-number">25.3</span> Modelos de n-gramas</a>
+  <ul class="collapse">
+  <li><a href="#a-hipótese-de-markov" id="toc-a-hipótese-de-markov" class="nav-link" data-scroll-target="#a-hipótese-de-markov">A hipótese de Markov</a></li>
+  <li><a href="#o-problema-dos-zeros-e-a-suavização" id="toc-o-problema-dos-zeros-e-a-suavização" class="nav-link" data-scroll-target="#o-problema-dos-zeros-e-a-suavização">O problema dos zeros e a suavização</a></li>
+  <li><a href="#perplexidade" id="toc-perplexidade" class="nav-link" data-scroll-target="#perplexidade">Perplexidade</a></li>
+  <li><a href="#gerando-texto" id="toc-gerando-texto" class="nav-link" data-scroll-target="#gerando-texto">Gerando texto</a></li>
+  </ul></li>
+  <li><a href="#representações-vetoriais" id="toc-representações-vetoriais" class="nav-link" data-scroll-target="#representações-vetoriais"><span class="header-section-number">25.4</span> Representações vetoriais</a>
+  <ul class="collapse">
+  <li><a href="#saco-de-palavras-e-tf-idf" id="toc-saco-de-palavras-e-tf-idf" class="nav-link" data-scroll-target="#saco-de-palavras-e-tf-idf">Saco de palavras e TF-IDF</a></li>
+  <li><a href="#hipótese-distribucional-e-embeddings" id="toc-hipótese-distribucional-e-embeddings" class="nav-link" data-scroll-target="#hipótese-distribucional-e-embeddings">Hipótese distribucional e embeddings</a></li>
+  <li><a href="#ppmi-e-svd" id="toc-ppmi-e-svd" class="nav-link" data-scroll-target="#ppmi-e-svd">PPMI e SVD</a></li>
+  <li><a href="#word2vec" id="toc-word2vec" class="nav-link" data-scroll-target="#word2vec">word2vec</a></li>
+  <li><a href="#limite-dos-embeddings-estáticos" id="toc-limite-dos-embeddings-estáticos" class="nav-link" data-scroll-target="#limite-dos-embeddings-estáticos">Limite dos embeddings estáticos</a></li>
+  </ul></li>
+  <li><a href="#exercícios" id="toc-exercícios" class="nav-link" data-scroll-target="#exercícios">Exercícios</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/thalisreboucas/Estatistica_Resumida_Book/edit/main/parte-5/25-linguagem.qmd" class="toc-action"><i class="bi bi-github"></i>Editar essa página</a></li><li><a href="https://github.com/thalisreboucas/Estatistica_Resumida_Book/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../parte-5/22-fundamentos-ml.html">Aprendizado de máquina e IA</a></li><li class="breadcrumb-item"><a href="../parte-5/25-linguagem.html"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Linguagem: tokens, n-gramas e embeddings</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-linguagem" class="quarto-section-identifier"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Linguagem: tokens, n-gramas e embeddings</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="thr-lead">
+<p>Um modelo de linguagem é uma distribuição de probabilidade sobre sequências de símbolos. <strong>Tudo começa em decidir qual é o símbolo e em contar.</strong></p>
+</div>
+<section id="texto-como-dado" class="level2" data-number="25.1">
+<h2 data-number="25.1" class="anchored" data-anchor-id="texto-como-dado"><span class="header-section-number">25.1</span> Texto como dado</h2>
+<p>Um modelo de linguagem atribui probabilidade a uma sequência <span class="math inline">w_1, w_2, \dots, w_T</span>. Pela regra da cadeia, sem nenhuma hipótese,</p>
+<p><span id="eq-cadeia"><span class="math display">
+P(w_1, \dots, w_T) = \prod_{t=1}^{T} P(w_t \mid w_1, \dots, w_{t-1}).
+\tag{25.1}</span></span></p>
+<p>Todos os modelos deste capítulo e do próximo, do bigrama ao GPT, são formas diferentes de estimar <span class="math inline">P(w_t \mid \text{contexto})</span>. O que muda é o tamanho do contexto e a forma de generalizar para contextos nunca vistos.</p>
+<section id="corpus-do-capítulo" class="level3">
+<h3 class="anchored" data-anchor-id="corpus-do-capítulo">Corpus do capítulo</h3>
+<p>Usamos um corpus sintético gerado por modelos de frases, para que os resultados sejam reprodutíveis e interpretáveis. Ele tem quatro campos de significado: animais, frutas, cidades e estatística.</p>
+<div class="cell" data-layout-align="left">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>gerar_corpus <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">n =</span> <span class="dv">3000</span>) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  animais <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"gato"</span>, <span class="st">"cachorro"</span>, <span class="st">"cavalo"</span>, <span class="st">"coelho"</span>); acoes_a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"come"</span>, <span class="st">"dorme"</span>, <span class="st">"corre"</span>, <span class="st">"brinca"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  frutas  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"maçã"</span>, <span class="st">"banana"</span>, <span class="st">"uva"</span>, <span class="st">"manga"</span>);       adj_f   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"doce"</span>, <span class="st">"madura"</span>, <span class="st">"fresca"</span>, <span class="st">"suculenta"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  cidades <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"fortaleza"</span>, <span class="st">"recife"</span>, <span class="st">"salvador"</span>, <span class="st">"natal"</span>); adj_c <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"quente"</span>, <span class="st">"bonita"</span>, <span class="st">"litorânea"</span>, <span class="st">"grande"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  conc    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"média"</span>, <span class="st">"mediana"</span>, <span class="st">"variância"</span>, <span class="st">"amostra"</span>); verbos_e <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"resume"</span>, <span class="st">"estima"</span>, <span class="st">"descreve"</span>, <span class="st">"mede"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  modelos <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    \() <span class="fu">c</span>(<span class="st">"o"</span>, <span class="fu">sample</span>(animais, <span class="dv">1</span>), <span class="fu">sample</span>(acoes_a, <span class="dv">1</span>), <span class="st">"no"</span>, <span class="st">"quintal"</span>),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    \() <span class="fu">c</span>(<span class="st">"a"</span>, <span class="fu">sample</span>(frutas, <span class="dv">1</span>), <span class="st">"está"</span>, <span class="fu">sample</span>(adj_f, <span class="dv">1</span>)),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    \() <span class="fu">c</span>(<span class="st">"eu"</span>, <span class="st">"comprei"</span>, <span class="st">"uma"</span>, <span class="fu">sample</span>(frutas, <span class="dv">1</span>), <span class="fu">sample</span>(adj_f, <span class="dv">1</span>), <span class="st">"na"</span>, <span class="st">"feira"</span>),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    \() <span class="fu">c</span>(<span class="fu">sample</span>(cidades, <span class="dv">1</span>), <span class="st">"é"</span>, <span class="st">"uma"</span>, <span class="st">"cidade"</span>, <span class="fu">sample</span>(adj_c, <span class="dv">1</span>)),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    \() <span class="fu">c</span>(<span class="st">"viajamos"</span>, <span class="st">"para"</span>, <span class="fu">sample</span>(cidades, <span class="dv">1</span>), <span class="st">"nas"</span>, <span class="st">"férias"</span>),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    \() <span class="fu">c</span>(<span class="st">"a"</span>, <span class="fu">sample</span>(conc, <span class="dv">1</span>), <span class="fu">sample</span>(verbos_e, <span class="dv">1</span>), <span class="st">"os"</span>, <span class="st">"dados"</span>),</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    \() <span class="fu">c</span>(<span class="st">"calculamos"</span>, <span class="st">"a"</span>, <span class="fu">sample</span>(conc, <span class="dv">1</span>), <span class="st">"da"</span>, <span class="st">"amostra"</span>),</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    \() <span class="fu">c</span>(<span class="st">"o"</span>, <span class="fu">sample</span>(animais, <span class="dv">1</span>), <span class="st">"come"</span>, <span class="st">"a"</span>, <span class="fu">sample</span>(frutas, <span class="dv">1</span>))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">replicate</span>(n, <span class="fu">paste</span>(modelos[[<span class="fu">sample</span>(<span class="fu">length</span>(modelos), <span class="dv">1</span>)]](), <span class="at">collapse =</span> <span class="st">" "</span>))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>corpus <span class="ot">&lt;-</span> <span class="fu">gerar_corpus</span>()</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(corpus, <span class="dv">6</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "viajamos para fortaleza nas férias" "o cachorro come no quintal"        </span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3] "calculamos a variância da amostra"  "natal é uma cidade grande"         </span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [5] "viajamos para salvador nas férias"  "recife é uma cidade bonita"</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="tokenização" class="level2" data-number="25.2">
+<h2 data-number="25.2" class="anchored" data-anchor-id="tokenização"><span class="header-section-number">25.2</span> Tokenização</h2>
+<p>O <strong>token</strong> é a unidade que o modelo enxerga. Três escolhas:</p>
+<div id="tbl-tokenizacao" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tokenizacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;25.1: Níveis de tokenização
+</figcaption>
+<div aria-describedby="tbl-tokenizacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Exemplo para “estatísticas”</th>
+<th>Vocabulário</th>
+<th>Sequências</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Caractere</td>
+<td><code>e s t a t í s t i c a s</code></td>
+<td>pequeno (~100)</td>
+<td>muito longas</td>
+</tr>
+<tr class="even">
+<td>Palavra</td>
+<td><code>estatísticas</code></td>
+<td>enorme, com palavras fora do vocabulário</td>
+<td>curtas</td>
+</tr>
+<tr class="odd">
+<td>Subpalavra</td>
+<td><code>estat ísticas</code> ou <code>estatístic as</code></td>
+<td>controlado (30 mil a 200 mil)</td>
+<td>intermediárias</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Modelos modernos usam <strong>subpalavras</strong>: palavras frequentes viram um token só; palavras raras se quebram em pedaços frequentes. Nenhuma palavra fica fora do vocabulário, porque, no limite, tudo se decompõe em caracteres ou bytes.</p>
+<section id="byte-pair-encoding-bpe" class="level3">
+<h3 class="anchored" data-anchor-id="byte-pair-encoding-bpe">Byte-Pair Encoding (BPE)</h3>
+<p>O BPE (Sennrich et al., 2016), adaptado da compressão de dados, constrói o vocabulário por fusões sucessivas:</p>
+<ol type="1">
+<li>Comece com o vocabulário de caracteres; cada palavra é uma sequência de caracteres mais um marcador de fim <code>_</code>.</li>
+<li>Conte todos os <strong>pares adjacentes</strong> de símbolos, ponderados pela frequência da palavra.</li>
+<li>Funda o par mais frequente em um novo símbolo e registre a regra.</li>
+<li>Repita até atingir o tamanho de vocabulário desejado.</li>
+</ol>
+<p>Para tokenizar um texto novo, aplicam-se as regras de fusão na mesma ordem.</p>
+<div class="cell" data-layout-align="left">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>bpe_treinar <span class="ot">&lt;-</span> <span class="cf">function</span>(textos, n_fusoes) {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  freq <span class="ot">&lt;-</span> <span class="fu">table</span>(<span class="fu">unlist</span>(<span class="fu">strsplit</span>(textos, <span class="st">" "</span>)))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  palavras <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">names</span>(freq), \(w) <span class="fu">c</span>(<span class="fu">strsplit</span>(w, <span class="st">""</span>)[[<span class="dv">1</span>]], <span class="st">"_"</span>))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  pesos <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(freq); regras <span class="ot">&lt;-</span> <span class="fu">character</span>(<span class="dv">0</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(n_fusoes)) {</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    pares <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">mapply</span>(<span class="cf">function</span>(s, f) <span class="cf">if</span> (<span class="fu">length</span>(s) <span class="sc">&gt;</span> <span class="dv">1</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">setNames</span>(<span class="fu">rep</span>(f, <span class="fu">length</span>(s) <span class="sc">-</span> <span class="dv">1</span>), <span class="fu">paste</span>(<span class="fu">head</span>(s, <span class="sc">-</span><span class="dv">1</span>), <span class="fu">tail</span>(s, <span class="sc">-</span><span class="dv">1</span>), <span class="at">sep =</span> <span class="st">"·"</span>)),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>      palavras, pesos, <span class="at">SIMPLIFY =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(pares)) <span class="cf">break</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    cont <span class="ot">&lt;-</span> <span class="fu">tapply</span>(pares, <span class="fu">names</span>(pares), sum)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    melhor <span class="ot">&lt;-</span> <span class="fu">names</span>(<span class="fu">which.max</span>(cont)); ab <span class="ot">&lt;-</span> <span class="fu">strsplit</span>(melhor, <span class="st">"·"</span>)[[<span class="dv">1</span>]]</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    regras <span class="ot">&lt;-</span> <span class="fu">c</span>(regras, melhor)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    palavras <span class="ot">&lt;-</span> <span class="fu">lapply</span>(palavras, <span class="cf">function</span>(s) {</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>      i <span class="ot">&lt;-</span> <span class="dv">1</span>; out <span class="ot">&lt;-</span> <span class="fu">character</span>(<span class="dv">0</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>      <span class="cf">while</span> (i <span class="sc">&lt;=</span> <span class="fu">length</span>(s)) {</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (i <span class="sc">&lt;</span> <span class="fu">length</span>(s) <span class="sc">&amp;&amp;</span> s[i] <span class="sc">==</span> ab[<span class="dv">1</span>] <span class="sc">&amp;&amp;</span> s[i <span class="sc">+</span> <span class="dv">1</span>] <span class="sc">==</span> ab[<span class="dv">2</span>]) { out <span class="ot">&lt;-</span> <span class="fu">c</span>(out, <span class="fu">paste0</span>(ab, <span class="at">collapse =</span> <span class="st">""</span>)); i <span class="ot">&lt;-</span> i <span class="sc">+</span> <span class="dv">2</span> }</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> { out <span class="ot">&lt;-</span> <span class="fu">c</span>(out, s[i]); i <span class="ot">&lt;-</span> i <span class="sc">+</span> <span class="dv">1</span> }</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>      out</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">regras =</span> regras, <span class="at">vocab =</span> <span class="fu">unique</span>(<span class="fu">unlist</span>(palavras)))</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>bpe_tokenizar <span class="ot">&lt;-</span> <span class="cf">function</span>(palavra, regras) {</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">strsplit</span>(palavra, <span class="st">""</span>)[[<span class="dv">1</span>]], <span class="st">"_"</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (r <span class="cf">in</span> regras) {</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    ab <span class="ot">&lt;-</span> <span class="fu">strsplit</span>(r, <span class="st">"·"</span>)[[<span class="dv">1</span>]]; i <span class="ot">&lt;-</span> <span class="dv">1</span>; out <span class="ot">&lt;-</span> <span class="fu">character</span>(<span class="dv">0</span>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> (i <span class="sc">&lt;=</span> <span class="fu">length</span>(s)) {</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (i <span class="sc">&lt;</span> <span class="fu">length</span>(s) <span class="sc">&amp;&amp;</span> s[i] <span class="sc">==</span> ab[<span class="dv">1</span>] <span class="sc">&amp;&amp;</span> s[i <span class="sc">+</span> <span class="dv">1</span>] <span class="sc">==</span> ab[<span class="dv">2</span>]) { out <span class="ot">&lt;-</span> <span class="fu">c</span>(out, <span class="fu">paste0</span>(ab, <span class="at">collapse =</span> <span class="st">""</span>)); i <span class="ot">&lt;-</span> i <span class="sc">+</span> <span class="dv">2</span> }</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>      <span class="cf">else</span> { out <span class="ot">&lt;-</span> <span class="fu">c</span>(out, s[i]); i <span class="ot">&lt;-</span> i <span class="sc">+</span> <span class="dv">1</span> }</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    s <span class="ot">&lt;-</span> out</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  s</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>bpe <span class="ot">&lt;-</span> <span class="fu">bpe_treinar</span>(corpus, <span class="at">n_fusoes =</span> <span class="dv">200</span>)</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(bpe<span class="sc">$</span>regras, <span class="dv">12</span>)                       <span class="co"># primeiras fusões aprendidas</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] "a·_"  "s·_"  "o·_"  "e·_"  "r·a_" "o·s_" "a·l"  "a·m"  "c·o"  "a·n" </span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [11] "a·d"  "s·t"</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="st">"mediana"</span>, <span class="st">"medianas"</span>, <span class="st">"estimativa"</span>, <span class="st">"cachorrinho"</span>), \(w)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(<span class="fu">bpe_tokenizar</span>(w, bpe<span class="sc">$</span>regras), <span class="at">collapse =</span> <span class="st">" | "</span>))</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                    mediana                   medianas </span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                 "mediana_"       "me | di | an | as_" </span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                 estimativa                cachorrinho </span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  "estim | at | i | v | a_" "cachor | ri | n | h | o_"</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Palavras do corpus viram um token só (“mediana_”). Palavras novas como “cachorrinho” e “estimativa” se quebram em pedaços conhecidos: o modelo nunca encontra uma palavra que não consiga representar.</p>
+<p>Variantes: <strong>WordPiece</strong> (BERT) escolhe a fusão que mais aumenta a verossimilhança do corpus; <strong>Unigram</strong> (SentencePiece) parte de um vocabulário grande e remove tokens; o <strong>BPE em bytes</strong> (GPT-2 em diante) opera sobre os 256 bytes do UTF-8, cobrindo qualquer idioma e emoji.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Consequências práticas dos tokens
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Custo e contexto</strong> de um LLM são medidos em tokens, não em palavras. Em inglês, um token vale cerca de 0,75 palavra; em português, como os tokenizadores foram treinados com mais inglês, a mesma frase costuma gastar mais tokens.</li>
+<li>Contar letras de uma palavra é difícil para um LLM porque ele vê pedaços como “estat” e “ística”, não letras.</li>
+<li>Números são quebrados de formas irregulares (“2026” pode virar “202” + “6”), o que prejudica a aritmética.</li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="modelos-de-n-gramas" class="level2" data-number="25.3">
+<h2 data-number="25.3" class="anchored" data-anchor-id="modelos-de-n-gramas"><span class="header-section-number">25.3</span> Modelos de n-gramas</h2>
+<section id="a-hipótese-de-markov" class="level3">
+<h3 class="anchored" data-anchor-id="a-hipótese-de-markov">A hipótese de Markov</h3>
+<p>Um <strong>n-grama</strong> é uma sequência de <span class="math inline">n</span> tokens. O modelo de n-gramas supõe que só os <span class="math inline">n-1</span> tokens anteriores importam:</p>
+<p><span id="eq-markov-ngrama"><span class="math display">
+P(w_t \mid w_1, \dots, w_{t-1}) \approx P(w_t \mid w_{t-n+1}, \dots, w_{t-1}).
+\tag{25.2}</span></span></p>
+<p>Com <span class="math inline">n = 2</span> (bigrama), cada palavra depende só da anterior. O estimador de máxima verossimilhança é a frequência relativa:</p>
+<p><span id="eq-bigrama"><span class="math display">
+\hat P_{MV}(w_t \mid w_{t-1}) = \frac{C(w_{t-1}, w_t)}{C(w_{t-1})}.
+\tag{25.3}</span></span></p>
+</section>
+<section id="o-problema-dos-zeros-e-a-suavização" class="level3">
+<h3 class="anchored" data-anchor-id="o-problema-dos-zeros-e-a-suavização">O problema dos zeros e a suavização</h3>
+<p>Qualquer bigrama ausente do treino recebe probabilidade zero, e a frase inteira também. A <strong>suavização</strong> redistribui massa para eventos não vistos:</p>
+<ul>
+<li><strong>Laplace</strong> (soma um): <span class="math inline">\hat P(w_t \mid w_{t-1}) = \dfrac{C(w_{t-1}, w_t) + 1}{C(w_{t-1}) + V}</span>, com <span class="math inline">V</span> o tamanho do vocabulário. Simples, mas tira massa demais dos eventos vistos.</li>
+<li><strong>Interpolação</strong>: <span class="math inline">\hat P = \lambda_3 P_{MV}(w_t\mid w_{t-2}, w_{t-1}) + \lambda_2 P_{MV}(w_t\mid w_{t-1}) + \lambda_1 P_{MV}(w_t)</span>, com <span class="math inline">\sum\lambda = 1</span> ajustados em dados de validação.</li>
+<li><strong>Kneser-Ney</strong>: desconta um valor fixo <span class="math inline">d</span> de cada contagem e redistribui para uma probabilidade de <strong>continuação</strong>, que mede em quantos contextos diferentes a palavra aparece:</li>
+</ul>
+<p><span id="eq-kneser-ney"><span class="math display">
+P_{KN}(w_t \mid w_{t-1}) = \frac{\max(C(w_{t-1}, w_t) - d, 0)}{C(w_{t-1})} + \lambda(w_{t-1})\,\frac{|\{v : C(v, w_t) &gt; 0\}|}{|\{(u, v) : C(u, v) &gt; 0\}|}.
+\tag{25.4}</span></span></p>
+<p>“Francisco” é frequente, mas quase só depois de “São”; Kneser-Ney dá a ele baixa probabilidade de continuação em contextos novos. Foi o estado da arte em modelagem de linguagem até as redes neurais.</p>
+</section>
+<section id="perplexidade" class="level3">
+<h3 class="anchored" data-anchor-id="perplexidade">Perplexidade</h3>
+<p>A métrica padrão é a <strong>perplexidade</strong> em um texto de teste com <span class="math inline">N</span> tokens:</p>
+<p><span id="eq-perplexidade"><span class="math display">
+\mathrm{PP} = P(w_1, \dots, w_N)^{-1/N} = \exp\left(-\frac{1}{N}\sum_{t=1}^{N}\log P(w_t \mid \text{contexto})\right).
+\tag{25.5}</span></span></p>
+<p>É a exponencial da entropia cruzada média (a log-loss do <a href="22-fundamentos-ml.html" class="quarto-xref"><span>Capítulo 22</span></a>). Interpretação: o modelo está tão incerto quanto se escolhesse, a cada passo, entre PP opções igualmente prováveis. Menor é melhor. Os LLMs são treinados exatamente para minimizar essa quantidade.</p>
+<div class="cell" data-layout-align="left">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>tokenizar <span class="ot">&lt;-</span> <span class="cf">function</span>(frases) <span class="fu">lapply</span>(frases, \(f) <span class="fu">c</span>(<span class="st">"&lt;s&gt;"</span>, <span class="fu">strsplit</span>(f, <span class="st">" "</span>)[[<span class="dv">1</span>]], <span class="st">"&lt;/s&gt;"</span>))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">length</span>(corpus)); treino_txt <span class="ot">&lt;-</span> corpus[idx[<span class="dv">1</span><span class="sc">:</span><span class="dv">2500</span>]]; teste_txt <span class="ot">&lt;-</span> corpus[idx[<span class="dv">2501</span><span class="sc">:</span><span class="dv">3000</span>]]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>tr <span class="ot">&lt;-</span> <span class="fu">tokenizar</span>(treino_txt); te <span class="ot">&lt;-</span> <span class="fu">tokenizar</span>(teste_txt)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>vocab <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">unlist</span>(tr)); V <span class="ot">&lt;-</span> <span class="fu">length</span>(vocab)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>conta <span class="ot">&lt;-</span> <span class="cf">function</span>(seqs, n) {</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(seqs, \(s) <span class="cf">if</span> (<span class="fu">length</span>(s) <span class="sc">&gt;=</span> n)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sapply</span>(<span class="fu">seq_len</span>(<span class="fu">length</span>(s) <span class="sc">-</span> n <span class="sc">+</span> <span class="dv">1</span>), \(i) <span class="fu">paste</span>(s[i<span class="sc">:</span>(i <span class="sc">+</span> n <span class="sc">-</span> <span class="dv">1</span>)], <span class="at">collapse =</span> <span class="st">" "</span>))))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">table</span>(g)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>c1 <span class="ot">&lt;-</span> <span class="fu">conta</span>(tr, <span class="dv">1</span>); c2 <span class="ot">&lt;-</span> <span class="fu">conta</span>(tr, <span class="dv">2</span>); c3 <span class="ot">&lt;-</span> <span class="fu">conta</span>(tr, <span class="dv">3</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>N1 <span class="ot">&lt;-</span> <span class="fu">sum</span>(c1)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>cnt <span class="ot">&lt;-</span> <span class="cf">function</span>(tab, chave) { v <span class="ot">&lt;-</span> tab[chave]; <span class="fu">ifelse</span>(<span class="fu">is.na</span>(v), <span class="dv">0</span>, <span class="fu">as.numeric</span>(v)) }</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>p_uni  <span class="ot">&lt;-</span> <span class="cf">function</span>(w) (<span class="fu">cnt</span>(c1, w) <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> (N1 <span class="sc">+</span> V)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>p_bi   <span class="ot">&lt;-</span> <span class="cf">function</span>(a, w) (<span class="fu">cnt</span>(c2, <span class="fu">paste</span>(a, w)) <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> (<span class="fu">cnt</span>(c1, a) <span class="sc">+</span> V)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>p_inter <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b, w, <span class="at">l =</span> <span class="fu">c</span>(<span class="fl">0.6</span>, <span class="fl">0.3</span>, <span class="fl">0.1</span>)) {</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  ctx <span class="ot">&lt;-</span> <span class="fu">cnt</span>(c2, <span class="fu">paste</span>(a, b))</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  p3 <span class="ot">&lt;-</span> <span class="cf">if</span> (ctx <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="fu">cnt</span>(c3, <span class="fu">paste</span>(a, b, w)) <span class="sc">/</span> ctx <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  ctx2 <span class="ot">&lt;-</span> <span class="fu">cnt</span>(c1, b); p2 <span class="ot">&lt;-</span> <span class="cf">if</span> (ctx2 <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="fu">cnt</span>(c2, <span class="fu">paste</span>(b, w)) <span class="sc">/</span> ctx2 <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  l[<span class="dv">1</span>] <span class="sc">*</span> p3 <span class="sc">+</span> l[<span class="dv">2</span>] <span class="sc">*</span> p2 <span class="sc">+</span> l[<span class="dv">3</span>] <span class="sc">*</span> <span class="fu">p_uni</span>(w)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>perplexidade <span class="ot">&lt;-</span> <span class="cf">function</span>(seqs, ordem) {</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  lp <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(seqs, <span class="cf">function</span>(s) <span class="fu">sapply</span>(<span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(s), <span class="cf">function</span>(t) <span class="fu">log</span>(<span class="cf">switch</span>(ordem,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">p_uni</span>(s[t]), <span class="fu">p_bi</span>(s[t <span class="sc">-</span> <span class="dv">1</span>], s[t]),</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">p_inter</span>(<span class="cf">if</span> (t <span class="sc">&gt;</span> <span class="dv">2</span>) s[t <span class="sc">-</span> <span class="dv">2</span>] <span class="cf">else</span> <span class="st">"&lt;s&gt;"</span>, s[t <span class="sc">-</span> <span class="dv">1</span>], s[t]))))))</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">mean</span>(lp))</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">vocabulario =</span> V,</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">PP_unigrama =</span> <span class="fu">perplexidade</span>(te, <span class="dv">1</span>),</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">PP_bigrama_laplace =</span> <span class="fu">perplexidade</span>(te, <span class="dv">2</span>),</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">PP_trigrama_interpolado =</span> <span class="fu">perplexidade</span>(te, <span class="dv">3</span>))</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             vocabulario             PP_unigrama      PP_bigrama_laplace </span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                 54,0000                 40,8616                  3,0682 </span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; PP_trigrama_interpolado </span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  3,0443</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Passar do unigrama para o bigrama derruba a perplexidade de cerca de 41 para cerca de 3. O trigrama ganha pouco aqui, porque neste corpus a palavra anterior quase determina a próxima; em texto real, o ganho continua com <span class="math inline">n</span> maior. O preço: o número de n-gramas possíveis cresce como <span class="math inline">V^n</span>, e a maioria nunca aparece no treino. Com vocabulários reais (dezenas de milhares de palavras), n-gramas acima de 5 são inviáveis. Esse é o limite que as redes neurais superam.</p>
+</section>
+<section id="gerando-texto" class="level3">
+<h3 class="anchored" data-anchor-id="gerando-texto">Gerando texto</h3>
+<div class="cell" data-layout-align="left">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>gerar <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">max_len =</span> <span class="dv">12</span>, <span class="at">temperatura =</span> <span class="dv">1</span>) {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"&lt;s&gt;"</span>, <span class="st">"&lt;s&gt;"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> (<span class="fu">length</span>(s) <span class="sc">&lt;</span> max_len <span class="sc">+</span> <span class="dv">2</span>) {</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    p <span class="ot">&lt;-</span> <span class="fu">sapply</span>(vocab, \(w) <span class="fu">p_inter</span>(s[<span class="fu">length</span>(s) <span class="sc">-</span> <span class="dv">1</span>], s[<span class="fu">length</span>(s)], w))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    p <span class="ot">&lt;-</span> p<span class="sc">^</span>(<span class="dv">1</span> <span class="sc">/</span> temperatura); p <span class="ot">&lt;-</span> p <span class="sc">/</span> <span class="fu">sum</span>(p)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    prox <span class="ot">&lt;-</span> <span class="fu">sample</span>(vocab, <span class="dv">1</span>, <span class="at">prob =</span> p)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (prox <span class="sc">==</span> <span class="st">"&lt;/s&gt;"</span>) { <span class="cf">if</span> (<span class="fu">length</span>(s) <span class="sc">&gt;</span> <span class="dv">4</span>) <span class="cf">break</span> <span class="cf">else</span> <span class="cf">next</span> }</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    s <span class="ot">&lt;-</span> <span class="fu">c</span>(s, prox)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(s[<span class="sc">-</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)], <span class="at">collapse =</span> <span class="st">" "</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">replicate</span>(<span class="dv">5</span>, <span class="fu">gerar</span>())</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "viajamos para recife nas férias"                               </span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2] "o gato dorme no quintal"                                       </span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3] "eu comprei uma maçã doce na feira"                             </span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [4] "calculamos a mediana a média estima os dados o cachorro come a"</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [5] "viajamos para recife nas férias"</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>As frases saem gramaticais dentro da janela de três palavras. Fora dela, o modelo não tem memória.</p>
+</section>
+</section>
+<section id="representações-vetoriais" class="level2" data-number="25.4">
+<h2 data-number="25.4" class="anchored" data-anchor-id="representações-vetoriais"><span class="header-section-number">25.4</span> Representações vetoriais</h2>
+<section id="saco-de-palavras-e-tf-idf" class="level3">
+<h3 class="anchored" data-anchor-id="saco-de-palavras-e-tf-idf">Saco de palavras e TF-IDF</h3>
+<p>A representação mais simples de um documento é o vetor de contagens das palavras (<strong>bag of words</strong>), sem ordem. O <strong>TF-IDF</strong> pondera cada termo pela sua raridade no corpus:</p>
+<p><span id="eq-tfidf"><span class="math display">
+\text{tf-idf}(t, d) = \text{tf}(t, d)\times\log\frac{N}{\text{df}(t)},
+\tag{25.6}</span></span></p>
+<p>em que <span class="math inline">\text{df}(t)</span> é o número de documentos com o termo <span class="math inline">t</span>. Palavras que aparecem em todo documento (“a”, “o”, “de”) recebem peso quase zero. É a base de busca clássica (e do BM25) e ainda um bom ponto de partida para classificação de textos.</p>
+</section>
+<section id="hipótese-distribucional-e-embeddings" class="level3">
+<h3 class="anchored" data-anchor-id="hipótese-distribucional-e-embeddings">Hipótese distribucional e embeddings</h3>
+<p>“Conhecerás uma palavra pela companhia que ela mantém” (Firth, 1957). Palavras que aparecem em contextos parecidos têm significados parecidos. Um <strong>embedding</strong> representa cada palavra por um vetor denso <span class="math inline">\mathbf{v}_w \in \mathbb{R}^d</span>, com <span class="math inline">d</span> entre 50 e alguns milhares, de forma que palavras semelhantes fiquem próximas, medido pela <strong>similaridade do cosseno</strong>:</p>
+<p><span id="eq-cosseno"><span class="math display">
+\cos(\mathbf{u}, \mathbf{v}) = \frac{\mathbf{u}^\top\mathbf{v}}{\lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert}.
+\tag{25.7}</span></span></p>
+</section>
+<section id="ppmi-e-svd" class="level3">
+<h3 class="anchored" data-anchor-id="ppmi-e-svd">PPMI e SVD</h3>
+<p>Um método estatístico direto: conte a coocorrência de palavras numa janela, transforme em <strong>informação mútua pontual positiva</strong> e reduza a dimensão com SVD (a mesma decomposição da PCA, <a href="../parte-3/15-multivariada.html" class="quarto-xref"><span>Capítulo 15</span></a>):</p>
+<p><span id="eq-ppmi"><span class="math display">
+\mathrm{PPMI}(w, c) = \max\left(\log\frac{P(w, c)}{P(w)\,P(c)},\ 0\right), \qquad \mathbf{M}_{\mathrm{PPMI}} \approx \mathbf{U}_d\boldsymbol\Sigma_d\mathbf{V}_d^\top,\ \ \mathbf{E} = \mathbf{U}_d\boldsymbol\Sigma_d^{1/2}.
+\tag{25.8}</span></span></p>
+<div class="cell" data-layout-align="left">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>toks <span class="ot">&lt;-</span> <span class="fu">lapply</span>(corpus, \(f) <span class="fu">strsplit</span>(f, <span class="st">" "</span>)[[<span class="dv">1</span>]])</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>vv <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(<span class="fu">unlist</span>(toks))); id <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">seq_along</span>(vv), vv)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, <span class="fu">length</span>(vv), <span class="fu">length</span>(vv), <span class="at">dimnames =</span> <span class="fu">list</span>(vv, vv)); janela <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (s <span class="cf">in</span> toks) <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(s)) <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">max</span>(<span class="dv">1</span>, i <span class="sc">-</span> janela)<span class="sc">:</span><span class="fu">min</span>(<span class="fu">length</span>(s), i <span class="sc">+</span> janela))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (i <span class="sc">!=</span> j) M[id[s[i]], id[s[j]]] <span class="ot">&lt;-</span> M[id[s[i]], id[s[j]]] <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> M <span class="sc">/</span> <span class="fu">sum</span>(M); pw <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(P); pc <span class="ot">&lt;-</span> <span class="fu">colSums</span>(P)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>PPMI <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="fu">log</span>(P <span class="sc">/</span> <span class="fu">outer</span>(pw, pc)), <span class="dv">0</span>); PPMI[<span class="sc">!</span><span class="fu">is.finite</span>(PPMI)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>sv <span class="ot">&lt;-</span> <span class="fu">svd</span>(PPMI); d <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>E <span class="ot">&lt;-</span> sv<span class="sc">$</span>u[, <span class="dv">1</span><span class="sc">:</span>d] <span class="sc">%*%</span> <span class="fu">diag</span>(<span class="fu">sqrt</span>(sv<span class="sc">$</span>d[<span class="dv">1</span><span class="sc">:</span>d])); <span class="fu">rownames</span>(E) <span class="ot">&lt;-</span> vv</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>cosseno <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) <span class="fu">sum</span>(a <span class="sc">*</span> b) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(a<span class="sc">^</span><span class="dv">2</span>) <span class="sc">*</span> <span class="fu">sum</span>(b<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>vizinhos <span class="ot">&lt;-</span> <span class="cf">function</span>(w, <span class="at">k =</span> <span class="dv">3</span>) {</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">apply</span>(E, <span class="dv">1</span>, cosseno, <span class="at">b =</span> E[w, ]); s <span class="ot">&lt;-</span> <span class="fu">sort</span>(s[<span class="fu">names</span>(s) <span class="sc">!=</span> w], <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(<span class="fu">names</span>(s)[<span class="dv">1</span><span class="sc">:</span>k], <span class="at">collapse =</span> <span class="st">", "</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="st">"gato"</span>, <span class="st">"uva"</span>, <span class="st">"recife"</span>, <span class="st">"mediana"</span>), vizinhos)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                         gato                          uva </span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   "cavalo, coelho, cachorro"        "manga, maçã, banana" </span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                       recife                      mediana </span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; "fortaleza, salvador, natal"    "média, variância, dados"</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell" data-layout-align="left">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>grupos <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">animal =</span> <span class="fu">c</span>(<span class="st">"gato"</span>, <span class="st">"cachorro"</span>, <span class="st">"cavalo"</span>, <span class="st">"coelho"</span>),</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>               <span class="at">fruta =</span> <span class="fu">c</span>(<span class="st">"maçã"</span>, <span class="st">"banana"</span>, <span class="st">"uva"</span>, <span class="st">"manga"</span>),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>               <span class="at">cidade =</span> <span class="fu">c</span>(<span class="st">"fortaleza"</span>, <span class="st">"recife"</span>, <span class="st">"salvador"</span>, <span class="st">"natal"</span>),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>               estatística <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"média"</span>, <span class="st">"mediana"</span>, <span class="st">"variância"</span>, <span class="st">"amostra"</span>))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>alvo <span class="ot">&lt;-</span> <span class="fu">unlist</span>(grupos)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>pc2 <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(E[alvo, ])<span class="sc">$</span>x[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>emb <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(pc2, <span class="at">palavra =</span> alvo, <span class="at">grupo =</span> <span class="fu">rep</span>(<span class="fu">names</span>(grupos), <span class="at">each =</span> <span class="dv">4</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(grupo) <span class="sc">|&gt;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lx =</span> <span class="fu">mean</span>(PC1) <span class="sc">+</span> <span class="fl">0.08</span>, <span class="at">ly =</span> <span class="fu">mean</span>(PC2) <span class="sc">+</span> (<span class="fu">row_number</span>() <span class="sc">-</span> <span class="fl">2.5</span>) <span class="sc">*</span> <span class="fl">0.09</span>) <span class="sc">|&gt;</span> <span class="fu">ungroup</span>()</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(emb, <span class="fu">aes</span>(PC1, PC2, <span class="at">colour =</span> grupo)) <span class="sc">+</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">xend =</span> lx, <span class="at">yend =</span> ly), <span class="at">colour =</span> <span class="st">"#2A2A2A"</span>, <span class="at">linewidth =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(lx, ly, <span class="at">label =</span> palavra), <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">nudge_x =</span> <span class="fl">0.02</span>, <span class="at">size =</span> <span class="fl">3.4</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="fl">0.08</span>, <span class="fl">0.25</span>))) <span class="sc">+</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">animal =</span> thr<span class="sc">$</span>branco, <span class="at">fruta =</span> thr<span class="sc">$</span>cinza, <span class="at">cidade =</span> thr<span class="sc">$</span>cinza_claro,</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>                                 estatística <span class="ot">=</span> thr<span class="sc">$</span>brasa), <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Significado é vizinhança."</span>, <span class="at">x =</span> <span class="st">"componente 1"</span>, <span class="at">y =</span> <span class="st">"componente 2"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div id="fig-embeddings" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-embeddings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="25-linguagem_files/figure-html/fig-embeddings-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;25.1: Embeddings PPMI-SVD projetados em duas dimensões: os campos de significado se separam"><img src="25-linguagem_files/figure-html/fig-embeddings-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" width="1200"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-embeddings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;25.1: Embeddings PPMI-SVD projetados em duas dimensões: os campos de significado se separam
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="word2vec" class="level3">
+<h3 class="anchored" data-anchor-id="word2vec">word2vec</h3>
+<p>O <strong>word2vec</strong> (Mikolov et al., 2013) aprende os embeddings com uma rede rasa. Na variante <strong>skip-gram com amostragem negativa</strong>, para cada par (palavra <span class="math inline">w</span>, contexto <span class="math inline">c</span>) observado e <span class="math inline">k</span> pares falsos <span class="math inline">c'_j</span> sorteados, maximiza-se</p>
+<p><span id="eq-word2vec"><span class="math display">
+\log\sigma(\mathbf{v}_c^\top\mathbf{v}_w) + \sum_{j=1}^{k}\log\sigma(-\mathbf{v}_{c'_j}^\top\mathbf{v}_w).
+\tag{25.9}</span></span></p>
+<p>É uma regressão logística que separa pares reais de pares sorteados. Levy e Goldberg (2014) mostraram que esse objetivo fatoriza implicitamente uma matriz de PMI deslocada: os dois métodos acima são parentes próximos. Os embeddings capturam relações como analogias lineares (<span class="math inline">\mathbf{v}_{\text{rei}} - \mathbf{v}_{\text{homem}} + \mathbf{v}_{\text{mulher}} \approx \mathbf{v}_{\text{rainha}}</span>).</p>
+</section>
+<section id="limite-dos-embeddings-estáticos" class="level3">
+<h3 class="anchored" data-anchor-id="limite-dos-embeddings-estáticos">Limite dos embeddings estáticos</h3>
+<p>Cada palavra tem um único vetor, qualquer que seja o contexto. “Banco” de sentar e “banco” financeiro ficam misturados. Os <strong>embeddings contextuais</strong> dos transformers resolvem isso: o vetor de cada token é recalculado a partir da frase inteira.</p>
+</section>
+</section>
+<section id="exercícios" class="level2 unnumbered thr-exercicios">
+<h2 class="unnumbered thr-exercicios anchored" data-anchor-id="exercícios">Exercícios</h2>
+<ol type="1">
+<li>Treine o BPE com 20, 100 e 200 fusões. Como mudam o tamanho do vocabulário e o número médio de tokens por palavra?</li>
+<li>Calcule a perplexidade do bigrama com Laplace usando <span class="math inline">+0{,}1</span> em vez de <span class="math inline">+1</span>. Melhora?</li>
+<li>Mostre que a perplexidade de um modelo uniforme sobre <span class="math inline">V</span> palavras é exatamente <span class="math inline">V</span>.</li>
+<li>Calcule o TF-IDF das palavras “a”, “mediana” e “férias” considerando cada frase do corpus como um documento.</li>
+<li>Reduza a janela de coocorrência para 1 e refaça os vizinhos mais próximos. O que muda?</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = true;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiada");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiada");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/thalisreboucas\.com\.br");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../parte-5/24-deep-learning.html" class="pagination-link" aria-label="Deep learning">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Deep learning</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../parte-5/26-transformers-llm.html" class="pagination-link" aria-label="Transformers e grandes modelos de linguagem">
+        <span class="nav-page-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Transformers e grandes modelos de linguagem</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>thalisreboucas.com.br</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Estatística Resumida · 2ª edição · Dezembro, 2026</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/thalisreboucas/Estatistica_Resumida_Book/edit/main/parte-5/25-linguagem.qmd" class="toc-action"><i class="bi bi-github"></i>Editar essa página</a></li><li><a href="https://github.com/thalisreboucas/Estatistica_Resumida_Book/issues/new" class="toc-action"><i class="bi empty"></i>Criar uma issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Menos ruído, mais clareza.</p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

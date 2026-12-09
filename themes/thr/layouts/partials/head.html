@@ -1,0 +1,16 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $t := cond .IsHome (printf "%s · thr" .Site.Title) (printf "%s · %s" .Title .Site.Title) }}
+<title>{{ $t }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 150 }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
+<meta property="og:title" content="{{ $t }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<link rel="icon" href="{{ "img/simbolo-branco.png" | relURL }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik+Spray+Paint&family=Syncopate:wght@700&family=Space+Mono:wght@400;700&family=Montserrat:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap">
+<link rel="stylesheet" href="{{ "css/thr.css" | relURL }}">
+{{- if not .IsHome }}<link rel="stylesheet" href="{{ "css/page.css" | relURL }}">{{ end }}
+{{- if hugo.IsProduction }}{{ with .Site.Config.Services.GoogleAnalytics.ID }}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ . }}');</script>
+{{- end }}{{ end }}

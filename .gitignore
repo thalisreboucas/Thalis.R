@@ -4,3 +4,9 @@
 .httr-oauth
 .DS_Store
 .quarto
+
+# pastas locais de trabalho do redesign thr
+_backup_antes_do_thr/
+_to_delete/
+layouts_old/
+novo-site/

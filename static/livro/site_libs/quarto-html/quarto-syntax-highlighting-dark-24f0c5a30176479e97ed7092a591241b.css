@@ -1,0 +1,214 @@
+/* quarto syntax highlight colors */
+:root {
+  --quarto-hl-kw-color: #FFFFFF;
+  --quarto-hl-cf-color: #FFFFFF;
+  --quarto-hl-fu-color: #D6D6D6;
+  --quarto-hl-va-color: #E6E6E3;
+  --quarto-hl-op-color: #9A9A9A;
+  --quarto-hl-bu-color: #D6D6D6;
+  --quarto-hl-ex-color: #D6D6D6;
+  --quarto-hl-dv-color: #F2F2F0;
+  --quarto-hl-bn-color: #F2F2F0;
+  --quarto-hl-fl-color: #F2F2F0;
+  --quarto-hl-cn-color: #F2F2F0;
+  --quarto-hl-ch-color: #B8B8B4;
+  --quarto-hl-sc-color: #B8B8B4;
+  --quarto-hl-st-color: #B8B8B4;
+  --quarto-hl-vs-color: #B8B8B4;
+  --quarto-hl-ss-color: #B8B8B4;
+  --quarto-hl-co-color: #7A7A7A;
+  --quarto-hl-do-color: #7A7A7A;
+  --quarto-hl-cv-color: #7A7A7A;
+  --quarto-hl-an-color: #7A7A7A;
+  --quarto-hl-im-color: #FFFFFF;
+  --quarto-hl-pp-color: #7A7A7A;
+  --quarto-hl-at-color: #D6D6D6;
+  --quarto-hl-dt-color: #D6D6D6;
+  --quarto-hl-in-color: #7A7A7A;
+  --quarto-hl-wa-color: #C9503F;
+  --quarto-hl-al-color: #C9503F;
+  --quarto-hl-er-color: #C9503F;
+  --quarto-hl-re-color: #7A7A7A;
+}
+
+/* other quarto variables */
+:root {
+  --quarto-font-monospace: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+}
+
+pre > code.sourceCode > span {
+  color: #E6E6E3;
+  font-style: inherit;
+}
+
+code span {
+  color: #E6E6E3;
+  font-style: inherit;
+}
+
+code.sourceCode > span {
+  color: #E6E6E3;
+  font-style: inherit;
+}
+
+div.sourceCode,
+div.sourceCode pre.sourceCode {
+  color: #E6E6E3;
+  font-style: inherit;
+}
+
+code span.kw {
+  color: #FFFFFF;
+  font-weight: bold;
+  font-style: inherit;
+}
+
+code span.cf {
+  color: #FFFFFF;
+  font-weight: bold;
+  font-style: inherit;
+}
+
+code span.fu {
+  color: #D6D6D6;
+  font-style: inherit;
+}
+
+code span.va {
+  color: #E6E6E3;
+  font-style: inherit;
+}
+
+code span.op {
+  color: #9A9A9A;
+  font-style: inherit;
+}
+
+code span.bu {
+  color: #D6D6D6;
+  font-style: inherit;
+}
+
+code span.ex {
+  color: #D6D6D6;
+  font-style: inherit;
+}
+
+code span.dv {
+  color: #F2F2F0;
+  font-style: inherit;
+}
+
+code span.bn {
+  color: #F2F2F0;
+  font-style: inherit;
+}
+
+code span.fl {
+  color: #F2F2F0;
+  font-style: inherit;
+}
+
+code span.cn {
+  color: #F2F2F0;
+  font-style: inherit;
+}
+
+code span.ch {
+  color: #B8B8B4;
+  font-style: inherit;
+}
+
+code span.sc {
+  color: #B8B8B4;
+  font-style: inherit;
+}
+
+code span.st {
+  color: #B8B8B4;
+  font-style: inherit;
+}
+
+code span.vs {
+  color: #B8B8B4;
+  font-style: inherit;
+}
+
+code span.ss {
+  color: #B8B8B4;
+  font-style: inherit;
+}
+
+code span.co {
+  color: #7A7A7A;
+  font-style: italic;
+}
+
+code span.do {
+  color: #7A7A7A;
+  font-style: italic;
+}
+
+code span.cv {
+  color: #7A7A7A;
+  font-style: italic;
+}
+
+code span.an {
+  color: #7A7A7A;
+  font-style: inherit;
+}
+
+code span.im {
+  color: #FFFFFF;
+  font-weight: bold;
+  font-style: inherit;
+}
+
+code span.pp {
+  color: #7A7A7A;
+  font-style: inherit;
+}
+
+code span.at {
+  color: #D6D6D6;
+  font-style: inherit;
+}
+
+code span.dt {
+  color: #D6D6D6;
+  font-style: inherit;
+}
+
+code span.in {
+  color: #7A7A7A;
+  font-style: inherit;
+}
+
+code span.wa {
+  color: #C9503F;
+  font-style: inherit;
+}
+
+code span.al {
+  color: #C9503F;
+  font-weight: bold;
+  font-style: inherit;
+}
+
+code span.er {
+  color: #C9503F;
+  font-weight: bold;
+  font-style: inherit;
+}
+
+code span.re {
+  color: #7A7A7A;
+  font-style: inherit;
+}
+
+.prevent-inlining {
+  content: "</";
+}
+
+/*# sourceMappingURL=f26f3f8650789d551541287422a7af34.css.map */
