@@ -29,14 +29,22 @@
     const bars = mbtn.querySelectorAll('rect');
     if (open) {
       menu.hidden = false;
-      gsap.fromTo('#menu .mbg', { opacity: 0 }, { opacity: 1, duration: D(0.4) });
-      gsap.fromTo('#menu .mpanel', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: D(0.6), ease: 'expo.out' });
-      gsap.fromTo('#mlist button', { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: D(0.5), stagger: D(0.05), delay: D(0.15), ease: 'power3.out' });
+      gsap.fromTo('#menu .mbg', { opacity: 0 }, { opacity: 1, duration: D(0.5) });
+      // menu em etapas: painel desliza da direita, rodapé sobe, linha vertical cresce, links entram da direita
+      gsap.set('#menu .mpanel', { clipPath: 'inset(0 0 0% 0)' });
+      gsap.fromTo('#menu .mpanel', { xPercent: 100 }, { xPercent: 0, duration: D(0.6), ease: 'expo.inOut' });
+      gsap.fromTo('#menu .mfoot', { yPercent: 110 }, { yPercent: 0, duration: D(0.6), delay: D(0.3), ease: 'expo.inOut' });
+      gsap.fromTo('#menu .mline', { scaleY: 0 }, { scaleY: 1, duration: D(1.1), delay: D(0.3), ease: 'expo.inOut' });
+      gsap.fromTo('#mlist button, #mlist a', { x: 50, opacity: 0 }, { x: 0, opacity: 1, duration: D(0.8), stagger: D(0.05), delay: D(0.6), ease: 'expo.inOut' });
+      if (window.thrScramble) setTimeout(() => thrScramble($('#menu .mword'), 900), RM ? 0 : 350);
       gsap.to(bars[0], { attr: { x: 1, y: 8, width: 26 }, rotation: 45, svgOrigin: '14 9', duration: D(0.3) });
       gsap.to(bars[1], { opacity: 0, duration: D(0.2) });
       gsap.to(bars[2], { attr: { x: 1, y: 8, width: 26 }, rotation: -45, svgOrigin: '14 9', duration: D(0.3) });
     } else {
-      gsap.to('#menu .mpanel', { clipPath: 'inset(0 0 100% 0)', duration: D(0.4), ease: 'expo.in' });
+      gsap.to('#mlist button, #mlist a', { x: 50, opacity: 0, duration: D(0.3), ease: 'expo.in' });
+      gsap.to('#menu .mline', { scaleY: 0, duration: D(0.3), ease: 'expo.in' });
+      gsap.to('#menu .mfoot', { yPercent: 110, duration: D(0.3), ease: 'expo.in' });
+      gsap.to('#menu .mpanel', { xPercent: 100, duration: D(0.45), delay: D(0.2), ease: 'expo.inOut' });
       gsap.to('#menu .mbg', { opacity: 0, duration: D(0.4), onComplete: () => (menu.hidden = true) });
       gsap.to(bars[0], { attr: { x: 6, y: 0, width: 22 }, rotation: 0, svgOrigin: '14 9', duration: D(0.3) });
       gsap.to(bars[1], { opacity: 1, duration: D(0.3) });
@@ -284,6 +292,7 @@
           if (tk !== 'vw') gsap.fromTo(ty.children, { opacity: 0, x: tk === 'stack' ? (s.type.side === 'r' ? 80 : -80) : 0 }, { opacity: 1, x: 0, duration: D(1.2), ease: 'expo.out', stagger: 0.08 });
         }
         el.classList.toggle('no-vw', tk !== 'vw');
+        document.dispatchEvent(new CustomEvent('thr:slide', { detail: { i, n: S.length, s, next: S[(i + 1) % S.length], el } }));
         const hb = el.querySelector('.hz-txt .btn'); if (hb) hb.classList.toggle('b-hollow', i % 2 === 1);
         const vw = q('vw'); if (vw) { vw.innerHTML = `<span>${s.vw}</span><span class="ol">${s.vw}</span>`; gsap.fromTo(vw.children, { yPercent: -18, opacity: 0 }, { yPercent: 0, opacity: 1, duration: D(1.2), ease: 'expo.out', stagger: 0.1 }); }
       };
@@ -474,7 +483,7 @@
   function setChrome(i) {
     const v = VIEWS[i];
     $$('button', mlist).forEach(b => b.setAttribute('aria-current', b.dataset.go === VIEWS[i].id));
-    $$('#zdots button').forEach(b => b.setAttribute('aria-current', b.dataset.go === v.id)); const tag = $('#ztag'); tag.textContent = v.t; scramble(tag, 0.5);
+    $$('#zdots button').forEach(b => b.setAttribute('aria-current', b.dataset.go === v.id)); const tag = $('#ztag'); if (window.thrTagSwap) thrTagSwap(tag, v.t); else { tag.textContent = v.t; scramble(tag, 0.5); }
     document.title = (i ? v.t + ' · ' : '') + 'Thalis Rebouças · thr';
   }
 
@@ -482,6 +491,7 @@
     const i = VIEWS.findIndex(v => v.id === id);
     if (i < 0 || i === cur || busy) return;
     busy = true;
+    if (!first) document.dispatchEvent(new CustomEvent('thr:go', { detail: { id } }));
     const dir = i > cur ? 1 : -1;
     const old = $$('.tile', grid);
     const enter = () => {

@@ -545,3 +545,37 @@ body.m-close .cur{opacity:0!important}
 .lng+.menu-btn{margin-left:0}
 @media (max-width:1180px){.lng{margin-left:auto}}
 @media (max-width:900px){.lng a{min-width:42px;padding:0 8px;font-size:10px}.lng a[aria-current]::after{left:8px;right:8px;bottom:10px}}
+/* thr · efeitos adaptados do Zonar e do Solonick */
+/* 4 · etiqueta do topo */
+#ztag{display:inline-block;overflow:hidden;vertical-align:middle}
+#ztag .tw{position:relative;display:grid}
+#ztag .tt{grid-area:1/1;display:block;white-space:nowrap}
+/* 5 · anel no centro */
+.pv-ring{position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:60;pointer-events:none;opacity:0}
+.pv-ring i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(242,242,240,.18);border-top-color:var(--ink);animation:spin .8s linear infinite}
+/* 6 · menu em etapas */
+#menu .mline{position:absolute;left:118px;top:0;bottom:0;width:1px;background:rgba(242,242,240,.22);transform-origin:top;pointer-events:none}
+#menu .mfoot{position:relative;z-index:1}
+/* 8 · número gigante vazado */
+.pv-big{position:absolute;left:1.5%;bottom:-2%;font-size:clamp(160px,30vh,300px);line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(242,242,240,.22);pointer-events:none}
+/* 9 · palavra cortada na borda esquerda */
+.pv-cut{position:absolute;right:93.5%;top:44%;font-size:clamp(90px,15vh,150px);line-height:1;text-transform:uppercase;color:var(--ink);white-space:nowrap;pointer-events:none}
+/* 10 · ponto na linha */
+.hz-cline b{transition:none}
+/* 12 · linhas verticais com traços */
+.pv-lines{position:fixed;inset:0;z-index:0;pointer-events:none}
+.pv-lines i{position:absolute;top:0;bottom:0;width:1px;background:rgba(242,242,240,.05);overflow:hidden}
+.pv-lines b{position:absolute;left:0;top:-80px;width:1px;height:70px;background:linear-gradient(transparent,rgba(242,242,240,.7));animation:pvrun 8s linear infinite}
+.pv-lines b.br{background:linear-gradient(transparent,var(--br))}
+@keyframes pvrun{to{transform:translateY(calc(100vh + 160px))}}
+@media (max-width:900px){.pv-cut{display:none}.pv-big{font-size:120px}}
+@media (prefers-reduced-motion:reduce){.pv-lines b,.pv-ring i{animation:none}}
+
+/* slide 4: texto à esquerda, título em pé com descrição ao lado */
+@media (min-width:901px){
+.hz-txt.is-vert{left:8%!important;right:34%!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"t ." "t k" "t d" "t b"!important;justify-items:start!important}
+.hz-txt.is-vert [data-h=title],.hz-txt.is-vert [data-h=kick],.hz-txt.is-vert [data-h=desc],.hz-txt.is-vert .btn{justify-self:start!important}
+.hero.vmode .hz-circ{left:30%!important}.hero.vmode .hz-cline{width:27.4%!important}
+}
+.pv-big,.pv-cut{z-index:1}
+.pv-big{-webkit-text-stroke:1px rgba(242,242,240,.32)!important}
