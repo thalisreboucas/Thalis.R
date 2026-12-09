@@ -1,6 +1,21 @@
 baseURL: https://thalisreboucas.com.br/
 title: Thalis Rebouças
 languageCode: pt-br
+defaultContentLanguage: pt
+defaultContentLanguageInSubdir: false
+languages:
+  pt:
+    languageCode: pt-BR
+    languageName: Português
+    weight: 1
+  en:
+    languageCode: en
+    languageName: English
+    weight: 2
+    title: Thalis Rebouças
+    params:
+      description: Thalis Rebouças, statistician and data hacker. Data analysis, machine learning, dashboards and automation, with posts in R and Python.
+      location: Fortaleza, Brazil
 theme: thr
 relativeURLs: true
 enableEmoji: false

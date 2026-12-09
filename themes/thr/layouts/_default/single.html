@@ -10,32 +10,32 @@
   <header class="ph post-h">
     <canvas class="topo" data-topo aria-hidden="true"></canvas>
     <div class="ph-in">
-      <a class="lb k back" href="{{ "post/" | relURL }}" data-rv>← Blog</a>
-      <span class="lb mut" data-rv>{{ .Date.Format "02 Jan 2006" }} · {{ .ReadingTime }} min de leitura</span>
+      <a class="lb k back" href="{{ "post/" | relLangURL }}" data-rv>← Blog</a>
+      <span class="lb mut" data-rv>{{ .Date.Format "02 Jan 2006" }} · {{ .ReadingTime }} {{ if eq site.Language.Lang "en" }}min read{{ else }}min de leitura{{ end }}</span>
       <h1 class="an post-t" data-rv>{{ .Title }}</h1>
-      <div class="pc-tags big" data-rv>{{ range .Params.tags }}<a href="{{ printf "tags/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ end }}</div>
+      <div class="pc-tags big" data-rv>{{ range .Params.tags }}<a href="{{ printf "tags/%s/" (. | urlize) | relLangURL }}">{{ . }}</a>{{ end }}</div>
       <div class="post-langs" data-rv>
-        {{ if in $tags "r" }}<div class="rlab"><b>R</b><span>Código em R</span></div>{{ end }}
-        {{ if in $tags "python" }}<div class="rlab"><b>Py</b><span>Código em Python</span></div>{{ end }}
+        {{ if in $tags "r" }}<div class="rlab"><b>R</b><span>{{ if eq site.Language.Lang "en" }}Code in R{{ else }}Código em R{{ end }}</span></div>{{ end }}
+        {{ if in $tags "python" }}<div class="rlab"><b>Py</b><span>{{ if eq site.Language.Lang "en" }}Code in Python{{ else }}Código em Python{{ end }}</span></div>{{ end }}
       </div>
     </div>
     {{ with .Params.image }}<figure class="post-cover ht" aria-hidden="true"><img src="{{ . | relURL }}" alt=""><i class="duo"></i></figure>{{ end }}
   </header>
   <div class="post-body">
-    <aside class="post-aside mono" aria-label="Detalhes do post">
+    <aside class="post-aside mono" aria-label="{{ if eq site.Language.Lang "en" }}Post details{{ else }}Detalhes do post{{ end }}">
       <span>ID: {{ substr (md5 .RelPermalink) 0 8 | upper }}</span>
-      <span>DATA: {{ .Date.Format "02.01.2006" }}</span>
-      <span>LEITURA: {{ .ReadingTime }} MIN</span>
-      <span>PALAVRAS: {{ .WordCount }}</span>
+      <span>{{ if eq site.Language.Lang "en" }}DATE{{ else }}DATA{{ end }}: {{ .Date.Format "02.01.2006" }}</span>
+      <span>{{ if eq site.Language.Lang "en" }}READ{{ else }}LEITURA{{ end }}: {{ .ReadingTime }} MIN</span>
+      <span>{{ if eq site.Language.Lang "en" }}WORDS{{ else }}PALAVRAS{{ end }}: {{ .WordCount }}</span>
       <span>TAGS: {{ delimit (default (slice) .Params.tags) " · " | upper }}</span>
       <div class="snr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i></div>
-      <a class="pill" href="{{ "post/" | relURL }}" style="margin-top:14px">Todos os posts</a>
+      <a class="pill" href="{{ "post/" | relLangURL }}" style="margin-top:14px">{{ if eq site.Language.Lang "en" }}All posts{{ else }}Todos os posts{{ end }}</a>
     </aside>
     <div class="prose">{{ .Content }}</div>
   </div>
-  <nav class="post-nav" aria-label="Outros posts">
-    {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><span class="lb mut">← Post anterior</span><b class="an">{{ .Title }}</b></a>{{ else }}<span></span>{{ end }}
-    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" class="r"><span class="lb mut">Próximo post →</span><b class="an">{{ .Title }}</b></a>{{ end }}
+  <nav class="post-nav" aria-label="{{ if eq site.Language.Lang "en" }}More posts{{ else }}Outros posts{{ end }}">
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><span class="lb mut">← {{ if eq site.Language.Lang "en" }}Previous post{{ else }}Post anterior{{ end }}</span><b class="an">{{ .Title }}</b></a>{{ else }}<span></span>{{ end }}
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" class="r"><span class="lb mut">{{ if eq site.Language.Lang "en" }}Next post{{ else }}Próximo post{{ end }} →</span><b class="an">{{ .Title }}</b></a>{{ end }}
   </nav>
 </article>
 {{ partial "pfoot.html" . }}

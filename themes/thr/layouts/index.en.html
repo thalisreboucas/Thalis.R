@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+{{ partial "svgdefs.html" . }}
+
+<!-- PRELOADER (versão em inglês: index.en.html; a em português é index.html) -->
+
+<div id="pre" aria-hidden="true">
+  <div class="ld-top"><span class="ld-m"><i class="sq"></i><i class="ln"></i><b>0.1</b><b>001</b><b>THR · SYSTEM</b><b>STATISTICS · MACHINE LEARNING</b></span><img src="{{ "img/" | relURL }}thr-branco.svg" alt="" class="ld-logo"></div>
+  <div class="ld-bar"><i id="pcb"></i></div>
+  <div class="ld-mid">
+    <img class="ld-sym" src="{{ "img/" | relURL }}simbolo-branco.png" alt=""><i class="ld-hatch"></i>
+    <span class="ld-k ld-k1"></span><span class="ld-k ld-k2"></span><span class="ld-k ld-k3"></span><span class="ld-k ld-k4"></span>
+    <span class="ld-sq" style="left:47%;top:-130px"></span><span class="ld-pl" style="left:68%;top:-180px">+</span><span class="ld-pl" style="left:74%;top:150px">+</span>
+    <span class="ld-tag">001</span><span class="ld-sqs"><i></i><i class="f"></i></span>
+    <div class="ld-title"><span>LOADING</span><span class="ld-dash">—</span><span id="pcn">000</span></div>
+    <div class="ld-sub">LOADING DATA AND<br>STATISTICAL MODELS</div>
+  </div>
+  <div class="ld-bot"><span>PG. 0</span><span id="ldDate">05.12.26</span><span>·</span></div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="cur" aria-hidden="true"></div>
+
+<!-- MOLDURA ZONAR -->
+
+
+<div class="app">
+  <header class="top">
+    <a class="sym" href="#home" data-go="home" aria-label="thr, Thalis Rebouças · home"><span class="lg" data-lg><img class="lg1" src="/img/simbolo-branco.png" alt="" style="height:30px"><img class="lg2" src="/img/thr-branco.svg" alt="" style="height:24px"></span></a>
+    <div class="zc zc1 lb hide-m"><span class="mut">01. Based in</span> <span>Fortaleza, Brazil</span></div>
+    <div class="zc lb hide-m"><span class="mut">02. Write</span> <span>thalisreboucasdeoliveira@gmail.com</span></div>
+    {{ partial "lang.html" . }}
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><svg width="28" height="18" viewBox="0 0 28 18" aria-hidden="true"><rect x="6" y="0" width="22" height="2" fill="currentColor"/><rect x="0" y="8" width="28" height="2" fill="currentColor"/><rect x="10" y="16" width="18" height="2" fill="currentColor"/></svg><span class="lb mut">Menu</span></button>
+    <div class="zpaper hide-s"><span class="zl1"></span><span class="lb" id="ztag">Home</span>
+      <div class="zdrop" aria-hidden="true"><svg width="230" height="150" viewBox="0 0 230 150" fill="none"><path d="M70 0h80v80" stroke="#080808"/><path d="M150 0L85 65" stroke="#080808"/><circle cx="75" cy="75" r="14" stroke="#080808" stroke-opacity=".22"/><circle id="ztimer" cx="75" cy="75" r="14" stroke="#080808" stroke-width="3" stroke-linecap="round" transform="rotate(-90 75 75)" stroke-dasharray="87.96" stroke-dashoffset="87.96"/><circle cx="75" cy="75" r="3.5" stroke="#080808" stroke-width="1.3" fill="none"/></svg></div>
+    </div>
+  </header>
+
+  <aside class="zrail zl hide-s" aria-label="Social links">
+    <span class="zv" style="height:70px"></span><span class="zdot"></span>
+    <div class="zsoc">
+      <a href="https://www.linkedin.com/in/thalisreboucas/" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21H9z"/></svg></a>
+      <a href="https://github.com/thalisreboucas" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg></a>
+      <a href="https://www.instagram.com/thalisreboucas/" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+    <span class="zbar"></span><span class="zv" style="height:90px"></span>
+    <button class="zplus" data-go="contato"><span style="font-size:20px;line-height:1">+</span><span class="lb">Contact</span></button>
+  </aside>
+
+  <main class="stage" id="stage"><div class="grid" id="grid"></div></main>
+
+  <aside class="zrail zr hide-s">
+    <span class="zv" style="height:160px;margin-top:170px"></span>
+    <span class="zmouse" style="margin-top:50px" aria-hidden="true"></span>
+    <div class="zpg">
+      <button id="prev" aria-label="Previous section"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></button>
+            <button id="next" aria-label="Next section"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="zdots" id="zdots" role="tablist" aria-label="Sections"><button data-go="home" aria-label="Home"><i></i></button><button data-go="sobre" aria-label="About"><i></i></button><button data-go="projetos" aria-label="Projects"><i></i></button><button data-go="stack" aria-label="Skills"><i></i></button><button data-go="trajetoria" aria-label="Journey"><i></i></button><button data-go="contato" aria-label="Contact"><i></i></button></div>
+    </div>
+  </aside>
+</div>
+
+<div id="menu" hidden>
+  <div class="mbg" data-close></div>
+  <nav class="mpanel" aria-label="Main menu"><div class="mword" aria-hidden="true">Menu</div><div class="mlist" id="mlist"></div><div class="mfoot lb"><span class="mut">© 2026 Thalis Rebouças</span><span class="mut">Keys 1 to 6</span></div></nav>
+</div>
+
+<!-- PÔSTERES -->
+
+
+<!-- ===== TELAS ===== -->
+<template id="v-home">
+  <section class="tile hero" style="--a:1/1/7/13" data-w="hero">
+    <div class="hz-bg bg-full" aria-hidden="true">
+      <canvas class="topo" data-topo></canvas>
+      <canvas class="pat" data-pat></canvas>
+      <canvas class="plexus" data-plexus></canvas>
+      <div class="pw" data-depth="6"><canvas class="topo tilt" data-topo2></canvas></div>
+      <div class="pw" data-depth="10"><div class="hb-marq hb-m1"><span>Statistics · Probability · Machine learning · Data · R · Python · SQL · </span><span>Statistics · Probability · Machine learning · Data · R · Python · SQL · </span></div></div>
+      <div class="pw" data-depth="16"><div class="hb-marq hb-m2"><span>Inference · Regression · Shiny · Power BI · Web scraping · Time series · </span><span>Inference · Regression · Shiny · Power BI · Web scraping · Time series · </span></div></div>
+      <div class="hb-dots" data-depth="8"></div>
+      <div class="pw" data-depth="22"><svg class="hb-g hb-g1" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="62"/><path d="M100 4L183 148H17z"/><path d="M100 196L17 52h166z"/><circle cx="100" cy="100" r="6"/><path d="M100 0v200M0 100h200"/></svg></div>
+      <div class="pw" data-depth="30"><svg class="hb-g hb-g2" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90"/><path d="M10 100h180M100 10v180"/><circle cx="100" cy="100" r="30"/><circle cx="100" cy="10" r="5"/><circle cx="100" cy="190" r="5"/><circle cx="10" cy="100" r="5"/><circle cx="190" cy="100" r="5"/></svg></div>
+      <svg class="hb-g hb-g3" data-depth="14" viewBox="0 0 200 200"><path d="M100 10L190 170H10z"/><path d="M100 70L145 150H55z"/><circle cx="100" cy="125" r="18"/><path d="M100 10v160"/></svg>
+      <div class="pw" data-depth="26"><svg class="hb-g hb-g4" viewBox="0 0 200 120"><path d="M0 60C20 0 40 0 60 60s40 60 60 0 40-60 60 0 15 45 20 30"/><path d="M0 80C20 30 40 30 60 80s40 50 60 0 40-50 60 0"/><path d="M0 100C20 60 40 60 60 100s40 40 60 0 40-40 60 0"/></svg></div>
+      <div class="pw" data-depth="18"><svg class="hb-g hb-g5" viewBox="0 0 200 200"><g transform="translate(100 100)"><ellipse rx="96" ry="40"/><ellipse rx="96" ry="40" transform="rotate(60)"/><ellipse rx="96" ry="40" transform="rotate(120)"/><circle r="8"/></g></svg></div>
+      <div class="hb-f" data-depth="12"></div>
+      <div class="hb-scan"></div>
+      <div class="hz-cline"><b></b></div><div class="hz-circ"><i class="c-band"></i><svg class="c-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" class="r0"/><circle cx="100" cy="100" r="99" class="r1"/></svg></div>
+      <div class="hz-type" data-h="type"></div>
+      <div class="hz-vw an" data-h="vw"><span>Data hacker</span><span class="ol">Data hacker</span></div>
+      <div class="hz-ic">
+        <svg class="ic ic-cross" data-s="2 4" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30"/><circle cx="40" cy="40" r="12" stroke-dasharray="3 3"/><path d="M40 2v20M40 58v20M2 40h20M58 40h20"/></svg>
+        <i class="ic-plus" data-s="1 3 4"></i>
+        <span class="ic-code" data-s="0 1 2 3">N 15,000 · σ 1.00<br>x̄ 0.02 · p 0.031<br>R² 0.84 · AIC 212.4</span>
+        <svg class="ic ic-star" data-s="1 3" viewBox="0 0 100 100"><path d="M50 2l7 16 15-9 0 18 17 1-10 14 14 10-16 6 7 16-17-2-3 17-14-10-12 13-6-16-17 6 3-17-17-4 12-13-12-13 17-4-3-17 17 6 6-16z"/><text x="50" y="57" text-anchor="middle">NO</text></svg>
+        <svg class="ic ic-smile" data-s="2" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><circle cx="14" cy="16" r="2" class="f"/><circle cx="26" cy="16" r="2" class="f"/><path d="M11 24c4 6 14 6 18 0"/></svg>
+        <i class="ic-check" data-s="1 2 4"></i>
+        <svg class="ic ic-atom" data-s="2 4" viewBox="0 0 100 100"><g transform="translate(50 50)"><ellipse rx="46" ry="16"/><ellipse rx="46" ry="16" transform="rotate(60)"/><ellipse rx="46" ry="16" transform="rotate(120)"/><circle r="5" class="f"/></g></svg>
+        <span class="ic-arrow" data-s="1 3">↘</span>
+        <svg class="ic ic-reg" data-s="1 4" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><text x="30" y="40" text-anchor="middle">R</text></svg>
+        <i class="ic-ruler" data-s="2 3 4"></i>
+        <svg class="ic ic-eye" data-s="3 4" viewBox="0 0 60 36"><path d="M2 18C12 4 48 4 58 18 48 32 12 32 2 18z"/><circle cx="30" cy="18" r="9"/><circle cx="30" cy="18" r="3" class="f"/></svg>
+      </div>
+      <div class="hz-glx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hb-tags lb"><span>ID 0x7A3 · R 4.4.1</span><span>N = 15,000 pts</span><span>p &lt; 0.05</span></div>
+    </div>
+    <div class="hz-panel" aria-hidden="true"></div>
+    <div class="hz-echo an grg" aria-hidden="true" data-h="echo"><span class="ol">Thalis</span><span class="sd">Thalis</span><span class="ol">Thalis</span></div>
+    <div class="vpzone" aria-hidden="true"></div>
+    <div class="hx hx-frame" aria-hidden="true" style="left:57%;top:14%;width:27%;height:56%"></div>
+    <div class="hx hx-frame" aria-hidden="true" style="left:64%;top:30%;width:30%;height:44%;border-style:dashed;opacity:.5"></div>
+    <div class="hx hx-panel" aria-hidden="true" style="left:83%;top:52%;width:13%;height:30%"><svg class="marble" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#marble)"/></svg><span class="lb">MMXXVI</span></div>
+    <div class="hx hx-wave" aria-hidden="true" style="left:55%;top:73%;width:18%;height:13%"><canvas data-wave></canvas></div>
+    <div class="hx hx-glb" aria-hidden="true" style="left:52.5%;top:20%"><svg viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="13" ry="13"/><ellipse cx="15" cy="15" rx="6" ry="13"/><path d="M2 15h26M4 9h22M4 21h22"/></svg><svg viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="13" ry="13"/><ellipse cx="15" cy="15" rx="6" ry="13"/><path d="M2 15h26M4 9h22M4 21h22"/></svg><svg viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="13" ry="13"/><ellipse cx="15" cy="15" rx="6" ry="13"/><path d="M2 15h26M4 9h22M4 21h22"/></svg></div>
+    <div class="hx hx-chv" aria-hidden="true" style="left:90%;top:24%"><svg viewBox="0 0 34 22"><path d="M3 19L17 5l14 14"/></svg><svg viewBox="0 0 34 22"><path d="M3 19L17 5l14 14"/></svg><svg viewBox="0 0 34 22"><path d="M3 19L17 5l14 14"/></svg><svg viewBox="0 0 34 22"><path d="M3 19L17 5l14 14"/></svg></div>
+    <svg class="hx hx-x" viewBox="0 0 120 120" aria-hidden="true" style="left:74%;top:66%"><path d="M60 60C30 20 0 30 10 60s50 30 50 0zM60 60c30-40 60-30 50 0s-50 30-50 0zM60 60C20 90 30 120 60 110s30-50 0-50zM60 60c40-30 30-60 0-50s-30 50 0 50z"/></svg>
+    <i class="hx hx-br" aria-hidden="true" style="left:60%;top:22%;border-left-width:1.5px;border-top-width:1.5px"></i>
+    <i class="hx hx-br" aria-hidden="true" style="left:calc(80% - 28px);top:22%;border-right-width:1.5px;border-top-width:1.5px"></i>
+    <i class="hx hx-br" aria-hidden="true" style="left:60%;top:calc(76% - 28px);border-left-width:1.5px;border-bottom-width:1.5px"></i>
+    <i class="hx hx-tg" aria-hidden="true" style="left:56%;top:48%"></i><i class="hx hx-tg" aria-hidden="true" style="left:81%;top:12%"></i><i class="hx hx-tg" aria-hidden="true" style="left:95%;top:46%"></i>
+    <span class="hz-vt vt lb" aria-hidden="true">Thalis Rebouças · Statistician &amp; Data Hacker · Fortaleza, Brazil</span>
+    <div class="hz-count"><span data-h="num">01</span><span class="mut">/ 04</span></div>
+    <div class="hz-coord lb"><i></i><span>-3.7319</span><span>-38.5267</span></div>
+    <div class="hz-txt">
+      <span class="lb k" data-h="kick" style="color:var(--ink)">Hi, I&#39;m</span>
+      <h1 class="an hz-title" data-h="title">Thalis<br><span class="ol">Rebouças</span></h1>
+      <p data-h="desc" class="hz-desc">Statistician, data scientist and data hacker. I know a thing or two about programming and data.</p>
+      <button class="btn" data-go="projetos">See projects <span>→</span></button>
+    </div>
+    <div class="hz-lbox lbox" aria-hidden="true">
+      <div class="bc"></div>
+      <span class="lb" style="font-size:9px">Serial no. THR-2019-FOR</span>
+      <div class="ico">
+        <svg viewBox="0 0 24 24" class="glyph"><path d="M2 20c4 0 5-14 10-14s6 14 10 14"/></svg>
+        <svg viewBox="0 0 24 24" class="glyph"><circle cx="6" cy="16" r="1.5"/><circle cx="10" cy="11" r="1.5"/><circle cx="15" cy="13" r="1.5"/><circle cx="19" cy="6" r="1.5"/><path d="M3 20L21 4"/></svg>
+        <svg viewBox="0 0 24 24" class="glyph"><rect x="5" y="7" width="14" height="11"/><path d="M12 7V3M9 12h1M14 12h1M9 15h6"/></svg>
+      </div>
+    </div>
+    <div class="hz-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <svg class="badge" viewBox="0 0 200 200" aria-hidden="true" style="right:31%;top:13%"><defs><path id="bcirc" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#bcirc" textLength="486" lengthAdjust="spacing">THALIS REBOUÇAS ® — STATISTICIAN — DATA HACKER — </textPath></text><circle cx="100" cy="100" r="22"/><path d="M100 90v20M90 100h20"/></svg>
+        <svg class="spk" viewBox="0 0 24 24" aria-hidden="true" style="left:20%;top:16%"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
+    <svg class="spk" viewBox="0 0 24 24" aria-hidden="true" style="right:12%;top:70%;animation-delay:1.2s;width:16px;height:16px"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
+    <span class="pillb" aria-hidden="true" style="left:5%;top:24%">MMXXVI</span>
+    <div class="hz-nav">
+      <span class="lb mut">//</span><span class="ln" style="width:44px"></span>
+      <button class="rb" data-hp aria-label="Previous slide"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="rb" data-hn aria-label="Next slide"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="hz-pause" data-hpause aria-label="Pause the slides" aria-pressed="false"><span class="pi"><i></i><i></i></span><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+      <span class="ln" style="flex:1 1 auto"></span>
+    </div>
+    <button class="hz-explore lb" data-go="sobre">Start exploring <span>→</span></button>
+  </section>
+</template>
+
+<template id="v-sobre">
+  <section class="tile nb tr bgfx" data-w="bgfx" data-words="Probability · Statistics · Programming · Data · " data-pat="radial" style="--a:1/1/7/13;padding:0"></section>
+  <section class="tile tr" style="--a:1/1/2/8;flex-direction:row;align-items:flex-end;justify-content:space-between;padding:18px 30px">
+    <h2 class="wd glitch" data-text="about me." style="font-size:clamp(56px,9.5vh,110px)">about me.</h2><span class="lb mut" style="padding-bottom:12px"><span class="br">02</span> / 06</span>
+  </section>
+  <section class="tile tr" style="--a:2/1/4/5;padding:18px 30px">
+    <div style="font-size:14.5px;color:var(--ink2);overflow:auto;flex:1 1 auto" data-lenis><div>
+      <p style="margin:0 0 10px">Hi, my name is Thalis. I was born in Rio de Janeiro on March 28 and I live in Ceará, Brazil. I am a football fan, especially of <b style="color:var(--ink)">Flamengo</b>, and I love online games.</p>
+      <p style="margin:0 0 10px">I studied Statistics at the Federal University of Ceará and fell in love with <b style="color:var(--ink)">probability, programming and data analysis</b>, above all for the impact probability has on my approach and my projects, something I learned from Professor Mauricio.</p>
+      <p style="margin:0">I am keen on using statistics to solve real-world problems, in academic projects as well as data and automation work. Since I was a kid I was better at math than at languages, and programming always came easily to me.</p>
+    </div></div>
+  </section>
+  <section class="tile" style="--a:2/5/5/8;background:rgba(8,8,8,.88);border:1px solid var(--ln);padding:18px 22px"><div class="chart" data-w="dist"></div></section>
+  <section class="tile pp" style="--a:4/1/5/5;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:10px 20px" data-w="keys">
+    <span class="lb kw-lbl" aria-hidden="true">// field</span><span class="kw" aria-live="polite"><span class="key">S</span><span class="key">T</span><span class="key">A</span><span class="key">T</span><span class="key">I</span><span class="key">S</span><span class="key">T</span><span class="key">I</span><span class="key">C</span><span class="key">S</span></span><i class="kcar" aria-hidden="true"></i>
+  </section>
+  <section class="tile red" style="--a:5/1/7/8;padding:0;justify-content:space-between">
+    <div class="dk" aria-hidden="true"></div>
+    <div class="mq an" aria-hidden="true"><span>Machine learning ✱ Data analysis ✱ Sound engineering ✱ Music ✱ Games ✱ </span><span>Machine learning ✱ Data analysis ✱ Sound engineering ✱ Music ✱ Games ✱ </span></div>
+    <div style="position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(8,8,8,.35)">
+      <div class="it"><b>Machine learning</b>Statistical modelling that teaches computers to find patterns.</div>
+      <div class="it"><b>Data analysis</b>Where I have put theory into practice the most.</div>
+      <div class="it"><b>Sound engineering</b>4+ years self-taught: live P.A. and rigging.</div>
+      <div class="it"><b>Music</b>Percussion and trombone. Inspiration: Glenn Miller.</div>
+    </div>
+  </section>
+  <section class="tile tr vpt" style="--a:1/8/7/13"><i class="ck c1"></i><i class="ck c2"></i><i class="ck c3"></i><i class="ck c4"></i>
+    <span class="lb vt" style="position:absolute;right:24px;top:30px;color:var(--mut)">Gaussian surface · 3 peaks</span>
+    <div class="stk" style="font-size:clamp(20px,2.2vw,32px)"><span>Statistics</span><span>Statistics</span><span>Statistics</span></div>
+    <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div class="rlab"><b>R</b><span>R language · 89.9%<br>Since 2019 · UFC</span></div>
+      <div class="lbox" style="max-width:170px"><div class="bc" style="color:var(--mut);height:26px"></div><span class="lb mut" style="font-size:8.5px">São Gonçalo, RJ → Fortaleza, CE</span></div>
+    </div>
+  </section>
+</template>
+
+<template id="v-projetos">
+  <section class="tile nb tr bgfx vpt" data-w="bgfx" data-words="R · Python · Shiny · Machine learning · Web scraping · " style="--a:1/1/7/13;padding:0"></section>
+  <section class="tile tr" style="--a:1/1/7/3;align-items:center;justify-content:center;padding:0">
+    <div class="an vt" style="font-size:clamp(90px,15vh,170px);display:flex;white-space:nowrap"><span>Projects</span><span class="ol">Projects</span></div>
+  </section>
+  <section class="tile tr" style="--a:1/3/2/13;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:14px 30px">
+    <p style="margin:0;font-weight:700;font-size:clamp(16px,1.6vw,22px);letter-spacing:-.01em;max-width:560px">Statistics and machine learning in <span class="circ">R and Python<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 34C10 12 70 4 120 6s76 12 72 28-60 22-110 20S2 46 10 26 60 2 110 4"/></svg></span>, from the blog.</p>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap" data-w="filter">
+      <button class="pill" aria-pressed="true" data-f="*">All</button><span class="chev">▶▶</span><button class="pill" aria-pressed="false" data-f="power bi">Power BI</button><span class="chev">▶▶</span><button class="pill" aria-pressed="false" data-f="r">R</button><span class="chev">▶▶</span><button class="pill" aria-pressed="false" data-f="machine learning">ML</button><span class="chev">▶▶</span><button class="pill" aria-pressed="false" data-f="shiny">Shiny</button><span class="chev">▶▶</span><button class="pill" aria-pressed="false" data-f="python">Python</button>
+    </div>
+  </section>
+  <section class="tile tr nb" style="--a:2/3/7/13;padding:0" data-w="car">
+    <div class="car">
+      <a class="pc pc-blog" href="{{ "post/" | relLangURL }}"><span class="lb k">Blog · R and Python</span><span class="an ol" style="font-size:90px;line-height:.9">Blog</span><span class="lb mut">{{ len (where .Site.RegularPages "Section" "post") }} posts</span><span class="lb">See all posts ↗</span></a>
+      {{- $posts := where .Site.RegularPages "Section" "post" -}}
+      {{- range $i, $p := first 12 $posts.ByDate.Reverse -}}
+      {{- $tags := apply (default (slice) $p.Params.tags) "lower" "." -}}
+      <a class="pc proj" href="{{ $p.RelPermalink }}" data-tags="|{{ delimit $tags "|" }}|"><div class="ht">{{ with $p.Params.image }}<img src="{{ . | relURL }}" alt="">{{ else }}<svg class="marble" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" filter="url(#marble)"/></svg>{{ end }}<i class="duo"></i></div><span class="an ix ol">{{ printf "%02d" (add $i 1) }}</span><span class="lb mut">{{ delimit (first 2 (default (slice) $p.Params.tags)) " · " }} · {{ $p.Date.Format "01.2006" }}</span><h3 class="an">{{ $p.Title }}</h3><span class="lb">Read post ↗</span></a>
+      {{- end }}
+    </div>
+    <div class="carnav"><button class="rb" data-cp aria-label="Previous"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button class="rb" data-cn aria-label="Next"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  </section>
+</template>
+
+<template id="v-stack">
+  <section class="tile nb tr bgfx" data-w="bgfx" data-words="R · SQL · Python · Power BI · HTML5 · JavaScript · " style="--a:1/1/7/13;padding:0"></section>
+  <section class="tile tr vpt nb" style="--a:1/7/7/13;padding:28px 30px"><span class="lb">Lorenz attractor</span><span class="lb mut ds" style="margin-top:auto;align-self:flex-end"></span></section>
+  <section class="tile tr" style="--a:1/1/2/7;flex-direction:row;align-items:flex-end;justify-content:space-between;padding:16px 30px">
+    <div style="display:flex;align-items:flex-end;gap:18px"><h2 class="an glitch" data-text="Skills" style="font-size:clamp(60px,10vh,110px)">Skills</h2><div class="haz" style="width:110px;height:34px;margin-bottom:8px" aria-hidden="true"></div></div>
+    <span class="lb mut sk-note" style="max-width:240px;text-align:right">My own estimate, based on what I have studied and put into practice</span>
+  </section>
+  <section class="tile tr nb" style="--a:2/1/7/7;padding:0">
+    <div class="rings" data-w="rings">
+      <div class="rg red"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="p" cx="50" cy="50" r="42" data-v="97.5"/></svg><b class="an">97.5%</b><span class="lb">Power BI</span></div>
+      <div class="rg"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="p" cx="50" cy="50" r="42" data-v="90"/></svg><b class="an">90%</b><span class="lb">SQL</span></div>
+      <div class="rg"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="p" cx="50" cy="50" r="42" data-v="89.9"/></svg><b class="an">89.9%</b><span class="lb">R</span></div>
+      <div class="rg"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="p" cx="50" cy="50" r="42" data-v="80"/></svg><b class="an">80%</b><span class="lb">Python</span></div>
+      <div class="rg"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="p" cx="50" cy="50" r="42" data-v="75"/></svg><b class="an">75%</b><span class="lb">HTML5</span></div>
+      <div class="rg"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="p" cx="50" cy="50" r="42" data-v="80"/></svg><b class="an">80%</b><span class="lb">JavaScript</span></div>
+    </div>
+  </section>
+  <section class="tile" style="--a:4/7/7/10;background:rgba(8,8,8,.88);border:1px solid var(--ln)">
+    <span class="lb k">Résumé items by area</span>
+    <div class="dnt" data-w="donut" data-unit="items" data-title="Résumé items by area" data-donut='[{"l":"Dashboards and BI","v":9},{"l":"Integration and APIs","v":6},{"l":"Automation and RPA","v":6},{"l":"Data science and ML","v":6},{"l":"AI and agents","v":5},{"l":"Microsoft 365 and cloud","v":5},{"l":"Orchestration","v":3}]'></div>
+  </section>
+  <section class="tile g" style="--a:4/10/7/13;background:rgba(8,8,8,.88);border:1px solid var(--ln);gap:10px">
+    <div style="display:flex;justify-content:space-between"><span class="mono">NS-004 · THR</span><svg class="spk" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg></div>
+    <div class="mono">STACK: R · SQL · PY · BI · LANGUAGES: PT · EN C1</div>
+    <div class="chart sc" data-w="scatter" title="Click to switch the dataset"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="mono" style="font-size:10px">SIGNAL_NOISE_RATIO: 87%</span><span class="snr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i></span></div>
+  </section>
+</template>
+
+<template id="v-trajetoria">
+  <section class="tile pp" style="--a:1/1/7/5;padding:0;align-items:center;justify-content:center">
+    <div class="an vt" style="font-size:clamp(100px,17vh,200px);display:flex;white-space:nowrap;color:var(--bg)"><span>Journey</span><span class="ol">Journey</span></div>
+    <span class="lb" style="position:absolute;left:24px;bottom:24px;color:#5a5a5a">05 / 06 · Academic and professional life</span>
+  </section>
+  <section class="tile nb tr bgfx" data-w="bgfx" data-words="Gauss · Liber · PWR Gestão · UFC · Military School · " style="--a:1/5/7/13;padding:0"></section>
+  <section class="tile tr" style="--a:1/5/2/11;padding:0 30px;justify-content:center" data-w="tline">
+    <div class="tlx"><span class="tlx-ln"></span><span class="tlx-fill"></span>
+      <button data-i="0"><i></i><span class="lb">2012</span></button><button data-i="1"><i></i><span class="lb">2019</span></button><button data-i="2"><i></i><span class="lb">2019</span></button><button data-i="3"><i></i><span class="lb">2022</span></button><button data-i="4"><i></i><span class="lb">2023</span></button>
+    </div>
+  </section>
+  <div class="tile tr nb" aria-hidden="true" style="--a:2/5/7/9;padding:0;flex-direction:row;justify-content:flex-end;gap:22px;padding:40px 34px 40px 0;pointer-events:none">
+    <div style="position:relative;width:46px;height:78%;align-self:center;overflow:hidden"><svg class="marble" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#marble)"/></svg></div>
+    <div style="position:relative;width:46px;height:78%;align-self:center;overflow:hidden"><svg class="marble" preserveAspectRatio="none" style="transform:scaleY(-1)"><rect width="100%" height="100%" filter="url(#marble)"/></svg></div>
+  </div>
+  <section class="tile tr" style="--a:2/5/7/9;padding:26px 150px 26px 30px;justify-content:flex-end" data-tld>
+    <div class="echo an" style="font-size:clamp(80px,14vh,160px)" data-tl="y"><span class="ol">2023</span><span>2023</span></div>
+    <h3 data-tl="t" style="margin:0;font-size:24px;font-weight:900;letter-spacing:-.03em">Data Analyst (Mid-level)</h3>
+    <span class="lb mut" data-tl="o">PWR Gestão · current</span>
+    <p data-tl="d" style="margin:0;color:var(--ink2);max-width:440px">Technology and Innovation team.</p>
+  </section>
+  <section class="tile tr vpt nb" style="--a:2/9/4/13"><i class="ck c1"></i><i class="ck c2"></i><i class="ck c3"></i><i class="ck c4"></i><span class="lb mut ds" style="margin-top:auto"></span></section>
+  <section class="tile" style="--a:4/9/6/13;background:rgba(8,8,8,.88);border:1px solid var(--ln)">
+    <span class="lb k">Professional experience by company</span>
+    <div class="dnt" data-w="donut" data-fmt="anos" data-unit="years" data-title="Years of experience by company" data-donut='[{"l":"PWR Gestão · Sep 2023–now","v":"since:2023-09"},{"l":"Gauss · Jun 2019–Jan 2022","v":31},{"l":"Liberdata · Jan 2022–Sep 2023","v":20}]'></div>
+  </section>
+  <a class="tile" href="/en/cv/" style="--a:6/9/7/13;background:var(--ink);color:var(--bg);flex-direction:row;align-items:center;justify-content:space-between"><span class="an" style="font-size:36px">See résumé</span><span style="font-size:26px">↗</span></a>
+</template>
+
+<template id="v-contato">
+  <section class="tile nb tr bgfx" data-w="bgfx" data-words="Contact · E-mail · LinkedIn · GitHub · Instagram · Fortaleza · " data-pat="ring" style="--a:1/1/7/13;padding:0"></section>
+  <section class="tile tr vpt nb" style="--a:1/8/6/13"><i class="ck c1"></i><i class="ck c2"></i><i class="ck c3"></i><i class="ck c4"></i><span class="lb mut ds" style="margin-top:auto"></span>
+    <button class="graf" data-go="home" aria-label="Back to top">
+      <span class="gf-halo" aria-hidden="true"></span>
+      <svg class="gf-drip" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M34 0v30a4 4 0 0 0 8 0V0zM92 0v52a4.5 4.5 0 0 0 9 0V0zM150 0v20a3.5 3.5 0 0 0 7 0V0zM176 0v36a3 3 0 0 0 6 0V0z"/></svg>
+      <span class="gf-t">top</span>
+      <svg class="gf-arrow" viewBox="0 0 60 90" aria-hidden="true"><path d="M30 84V10M6 34L30 6l24 28"/></svg>
+    </button>
+  </section>
+  <section class="tile tr nb" style="--a:1/1/3/8;padding:8px 30px 0;justify-content:center">
+    <div class="stk warp" style="font-size:clamp(38px,6.2vh,62px);text-align:left"><span style="color:transparent;-webkit-text-stroke:1px var(--ink)">Contact</span><span>Contact</span><span>Contact</span><span style="color:var(--ink);-webkit-text-stroke:0">Contact</span><span>Contact</span></div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:6px" aria-hidden="true"><span class="pillb" style="font-size:10px;padding:4px 14px">2026</span><div class="chv"><svg viewBox="0 0 18 22"><path d="M4 2l9 9-9 9"/></svg><svg viewBox="0 0 18 22"><path d="M4 2l9 9-9 9"/></svg><svg viewBox="0 0 18 22"><path d="M4 2l9 9-9 9"/></svg></div></div>
+  </section>
+  <section class="tile pp" style="--a:3/1/6/5;gap:0;padding:0">
+    <div class="shp"><span class="lb">Sender</span><b>Thalis Rebouças</b><span>Fortaleza, Ceará · Brazil</span></div>
+    <a class="shp r" href="https://www.linkedin.com/in/thalisreboucas/"><span class="lb">LinkedIn</span><b>/in/thalisreboucas ↗</b></a>
+    <a class="shp r" href="https://github.com/thalisreboucas"><span class="lb">GitHub</span><b>/thalisreboucas ↗</b></a>
+    <a class="shp r" href="https://www.instagram.com/thalisreboucas/"><span class="lb">Instagram</span><b>@thalisreboucas ↗</b></a>
+    <div class="shp" style="flex:1 1 auto;justify-content:flex-end"><span class="lb">E-mail</span><b style="font-size:13px;overflow-wrap:anywhere">thalisreboucasdeoliveira@gmail.com</b><div class="bc" style="margin-top:10px;height:28px"></div></div>
+  </section>
+  <form class="tile" style="--a:3/5/6/8;background:rgba(17,17,17,.88);gap:14px" data-w="form" novalidate>
+    <span class="lb k">Send a message</span>
+    <label class="uf lb mut">Name<input name="nome" autocomplete="name"></label>
+    <label class="uf lb mut">E-mail<input name="email" type="email" autocomplete="email"></label>
+    <label class="uf lb mut">Message<input name="msg"></label>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto"><button class="btn" type="submit">Send ↗</button><span class="lb mut" data-msg></span></div>
+  </form>
+  <section class="tile nb" style="--a:6/1/7/13;padding:0;background:var(--br);color:var(--bg);justify-content:center">
+    <div class="mq an" style="font-size:clamp(60px,9vh,100px);-webkit-text-stroke:0" aria-hidden="true"><span>Thalis Rebouças ✱ Statistician ✱ Data hacker ✱ </span><span>Thalis Rebouças ✱ Statistician ✱ Data hacker ✱ </span></div>
+  </section>
+  <style>.uf{display:flex;flex-direction:column;gap:6px}.uf input{background:transparent;border:0;border-bottom:1px solid #444;color:var(--ink);font:16px Montserrat;padding:8px 0;border-radius:0}.uf input:focus{outline:none;border-color:var(--ink)}</style>
+</template>
+
+<script src="/vendor/three.min.js"></script>
+<script src="/vendor/gsap.min.js"></script>
+<script src="/vendor/lenis.min.js"></script>
+<script src="/js/donut.js"></script>
+<script src="/js/scene.js"></script>
+<script src="/js/fx.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

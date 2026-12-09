@@ -15,9 +15,9 @@ window.thrDonut = function (el) {
     segs += `<circle cx="60" cy="60" r="46" fill="none" stroke="${COLS[i % COLS.length]}" stroke-width="14" stroke-dasharray="0 ${C}" data-len="${Math.max(0, len - gap)}" data-off="${-acc}" stroke-dashoffset="${-acc}"/>`;
     acc += len;
   });
-  const fmt = el.dataset.fmt === 'anos' ? (total / 12).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) : total;
-  el.innerHTML = `<div class="dn-fig"><svg viewBox="0 0 120 120" role="img" aria-label="${el.dataset.title || 'Gráfico de rosca'}"><circle cx="60" cy="60" r="46" fill="none" stroke="#1B1B1B" stroke-width="14"/>${segs}</svg><div class="dn-c"><b class="an">${fmt}</b><span class="lb">${el.dataset.unit || ''}</span></div></div>
-    <ul class="dn-lg">${data.map((d, i) => `<li><i style="background:${COLS[i % COLS.length]}"></i><span>${d.l}</span><b>${el.dataset.fmt === 'anos' ? (d.v / 12).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' a' : d.v}</b></li>`).join('')}</ul>`;
+  const fmt = el.dataset.fmt === 'anos' ? (total / 12).toLocaleString(THR_LOC, { maximumFractionDigits: 1 }) : total;
+  el.innerHTML = `<div class="dn-fig"><svg viewBox="0 0 120 120" role="img" aria-label="${el.dataset.title || tr('Gráfico de rosca', 'Donut chart')}"><circle cx="60" cy="60" r="46" fill="none" stroke="#1B1B1B" stroke-width="14"/>${segs}</svg><div class="dn-c"><b class="an">${fmt}</b><span class="lb">${el.dataset.unit || ''}</span></div></div>
+    <ul class="dn-lg">${data.map((d, i) => `<li><i style="background:${COLS[i % COLS.length]}"></i><span>${d.l}</span><b>${el.dataset.fmt === 'anos' ? (d.v / 12).toLocaleString(THR_LOC, { maximumFractionDigits: 1 }) + tr(' a', ' y') : d.v}</b></li>`).join('')}</ul>`;
   const cs = el.querySelectorAll('circle[data-len]');
   cs.forEach((c, i) => {
     const L = +c.dataset.len;

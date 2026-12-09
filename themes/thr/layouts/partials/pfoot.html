@@ -1,12 +1,13 @@
+{{- $en := eq site.Language.Lang "en" -}}
 <footer class="pfoot">
-  <div class="pf-marq an" aria-hidden="true"><span>Thalis Rebouças ✱ Estatístico ✱ Data hacker ✱ </span><span>Thalis Rebouças ✱ Estatístico ✱ Data hacker ✱ </span></div>
+  <div class="pf-marq an" aria-hidden="true"><span>Thalis Rebouças ✱ {{ if $en }}Statistician{{ else }}Estatístico{{ end }} ✱ Data hacker ✱ </span><span>Thalis Rebouças ✱ {{ if $en }}Statistician{{ else }}Estatístico{{ end }} ✱ Data hacker ✱ </span></div>
   <div class="pf-row">
     <span class="lb mut">© {{ now.Year }} Thalis Rebouças · {{ .Site.Params.location }}</span>
-    <span class="lb mut">Feito com R, Python, Hugo e blogdown</span>
-    <button class="graf" data-top aria-label="Voltar ao topo">
+    <span class="lb mut">{{ if $en }}Made with R, Python, Hugo and blogdown{{ else }}Feito com R, Python, Hugo e blogdown{{ end }}</span>
+    <button class="graf" data-top aria-label="{{ if $en }}Back to top{{ else }}Voltar ao topo{{ end }}">
       <span class="gf-halo" aria-hidden="true"></span>
       <svg class="gf-drip" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M34 0v30a4 4 0 0 0 8 0V0zM92 0v52a4.5 4.5 0 0 0 9 0V0zM150 0v20a3.5 3.5 0 0 0 7 0V0zM176 0v36a3 3 0 0 0 6 0V0z"/></svg>
-      <span class="gf-t">topo</span>
+      <span class="gf-t">{{ if $en }}top{{ else }}topo{{ end }}</span>
       <svg class="gf-arrow" viewBox="0 0 60 90" aria-hidden="true"><path d="M30 84V10M6 34L30 6l24 28"/></svg>
     </button>
   </div>

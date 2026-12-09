@@ -7,14 +7,14 @@
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 
   const VIEWS = [
-    { id: 'home', n: '01', t: 'Home', shape: 'network', ds: 'Esfera em rede' },
-    { id: 'sobre', n: '02', t: 'Sobre', shape: 'gauss', ds: 'Superfície gaussiana' },
-    { id: 'projetos', n: '03', t: 'Projetos', shape: 'candles', ds: 'Série temporal · 34 candles' },
+    { id: 'home', n: '01', t: 'Home', shape: 'network', ds: tr('Esfera em rede', 'Networked sphere') },
+    { id: 'sobre', n: '02', t: tr('Sobre', 'About'), shape: 'gauss', ds: tr('Superfície gaussiana', 'Gaussian surface') },
+    { id: 'projetos', n: '03', t: tr('Projetos', 'Projects'), shape: 'candles', ds: tr('Série temporal · 34 candles', 'Time series · 34 candles') },
     { id: 'stack', n: '04', t: 'Skills', shape: 'lorenz', ds: 'σ 10 · ρ 28 · β 8/3' },
-    { id: 'trajetoria', n: '05', t: 'Trajetória', shape: 'helix', ds: 'Hélice temporal · 5 marcos' },
-    { id: 'contato', n: '06', t: 'Contato', shape: 'sphere', ds: 'Globo · Fortaleza em brasa' }
+    { id: 'trajetoria', n: '05', t: tr('Trajetória', 'Journey'), shape: 'helix', ds: tr('Hélice temporal · 5 marcos', 'Time helix · 5 milestones') },
+    { id: 'contato', n: '06', t: tr('Contato', 'Contact'), shape: 'sphere', ds: tr('Globo · Fortaleza em brasa', 'Globe · Fortaleza glowing') }
   ];
-  const EXTRA = [{ href: 'post/', t: 'Blog' }, { href: 'livro/', t: 'Livro' }, { href: 'cv/', t: 'Currículo' }];
+  const EXTRA = [{ href: 'post/', t: 'Blog' }, { href: tr('livro/', '/livro/'), t: tr('Livro', 'Book (PT)') }, { href: 'cv/', t: tr('Currículo', 'Résumé') }];
   const grid = $('#grid');
   let cur = -1, busy = false, cleanups = [], lenisList = [];
 
@@ -111,7 +111,7 @@
     return () => (alive = false);
   }
   /* padrões de fundo: malha, pontos em onda, leque de linhas, grade em perspectiva, buraco de minhoca, texto radial e anel */
-  const PWORDS = ['ESTATÍSTICA', 'PROBABILIDADE', 'R', 'PYTHON', 'SQL', 'POWER BI', 'MACHINE LEARNING', 'REGRESSÃO', 'INFERÊNCIA', 'SHINY', 'DADOS', 'BAYES', 'MONTE CARLO', 'SÉRIES TEMPORAIS', 'CLUSTER', 'ETL', 'API', 'RPA', 'DAX', 'GAUSS', 'POISSON', 'MARKOV', 'LORENZ', 'ENTROPIA'];
+  const PWORDS = THR_EN ? ['STATISTICS', 'PROBABILITY', 'R', 'PYTHON', 'SQL', 'POWER BI', 'MACHINE LEARNING', 'REGRESSION', 'INFERENCE', 'SHINY', 'DATA', 'BAYES', 'MONTE CARLO', 'TIME SERIES', 'CLUSTER', 'ETL', 'API', 'RPA', 'DAX', 'GAUSS', 'POISSON', 'MARKOV', 'LORENZ', 'ENTROPY'] : ['ESTATÍSTICA', 'PROBABILIDADE', 'R', 'PYTHON', 'SQL', 'POWER BI', 'MACHINE LEARNING', 'REGRESSÃO', 'INFERÊNCIA', 'SHINY', 'DADOS', 'BAYES', 'MONTE CARLO', 'SÉRIES TEMPORAIS', 'CLUSTER', 'ETL', 'API', 'RPA', 'DAX', 'GAUSS', 'POISSON', 'MARKOV', 'LORENZ', 'ENTROPIA'];
   function pattern(cv) {
     if (!cv) return { set() {}, stop() {} };
     const ctx = cv.getContext('2d'); let alive = true, name = null, w = 0, h = 0, last = 0, seed = [];
@@ -259,10 +259,10 @@
   const W = {
     hero(el) {
       const S = [
-        { k: 'Olá, eu sou', t: 'Thalis<br><span class="ol">Rebouças</span>', e: 'Thalis', d: 'Estatístico, cientista de dados e data hacker. Entendo um pouco de programação e dados.', shape: 'network', bg: 'full', pat: null, vw: 'Data hacker', type: { k: 'run', t: 'Thalis Rebouças ✱ Estatístico ✱ Data hacker ✱ ' } },
-        { k: 'Análise de dados', t: 'Estatística<br><span class="ol">aplicada</span>', e: 'Dados', d: 'Probabilidade, programação e análise de dados para entender o que está acontecendo e como os dados se comportam.', shape: 'gauss', bg: 'left', pat: 'dots', vw: 'Probabilidade', type: { k: 'stack', t: ['ES', 'TA', 'T'], side: 'l' } },
-        { k: 'Machine learning', t: 'Ensinar<br><span class="ol">padrões</span>', e: 'Neural', d: 'Modelagem estatística para ensinar padrões ao computador, com R e Python, em projetos acadêmicos e para empresas.', shape: 'brain', bg: 'none', pat: 'fan', vw: 'Redes neurais', type: { k: 'vw' } },
-        { k: 'Machine learning · R e Python', t: 'Modelos e<br><span class="ol">dashboards</span>', e: 'Modelos', vert: true, d: 'Machine learning em projetos para empresas, dashboards dinâmicos e RPA para tarefas repetitivas.', shape: 'lorenz', bg: 'left', pat: 'grid3d', vw: 'Dashboards', type: { k: 'stack', t: ['DA', 'SH', 'BI'], side: 'r' } }
+        { k: tr('Olá, eu sou', 'Hi, I\'m'), t: 'Thalis<br><span class="ol">Rebouças</span>', e: 'Thalis', d: tr('Estatístico, cientista de dados e data hacker. Entendo um pouco de programação e dados.', 'Statistician, data scientist and data hacker. I know a thing or two about programming and data.'), shape: 'network', bg: 'full', pat: null, vw: 'Data hacker', type: { k: 'run', t: tr('Thalis Rebouças ✱ Estatístico ✱ Data hacker ✱ ', 'Thalis Rebouças ✱ Statistician ✱ Data hacker ✱ ') } },
+        { k: tr('Análise de dados', 'Data analysis'), t: tr('Estatística<br><span class="ol">aplicada</span>', 'Applied<br><span class="ol">statistics</span>'), e: tr('Dados', 'Data'), d: tr('Probabilidade, programação e análise de dados para entender o que está acontecendo e como os dados se comportam.', 'Probability, programming and data analysis to understand what is going on and how the data behaves.'), shape: 'gauss', bg: 'left', pat: 'dots', vw: tr('Probabilidade', 'Probability'), type: { k: 'stack', t: THR_EN ? ['ST', 'AT', 'S'] : ['ES', 'TA', 'T'], side: 'l' } },
+        { k: 'Machine learning', t: tr('Ensinar<br><span class="ol">padrões</span>', 'Teaching<br><span class="ol">patterns</span>'), e: 'Neural', d: tr('Modelagem estatística para ensinar padrões ao computador, com R e Python, em projetos acadêmicos e para empresas.', 'Statistical modelling that teaches computers to find patterns, in R and Python, for academic projects and companies.'), shape: 'brain', bg: 'none', pat: 'fan', vw: tr('Redes neurais', 'Neural networks'), type: { k: 'vw' } },
+        { k: tr('Machine learning · R e Python', 'Machine learning · R and Python'), t: tr('Modelos e<br><span class="ol">dashboards</span>', 'Models and<br><span class="ol">dashboards</span>'), e: tr('Modelos', 'Models'), vert: true, d: tr('Machine learning em projetos para empresas, dashboards dinâmicos e RPA para tarefas repetitivas.', 'Machine learning in business projects, dynamic dashboards and RPA for repetitive tasks.'), shape: 'lorenz', bg: 'left', pat: 'grid3d', vw: 'Dashboards', type: { k: 'stack', t: ['DA', 'SH', 'BI'], side: 'r' } }
       ];
       const pat = pattern(el.querySelector('[data-pat]'));
       const bgEl = el.querySelector('.hz-bg'), icons = [...el.querySelectorAll('.hz-ic>*')], bars = [...el.querySelectorAll('.hz-glx i')];
@@ -312,7 +312,7 @@
         if (first) return;
         SCENE.morph(s.shape); glitch(s.glitch ? 12 : 7);
         gsap.to([q('title'), q('desc')], { y: -40, opacity: 0, duration: D(0.35), ease: 'power2.in', stagger: 0.05, onComplete: () => {
-          el.querySelector('.hz-txt').classList.toggle('is-vert', !!s.vert); el.classList.toggle('vmode', !!s.vert); q('title').innerHTML = s.vert ? `<span class="vtx">${s.t}</span>` : s.t; q('desc').textContent = s.d; q('kick').textContent = s.k; q('num').textContent = '0' + (i + 1);
+          const vt = !!s.vert && innerWidth > 900; el.querySelector('.hz-txt').classList.toggle('is-vert', vt); el.classList.toggle('vmode', vt); q('title').innerHTML = vt ? `<span class="vtx">${s.t}</span>` : s.t; q('desc').textContent = s.d; q('kick').textContent = s.k; q('num').textContent = '0' + (i + 1);
           q('echo').innerHTML = `<span class="ol">${s.e}</span><span class="sd">${s.e}</span><span class="ol">${s.e}</span>`;
           gsap.fromTo([q('title'), q('desc')], { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: D(0.8), ease: 'expo.out', stagger: 0.08 });
           gsap.fromTo(q('echo').children, { xPercent: 12, opacity: 0 }, { xPercent: 0, opacity: 1, duration: D(1.1), ease: 'expo.out', stagger: 0.08 });
@@ -335,7 +335,7 @@
       el.querySelector('[data-hp]').addEventListener('click', () => { show(i - 1); auto(); });
       el.querySelector('[data-hn]').addEventListener('click', () => { show(i + 1); auto(); });
       const pb = el.querySelector('[data-hpause]');
-      if (pb) pb.addEventListener('click', () => { paused = !paused; pb.setAttribute('aria-pressed', paused); pb.setAttribute('aria-label', paused ? 'Continuar os slides' : 'Pausar os slides'); el.classList.toggle('paused', paused); if (tw) paused ? tw.pause() : tw.resume(); else auto(); });
+      if (pb) pb.addEventListener('click', () => { paused = !paused; pb.setAttribute('aria-pressed', paused); pb.setAttribute('aria-label', paused ? tr('Continuar os slides', 'Resume the slides') : tr('Pausar os slides', 'Pause the slides')); el.classList.toggle('paused', paused); if (tw) paused ? tw.pause() : tw.resume(); else auto(); });
       show(0, true); auto();
       setTimeout(() => placeVW(true), 60);
       const c6 = plexus(el.querySelector('[data-plexus]'));
@@ -351,11 +351,26 @@
       const pt = el.dataset.pat ? pattern(el.querySelector('[data-pat]')) : null; if (pt) pt.set(el.dataset.pat);
       return () => { c1(); c2(); c3(); c4(); if (pt) pt.stop(); };
     },
-    keys(el) {
-      const ks = [...el.querySelectorAll('.key')]; let alive = true, k = 0;
-      const press = () => { if (!alive) return; const key = ks[k % ks.length]; key.classList.add('dn'); setTimeout(() => key.classList.remove('dn'), 220); k++; setTimeout(press, k % ks.length === 0 ? 1600 : 160); };
-      if (!RM) setTimeout(press, 800);
-      return () => (alive = false);
+    keys(el) { // teclado digitando: estatística, normal, indicadores, programação...
+      const W = THR_EN ? ['STATISTICS', 'NORMAL', 'KPIS', 'PROGRAMMING', 'REGRESSION', 'BAYES', 'DASHBOARDS', 'PYTHON', 'MONTE CARLO'] : ['ESTATÍSTICA', 'NORMAL', 'INDICADORES', 'PROGRAMAÇÃO', 'REGRESSÃO', 'BAYES', 'DASHBOARDS', 'PYTHON', 'MONTE CARLO'];
+      const box = el.querySelector('.kw') || el; let alive = true, w = 0, tid;
+      const wait = ms => new Promise(r => (tid = setTimeout(r, ms)));
+      const mk = (ch, acc) => { const k = document.createElement('span'); k.className = 'key' + (ch === ' ' ? ' sp' : '') + (acc ? ' gr' : ''); k.textContent = ch === ' ' ? '' : ch; return k; };
+      const accent = () => new Set(); // sem degradê: as teclas piscam em laranja ao serem pressionadas
+      const loop = async () => {
+        if (RM) return;
+        await wait(1800);
+        while (alive) {
+          // apaga da direita para a esquerda
+          while (alive && box.lastElementChild) { const k = box.lastElementChild; k.classList.add('dn'); await wait(45); k.remove(); }
+          w = (w + 1) % W.length; const word = W[w], acc = accent(word);
+          await wait(260);
+          for (let i = 0; i < word.length && alive; i++) { const k = mk(word[i], acc.has(i)); box.appendChild(k); k.classList.add('dn'); setTimeout(() => k.classList.remove('dn'), 260); await wait(word[i] === ' ' ? 90 : 120 + Math.random() * 70); }
+          await wait(2200);
+        }
+      };
+      loop();
+      return () => { alive = false; clearTimeout(tid); };
     },
     car(el) {
       const c = el.querySelector('.car'), step = () => c.querySelector('.pc').offsetWidth + 18;
@@ -369,16 +384,16 @@
       el.querySelectorAll('.rg').forEach((r, k) => {
         const c = r.querySelector('.p'), v = +c.dataset.v, b = r.querySelector('b'), dec = v % 1 ? 1 : 0, o = { v: 0 };
         gsap.to(c, { strokeDashoffset: 263.9 * (1 - v / 100), duration: D(1.8), ease: 'expo.out', delay: D(0.3 + k * 0.08) });
-        gsap.to(o, { v, duration: D(1.8), ease: 'expo.out', delay: D(0.3 + k * 0.08), onUpdate: () => (b.textContent = o.v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + '%') });
+        gsap.to(o, { v, duration: D(1.8), ease: 'expo.out', delay: D(0.3 + k * 0.08), onUpdate: () => (b.textContent = o.v.toLocaleString(THR_LOC, { minimumFractionDigits: dec, maximumFractionDigits: dec }) + '%') });
       });
     },
     tline(el) {
       const T = [
-        { y: '2012', t: 'Ensino fundamental e médio', o: 'Colégio Militar de Fortaleza · até 2017', d: 'Além das matérias regulares, formação cívico-militar e instrumentos musicais na banda filarmônica do CMF.' },
-        { y: '2019', t: 'Bacharelado em Estatística', o: 'Universidade Federal do Ceará · 2019–2025 · concluído', d: 'Onde me apaixonei por estatística e probabilidade, ao entender como elas modelam praticamente tudo no mundo.' },
-        { y: '2019', t: 'Presidente · Diretor de Projetos · Trainee', o: 'GAUSS, Empresa Júnior de Estatística (UFC) · jun/2019–jan/2022', d: 'Gestão de equipes e projetos de consultoria. Análises exploratórias, inferenciais, preditivas e de correlação para pesquisas de mestrado, doutorado e empresas.' },
-        { y: '2022', t: 'Consultor de Negócios', o: 'Liberdata Consultoria Empresarial · jan/2022–set/2023', d: 'Estruturei a área de Inteligência de Mercado e criei a área de Ciência de Dados. Análises financeiras, comerciais, logísticas e de custos, com dashboards em Power BI.' },
-        { y: '2023', t: 'Analista de Dados (Pleno)', o: 'PWR Gestão · Tecnologia & Dados · set/2023–hoje', d: 'Estruturei a área de Tecnologia & Dados do zero: dashboards em Power BI, ETL em Python sobre APIs REST, RPA e agentes de IA conectados ao Power BI via MCP.' }
+        { y: '2012', t: tr('Ensino fundamental e médio', 'Primary and secondary school'), o: tr('Colégio Militar de Fortaleza · até 2017', 'Fortaleza Military School · until 2017'), d: tr('Além das matérias regulares, formação cívico-militar e instrumentos musicais na banda filarmônica do CMF.', 'Besides the regular subjects, civic-military training and musical instruments in the school philharmonic band.') },
+        { y: '2019', t: tr('Bacharelado em Estatística', 'B.Sc. in Statistics'), o: tr('Universidade Federal do Ceará · 2019–2025 · concluído', 'Federal University of Ceará · 2019–2025 · completed'), d: tr('Onde me apaixonei por estatística e probabilidade, ao entender como elas modelam praticamente tudo no mundo.', 'Where I fell in love with statistics and probability, once I saw how they model almost everything in the world.') },
+        { y: '2019', t: tr('Presidente · Diretor de Projetos · Trainee', 'President · Projects Director · Trainee'), o: tr('GAUSS, Empresa Júnior de Estatística (UFC) · jun/2019–jan/2022', 'GAUSS, Statistics Junior Enterprise (UFC) · Jun 2019–Jan 2022'), d: tr('Gestão de equipes e projetos de consultoria. Análises exploratórias, inferenciais, preditivas e de correlação para pesquisas de mestrado, doutorado e empresas.', 'Managed teams and consulting projects. Exploratory, inferential, predictive and correlation analyses for master’s and PhD research and for companies.') },
+        { y: '2022', t: tr('Consultor de Negócios', 'Business Consultant'), o: tr('Liberdata Consultoria Empresarial · jan/2022–set/2023', 'Liberdata Business Consulting · Jan 2022–Sep 2023'), d: tr('Estruturei a área de Inteligência de Mercado e criei a área de Ciência de Dados. Análises financeiras, comerciais, logísticas e de custos, com dashboards em Power BI.', 'Set up the Market Intelligence function and created the Data Science team. Financial, sales, logistics and cost analyses, with Power BI dashboards.') },
+        { y: '2023', t: tr('Analista de Dados (Pleno)', 'Data Analyst (Mid-level)'), o: tr('PWR Gestão · Tecnologia & Dados · set/2023–hoje', 'PWR Gestão · Technology & Data · Sep 2023–present'), d: tr('Estruturei a área de Tecnologia & Dados do zero: dashboards em Power BI, ETL em Python sobre APIs REST, RPA e agentes de IA conectados ao Power BI via MCP.', 'Built the Technology & Data function from scratch: Power BI dashboards, Python ETL over REST APIs, RPA and AI agents connected to Power BI via MCP.') }
       ];
       const det = grid.querySelector('[data-tld]'), q = k => det.querySelector(`[data-tl=${k}]`), bs = [...el.querySelectorAll('button')], fill = el.querySelector('.tlx-fill');
       let i = -1, id;
@@ -401,7 +416,7 @@
     skills(el) {
       el.querySelectorAll('.num').forEach((n, k) => {
         const to = +n.dataset.to, dec = to % 1 ? 1 : 0, o = { v: 0 };
-        gsap.to(o, { v: to, duration: D(1.6), ease: 'expo.out', delay: D(0.3 + k * 0.08), onUpdate: () => (n.textContent = o.v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + '%') });
+        gsap.to(o, { v: to, duration: D(1.6), ease: 'expo.out', delay: D(0.3 + k * 0.08), onUpdate: () => (n.textContent = o.v.toLocaleString(THR_LOC, { minimumFractionDigits: dec, maximumFractionDigits: dec }) + '%') });
       });
     },
     walk(cv) {
@@ -441,8 +456,8 @@
       el.addEventListener('submit', e => {
         e.preventDefault();
         const msg = el.querySelector('[data-msg]');
-        if (!el.nome.value.trim() || !/.+@.+\..+/.test(el.email.value)) { msg.textContent = 'Preencha nome e um e-mail válido'; return; }
-        msg.textContent = 'O envio será ligado ao formulário do site. Por enquanto, use o e-mail acima.'; scramble(msg, 0.6);
+        if (!el.nome.value.trim() || !/.+@.+\..+/.test(el.email.value)) { msg.textContent = tr('Preencha nome e um e-mail válido', 'Please fill in your name and a valid e-mail'); return; }
+        msg.textContent = tr('O envio será ligado ao formulário do site. Por enquanto, use o e-mail acima.', 'Sending will be wired to the site form soon. For now, please use the e-mail above.'); scramble(msg, 0.6);
       });
     }
   };

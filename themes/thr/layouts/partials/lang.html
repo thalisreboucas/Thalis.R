@@ -1,0 +1,11 @@
+{{- /* seletor PT | EN: leva para a mesma página no outro idioma (ou para a home dele) e guarda a escolha no cookie thr_lang */ -}}
+{{- $p := . -}}{{- $cur := site.Language.Lang -}}
+<nav class="lng" aria-label="{{ if eq $cur "en" }}Language{{ else }}Idioma{{ end }}">
+{{- range site.Languages }}
+  {{- $l := .Lang -}}
+  {{- $href := cond (eq $l "pt") "/" (printf "/%s/" $l) -}}
+  {{- if eq $l $cur }}{{ $href = $p.RelPermalink }}{{ end -}}
+  {{- range $p.Translations }}{{ if eq .Language.Lang $l }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+  <a href="{{ $href }}" hreflang="{{ $l }}" lang="{{ $l }}" data-lang="{{ $l }}" title="{{ .LanguageName }}"{{ if eq $l $cur }} aria-current="true"{{ end }}>{{ upper $l }}</a>
+{{- end }}
+</nav>

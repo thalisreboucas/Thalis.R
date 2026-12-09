@@ -1,0 +1,102 @@
+---
+title: "Web scraping streets in Ceará"
+slug: webscraping-estados-do-ceará
+author: "Thalis Rebouças"
+date: '2022-02-07T20:13:29-03:00'
+output:
+  html_document:
+    df_print: paged
+tags:
+- R
+- WebScraping
+image: images/portfolio/web_ce.png
+draft: no
+categories: R
+---
+
+<script src="{{< blogdown/postref >}}index_files/header-attrs/header-attrs.js"></script>
+
+
+<p>For this one we need the package <code>Rvest</code> , which does the work for us.</p>
+<p>It scrapes the site by walking through the HTML and grabbing the data we tell it to capture.</p>
+<p>We also use tidyverse and stringr to help with data wrangling.</p>
+<p>The site we will take the data from is “<a href="https://cep.guiamais.com.br/" class="uri">https://cep.guiamais.com.br/</a>”, which has the postcodes (CEPs) and addresses of every state in Brazil.</p>
+<pre class="r"><code>library(rvest , quietly = TRUE)
+library(tidyverse , quietly = TRUE)</code></pre>
+<pre><code>## -- Attaching packages --------------------------------------- tidyverse 1.3.1 --</code></pre>
+<pre><code>## v ggplot2 3.3.5     v purrr   0.3.4
+## v tibble  3.1.6     v dplyr   1.0.7
+## v tidyr   1.1.4     v stringr 1.4.0
+## v readr   2.1.0     v forcats 0.5.1</code></pre>
+<pre><code>## -- Conflicts ------------------------------------------ tidyverse_conflicts() --
+## x dplyr::filter()         masks stats::filter()
+## x readr::guess_encoding() masks rvest::guess_encoding()
+## x dplyr::lag()            masks stats::lag()</code></pre>
+<pre class="r"><code>library(leaflet , quietly =  TRUE)
+library(stringr , quietly = TRUE)</code></pre>
+<div id="web-scraping-dos-bairros-fortaleza" class="section level1">
+<h1>Scraping the streets of Fortaleza</h1>
+<p>To do that we use the following code:</p>
+<pre><code>url_fortal &lt;- paste0(&quot;https://cep.guiamais.com.br/busca/fortaleza-ce?page=NUMBER&quot;)
+dados_fortaleza &lt;- data.frame()
+for(i in 1:400){
+  url &lt;- stringr::str_replace(url_fortal, &quot;NUMBER&quot;, as.character(i))
+  print(url)
+  lista.tabelas &lt;- xml2::read_html(url) %&gt;% rvest::html_table(header = T)
+  tabela &lt;- lista.tabelas[[1]]
+  dados_fortaleza &lt;- dplyr::bind_rows(dados_fortaleza, tabela)
+}</code></pre>
+<p>Here we set the <strong>url</strong> we want as a variable, and since we are doing a full scrape we need a <code>for</code>to fetch all the data across every page and then build our dataset from what was collected, data that is ready to use, because the command <code>html_table</code> already identifies the data and collects it automatically, ready to use.</p>
+<div id="olhando-para-ver-se-deu-tudo-certo" class="section level2">
+<h2>Checking that everything worked</h2>
+<p>After running the code, let's check it worked. It took a while LOL…</p>
+<p>e</p>
+<p>After 400 PAGESSS.</p>
+<pre class="r"><code>dados_fortaleza %&gt;% head()</code></pre>
+<pre><code>##                                    LOGRADOURO                   BAIRRO
+## 1 Rua 01 A do Cidade Jardim Fortaleza Gleba A     Prefeito José Walter
+## 2                Rua 01(Lot Lagoa da Libânia)                 Mondubim
+## 3                       Rua 01(Lot Urucutuba)                 Siqueira
+## 4 Rua 02 A do Cidade Jardim Fortaleza Gleba A     Prefeito José Walter
+## 5                       Rua 02(Lot Urucutuba)                 Siqueira
+## 6            Rua 02 do Loteamento Dom Vicente Parque Presidente Vargas
+##   CIDADE/ESTADO                           CIDADE_ESTADO       CEP
+## 1 Fortaleza, CE     Prefeito José Walter, Fortaleza, CE 60748-540
+## 2 Fortaleza, CE                 Mondubim, Fortaleza, CE 60767-702
+## 3 Fortaleza, CE                 Siqueira, Fortaleza, CE 60544-760
+## 4 Fortaleza, CE     Prefeito José Walter, Fortaleza, CE 60748-570
+## 5 Fortaleza, CE                 Siqueira, Fortaleza, CE 60544-763
+## 6 Fortaleza, CE Parque Presidente Vargas, Fortaleza, CE 60765-537</code></pre>
+<p>It all worked!!! We can see the data we wanted, collected into a data frame.
+Let's see how many streets Fortaleza has.</p>
+<pre class="r"><code>dados_fortaleza %&gt;% dplyr::count(BAIRRO) %&gt;% summarise( Total = sum(n))</code></pre>
+<pre><code>##   Total
+## 1 10000</code></pre>
+<p>Believe it or not, there are 10,000 official streets. If you want to save it as a .csv file, the code is below.</p>
+<pre class="r"><code>#write.table(dados_fortaleza, file=&quot;Fortaleza.csv&quot;, sep=&quot;;&quot;)</code></pre>
+<p>What about Caucaia?</p>
+</div>
+</div>
+<div id="web-scraping-dos-bairros-caucaia" class="section level1">
+<h1>Scraping the streets of Caucaia</h1>
+<p>We will do the same thing for Caucaia, so here we go…</p>
+<pre><code>
+url_base &lt;- paste0(&quot;https://cep.guiamais.com.br/busca/caucaia-ce?page=NUMBER&quot;)
+dados &lt;- data.frame()
+for(i in 1:93){
+  url &lt;- stringr::str_replace(url_base, &quot;NUMBER&quot;, as.character(i))
+  print(url)
+  lista.tabelas &lt;- xml2::read_html(url) %&gt;% rvest::html_table(header = T)
+  tabela &lt;- lista.tabelas[[1]]
+  dados &lt;- dplyr::bind_rows(dados, tabela)
+}
+
+dados &lt;- dplyr::rename(dados ,BAIRRO = BAIRRO...2 , CIDADE_ESTADO = BAIRRO...4 )</code></pre>
+</div>
+<div id="caucaia-tem-quantas-ruas" class="section level1">
+<h1>How many streets does Caucaia have?</h1>
+<pre class="r"><code>dados %&gt;% dplyr::count(BAIRRO) %&gt;% summarise( Total = sum(n))</code></pre>
+<pre><code>##   Total
+## 1  2325</code></pre>
+<p>The scrape was much faster and Caucaia has 2,325 official streets, which tells us that Fortaleza has <em>4 times</em> more streets than Caucaia, and if you are going to get lost… well, it is not good to get lost anywhere.</p>
+</div>

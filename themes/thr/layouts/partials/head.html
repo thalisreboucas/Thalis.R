@@ -5,6 +5,12 @@
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 150 }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
 <meta property="og:title" content="{{ $t }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<script src="{{ "js/i18n.js" | relURL }}"></script>
+{{- $enT := "" }}{{ range .Translations }}{{ if eq .Language.Lang "en" }}{{ $enT = .RelPermalink }}{{ end }}{{ end }}
+<script>/* fora do Brasil (fuso e idioma do navegador), sem escolha salva: abre a versão em inglês. O redirecionamento por IP fica na Netlify (netlify/edge-functions/lang.js). */
+(function(){try{if(document.cookie.indexOf('thr_lang=')>-1||THR_EN)return;var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||''),nl=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();var br=/^America\/(Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Maceio|Araguaina|Santarem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Eirunepe|Noronha)$/.test(tz);if(!br&&!/(^|,)pt/.test(nl)){var t={{ $enT }};location.replace((t||"/en/")+location.hash)}}catch(e){}})();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lng a[data-lang]');if(!a)return;document.cookie='thr_lang='+a.dataset.lang+';path=/;max-age=31536000;samesite=lax';if(location.hash&&a.getAttribute('href').indexOf('#')<0){e.preventDefault();location.href=a.href+location.hash}});</script>
+{{- range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">{{ end }}
 <link rel="icon" href="{{ "img/simbolo-branco.png" | relURL }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik+Spray+Paint&family=Syncopate:wght@700&family=Space+Mono:wght@400;700&family=Montserrat:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap">

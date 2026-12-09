@@ -3,7 +3,7 @@
   const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
   const mk = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-  const f2 = (v, d = 2) => v.toFixed(d).replace('.', ',');
+  const f2 = (v, d = 2) => (THR_EN ? v.toFixed(d) : v.toFixed(d).replace('.', ','));
 
   /* ---------- letras e números aleatórios até formar a palavra ---------- */
   const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&$@';
@@ -52,9 +52,9 @@
   const lf = n => lg(n + 1);
   const DISTS = [
     { n: 'Normal', p: 'μ = 0 · σ = 1', f: 'f(x) = e^(−x²/2) / √(2π)', a: -4, b: 4, m: 0, v: 1, pdf: x => Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI) },
-    { n: 't de Student', p: 'ν = 3', f: 'f(t) ∝ (1 + t²/ν)^−(ν+1)/2', a: -4, b: 4, m: 0, v: 3, pdf: x => Math.exp(lg(2) - lg(1.5)) / Math.sqrt(3 * Math.PI) * Math.pow(1 + x * x / 3, -2) },
-    { n: 'Exponencial', p: 'λ = 1', f: 'f(x) = λ e^(−λx)', a: 0, b: 6, m: 1, v: 1, pdf: x => Math.exp(-x) },
-    { n: 'Gama', p: 'k = 3 · θ = 1', f: 'f(x) = x^(k−1) e^(−x/θ) / Γ(k)θᵏ', a: 0, b: 10, m: 3, v: 3, pdf: x => x <= 0 ? 0 : Math.exp(2 * Math.log(x) - x - lg(3)) },
+    { n: tr('t de Student', 'Student\'s t'), p: 'ν = 3', f: 'f(t) ∝ (1 + t²/ν)^−(ν+1)/2', a: -4, b: 4, m: 0, v: 3, pdf: x => Math.exp(lg(2) - lg(1.5)) / Math.sqrt(3 * Math.PI) * Math.pow(1 + x * x / 3, -2) },
+    { n: tr('Exponencial', 'Exponential'), p: 'λ = 1', f: 'f(x) = λ e^(−λx)', a: 0, b: 6, m: 1, v: 1, pdf: x => Math.exp(-x) },
+    { n: tr('Gama', 'Gamma'), p: 'k = 3 · θ = 1', f: 'f(x) = x^(k−1) e^(−x/θ) / Γ(k)θᵏ', a: 0, b: 10, m: 3, v: 3, pdf: x => x <= 0 ? 0 : Math.exp(2 * Math.log(x) - x - lg(3)) },
     { n: 'Beta', p: 'α = 2 · β = 5', f: 'f(x) ∝ x^(α−1)(1−x)^(β−1)', a: 0, b: 1, m: 2 / 7, v: 10 / 392, pdf: x => x <= 0 || x >= 1 ? 0 : Math.exp(lg(7) - lg(2) - lg(5) + Math.log(x) + 4 * Math.log(1 - x)) },
     { n: 'Poisson', p: 'λ = 4', f: 'P(X = k) = λᵏ e^(−λ) / k!', a: -0.5, b: 12.5, m: 4, v: 4, disc: true, pmf: k => Math.exp(k * Math.log(4) - 4 - lf(k)) },
     { n: 'Binomial', p: 'n = 12 · p = 0,4', f: 'P(X = k) = C(n,k) pᵏ (1−p)^(n−k)', a: -0.5, b: 12.5, m: 4.8, v: 2.88, disc: true, pmf: k => Math.exp(lf(12) - lf(k) - lf(12 - k) + k * Math.log(0.4) + (12 - k) * Math.log(0.6)) }
@@ -92,7 +92,7 @@
       q('.ch-mv').textContent = `E[X] = ${f2(d.m)} · Var = ${f2(d.v)}`;
       ta.textContent = d.disc ? '0' : f2(d.a, d.a % 1 ? 1 : 0); tb.textContent = d.disc ? '12' : f2(d.b, d.b % 1 ? 1 : 0);
       [...tabs.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-      svg.setAttribute('aria-label', `Distribuição ${d.n}, ${d.p}`);
+      svg.setAttribute('aria-label', tr(`Distribuição ${d.n}, ${d.p}`, `${d.n} distribution, ${d.p}`));
       const mx = L + (R - L) * (d.m - d.a) / (d.b - d.a);
       stems.innerHTML = '';
       if (d.disc) { const mxp = Math.max(...Array.from({ length: 13 }, (_, k) => d.pmf(k))); for (let k = 0; k <= 12; k++) { const x = L + (R - L) * (k - d.a) / (d.b - d.a), y = Y(d.pmf(k) / mxp); mk('line', { x1: x, x2: x, y1: B, y2: y }, stems); mk('circle', { cx: x, cy: y, r: 3.2 }, stems); } }
@@ -111,12 +111,12 @@
   /* ---------- regressão: linear, logística e séries temporais ---------- */
   const randn = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   const LIN = [
-    { n: 'Correlação forte positiva', gen: x => 0.85 * x + 0.5 * randn() },
-    { n: 'Correlação negativa', gen: x => -0.65 * x + 0.75 * randn() },
-    { n: 'Com outliers', gen: (x, i) => (i % 17 === 3 ? -2.6 + 0.3 * randn() : 0.9 * x + 0.35 * randn()) },
-    { n: 'Quase sem correlação', gen: () => randn() }
+    { n: tr('Correlação forte positiva', 'Strong positive correlation'), gen: x => 0.85 * x + 0.5 * randn() },
+    { n: tr('Correlação negativa', 'Negative correlation'), gen: x => -0.65 * x + 0.75 * randn() },
+    { n: tr('Com outliers', 'With outliers'), gen: (x, i) => (i % 17 === 3 ? -2.6 + 0.3 * randn() : 0.9 * x + 0.35 * randn()) },
+    { n: tr('Quase sem correlação', 'Almost no correlation'), gen: () => randn() }
   ];
-  const MODES = [{ id: 'lin', t: 'Linear' }, { id: 'log', t: 'Logística' }, { id: 'ts', t: 'Séries temporais' }];
+  const MODES = [{ id: 'lin', t: 'Linear' }, { id: 'log', t: tr('Logística', 'Logistic') }, { id: 'ts', t: tr('Séries temporais', 'Time series') }];
   window.thrScatter = function (el, opt = {}) {
     if (!el) return () => {};
     const W = 400, H = 260, L = 16, R = 384, T = 16, B = 236, n = opt.n || 70;
@@ -142,15 +142,15 @@
       const mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
       let sxy = 0, sxx = 0, syy = 0; xs.forEach((x, j) => { sxy += (x - mx) * (ys[j] - my); sxx += (x - mx) ** 2; syy += (ys[j] - my) ** 2; });
       const b1 = sxy / sxx, b0 = my - b1 * mx, r = sxy / Math.sqrt(sxx * syy);
-      q('.ch-n').textContent = 'Regressão linear · ' + s.n; q('.ch-r').textContent = `r = ${f2(r)} · R² = ${f2(r * r)}`;
-      q('.ch-fx').textContent = `ŷ = ${f2(b0)} ${b1 < 0 ? '−' : '+'} ${f2(Math.abs(b1))}x`; q('.ch-mv').textContent = `n = ${n} · MQO · clique para trocar`;
+      q('.ch-n').textContent = tr('Regressão linear · ', 'Linear regression · ') + s.n; q('.ch-r').textContent = `r = ${f2(r)} · R² = ${f2(r * r)}`;
+      q('.ch-fx').textContent = `ŷ = ${f2(b0)} ${b1 < 0 ? '−' : '+'} ${f2(Math.abs(b1))}x`; q('.ch-mv').textContent = tr(`n = ${n} · MQO · clique para trocar`, `n = ${n} · OLS · click to switch`);
       moveDots(xs.map((x, j) => [sx(x), sy(ys[j])]));
       P.forEach((c, j) => c.classList.toggle('o', Math.abs(ys[j] - (b0 + b1 * xs[j])) > 1.6));
       moveRes(xs.map((x, j) => [sx(x), sy(ys[j]), sy(b0 + b1 * x)]));
       const yA = sy(b0 + b1 * -2.6), yB = sy(b0 + b1 * 2.6);
       if (go()) gsap.to(fit, { attr: { y1: yA, y2: yB }, opacity: 1, duration: 1.1, delay: 0.25, ease: 'expo.inOut' }); else { fit.setAttribute('y1', yA); fit.setAttribute('y2', yB); fit.style.opacity = 1; }
       fade([curve, band, fc, tsl, half, cut], false);
-      svg.setAttribute('aria-label', `Regressão linear: ${s.n}, r = ${f2(r)}`);
+      svg.setAttribute('aria-label', tr(`Regressão linear: ${s.n}, r = ${f2(r)}`, `Linear regression: ${s.n}, r = ${f2(r)}`));
     }
     function logistic() {
       const tb0 = (Math.random() - 0.5) * 0.8, tb1 = 1.6 + Math.random() * 1.6;
@@ -166,8 +166,8 @@
       const sy = p => B - 14 - (B - T - 28) * p;
       const prob = x => 1 / (1 + Math.exp(-(b0 + b1 * x)));
       let acc = 0; xs.forEach((x, j) => { if ((prob(x) >= 0.5 ? 1 : 0) === ys[j]) acc++; });
-      q('.ch-n').textContent = 'Regressão logística · classe 0 ou 1'; q('.ch-r').textContent = `Acurácia = ${f2(acc / n * 100, 0)}% · corte 0,5`;
-      q('.ch-fx').textContent = `P(y=1) = 1 / (1 + e^−(${f2(b0)} ${b1 < 0 ? '−' : '+'} ${f2(Math.abs(b1))}x))`; q('.ch-mv').textContent = `n = ${n} · máxima verossimilhança`;
+      q('.ch-n').textContent = tr('Regressão logística · classe 0 ou 1', 'Logistic regression · class 0 or 1'); q('.ch-r').textContent = tr(`Acurácia = ${f2(acc / n * 100, 0)}% · corte 0,5`, `Accuracy = ${f2(acc / n * 100, 0)}% · cutoff 0.5`);
+      q('.ch-fx').textContent = `P(y=1) = 1 / (1 + e^−(${f2(b0)} ${b1 < 0 ? '−' : '+'} ${f2(Math.abs(b1))}x))`; q('.ch-mv').textContent = tr(`n = ${n} · máxima verossimilhança`, `n = ${n} · maximum likelihood`);
       moveDots(xs.map((x, j) => [sx(x), sy(ys[j]) + (Math.random() - 0.5) * 12]));
       P.forEach((c, j) => c.classList.toggle('o', (prob(xs[j]) >= 0.5 ? 1 : 0) !== ys[j]));
       moveRes(null);
@@ -177,7 +177,7 @@
       const xc = -b0 / b1; cut.setAttribute('x1', sx(xc)); cut.setAttribute('x2', sx(xc));
       if (go()) { const Lc = curve.getTotalLength(); gsap.fromTo(curve, { strokeDasharray: Lc, strokeDashoffset: Lc, opacity: 1 }, { strokeDashoffset: 0, duration: 1.4, delay: 0.4, ease: 'power2.inOut' }); gsap.to(fit, { opacity: 0, duration: 0.4 }); } else { curve.style.opacity = 1; fit.style.opacity = 0; }
       fade([half, cut], true); fade([band, fc, tsl], false);
-      svg.setAttribute('aria-label', `Regressão logística com acurácia de ${Math.round(acc / n * 100)}%`);
+      svg.setAttribute('aria-label', tr(`Regressão logística com acurácia de ${Math.round(acc / n * 100)}%`, `Logistic regression with ${Math.round(acc / n * 100)}% accuracy`));
     }
     function series() {
       const m = 58, h = 12, per = 12, tot = m + h, a0 = -1.4, tr = 0.034 + Math.random() * 0.02, amp = 0.55 + Math.random() * 0.3;
@@ -198,11 +198,11 @@
       let df = `M${tx(m - 1).toFixed(1)} ${sy(ys[m - 1]).toFixed(1)}`, up = '', lo = '';
       for (let t = m; t < tot; t++) { const f = fitv(t), w = 1.96 * sd * Math.sqrt(1 + (t - m + 1) / per); df += `L${tx(t).toFixed(1)} ${sy(f).toFixed(1)}`; up += `${t === m ? 'M' : 'L'}${tx(t).toFixed(1)} ${sy(f + w).toFixed(1)}`; lo = `L${tx(t).toFixed(1)} ${sy(f - w).toFixed(1)}` + lo; }
       fc.setAttribute('d', df); band.setAttribute('d', up + lo + 'Z');
-      q('.ch-n').textContent = 'Série temporal · tendência + sazonalidade'; q('.ch-r').textContent = `Previsão h = ${h} · IC 95%`;
-      q('.ch-fx').textContent = `ŷₜ = ${f2(a)} + ${f2(b, 3)}t + sₜ`; q('.ch-mv').textContent = `${m} observações · período ${per}`;
+      q('.ch-n').textContent = tr('Série temporal · tendência + sazonalidade', 'Time series · trend + seasonality'); q('.ch-r').textContent = tr(`Previsão h = ${h} · IC 95%`, `Forecast h = ${h} · 95% CI`);
+      q('.ch-fx').textContent = `ŷₜ = ${f2(a)} + ${f2(b, 3)}t + sₜ`; q('.ch-mv').textContent = tr(`${m} observações · período ${per}`, `${m} observations · period ${per}`);
       if (go()) { gsap.to(fit, { opacity: 0, duration: 0.4 }); gsap.to(curve, { opacity: 0, duration: 0.4 }); const Lt = tsl.getTotalLength(); gsap.fromTo(tsl, { strokeDasharray: Lt, strokeDashoffset: Lt, opacity: 1 }, { strokeDashoffset: 0, duration: 1.6, delay: 0.3, ease: 'power2.inOut' }); } else { fit.style.opacity = 0; curve.style.opacity = 0; tsl.style.opacity = 1; }
       fade([band, fc], true); fade([half, cut], false);
-      svg.setAttribute('aria-label', 'Série temporal com tendência, sazonalidade e previsão de 12 períodos');
+      svg.setAttribute('aria-label', tr('Série temporal com tendência, sazonalidade e previsão de 12 períodos', 'Time series with trend, seasonality and a 12-period forecast'));
     }
     function show(k) {
       mode = k; [...tabs.children].forEach((b, i) => b.setAttribute('aria-pressed', i === k));
