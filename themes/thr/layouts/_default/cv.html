@@ -9,7 +9,7 @@
     <p class="cv-role lb" data-rv>Estatístico · Dados, BI e automação para consultoria empresarial · Power BI · APIs · IA</p>
     <p class="cv-pitch" data-rv>Transformo os dados de uma empresa em indicadores confiáveis, rotinas automáticas e decisões mais rápidas, em todas as áreas da gestão.</p>
     <div class="cv-links" data-rv>
-      <span class="pill" style="text-transform:none;letter-spacing:0">{{ .Site.Params.email }}</span>
+      <span class="pill" style="text-transform:none;letter-spacing:0">{{ $em := split .Site.Params.email "@" }}<span data-em="{{ index $em 0 }}" data-ed="{{ index $em 1 }}">e-mail</span></span>
       <a class="pill" href="{{ .Site.Params.linkedin }}">LinkedIn ↗</a>
       <a class="pill" href="{{ .Site.Params.github }}">GitHub ↗</a>
       <span class="pill">Fortaleza, Ceará, Brasil</span>

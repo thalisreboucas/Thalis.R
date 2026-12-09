@@ -11,7 +11,7 @@
   <header class="top">
     <a class="sym" href="{{ "" | relLangURL }}" aria-label="thr, Thalis Rebouças · {{ if eq site.Language.Lang "en" }}home{{ else }}início{{ end }}"><span class="lg" data-lg><img class="lg1" src="{{ "img/simbolo-branco.png" | relURL }}" alt="" style="height:30px"><img class="lg2" src="{{ "img/thr-branco.svg" | relURL }}" alt="" style="height:24px"></span></a>
     <div class="zc zc1 lb hide-m"><span class="mut">01. {{ if eq site.Language.Lang "en" }}Based in{{ else }}Local{{ end }}</span> <span>{{ .Site.Params.location }}</span></div>
-    <div class="zc lb hide-m"><span class="mut">02. {{ if eq site.Language.Lang "en" }}Write{{ else }}Escreva{{ end }}</span> <span>{{ .Site.Params.email }}</span></div>
+    <div class="zc lb hide-m"><span class="mut">02. {{ if eq site.Language.Lang "en" }}Write{{ else }}Escreva{{ end }}</span> <span>{{ $em := split .Site.Params.email "@" }}<span data-em="{{ index $em 0 }}" data-ed="{{ index $em 1 }}">e-mail</span></span></div>
     {{ partial "lang.html" . }}
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><svg width="28" height="18" viewBox="0 0 28 18" aria-hidden="true"><rect x="6" y="0" width="22" height="2" fill="currentColor"/><rect x="0" y="8" width="28" height="2" fill="currentColor"/><rect x="10" y="16" width="18" height="2" fill="currentColor"/></svg><span class="lb mut">Menu</span></button>
     <div class="zpaper hide-s"><span class="zl1"></span><span class="lb" id="ztag">{{ block "tag" . }}{{ .Title }}{{ end }}</span>

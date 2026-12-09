@@ -9,7 +9,7 @@
     <p class="cv-role lb" data-rv>Statistician · Data, BI and automation for business consulting · Power BI · APIs · AI</p>
     <p class="cv-pitch" data-rv>I turn a company's data into reliable KPIs, automated routines and faster decisions, across every area of management.</p>
     <div class="cv-links" data-rv>
-      <span class="pill" style="text-transform:none;letter-spacing:0">{{ .Site.Params.email }}</span>
+      <span class="pill" style="text-transform:none;letter-spacing:0">{{ $em := split .Site.Params.email "@" }}<span data-em="{{ index $em 0 }}" data-ed="{{ index $em 1 }}">e-mail</span></span>
       <a class="pill" href="{{ .Site.Params.linkedin }}">LinkedIn ↗</a>
       <a class="pill" href="{{ .Site.Params.github }}">GitHub ↗</a>
       <span class="pill">Fortaleza, Ceará, Brazil</span>
