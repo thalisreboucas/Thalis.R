@@ -579,3 +579,99 @@ body.m-close .cur{opacity:0!important}
 }
 .pv-big,.pv-cut{z-index:1}
 .pv-big{-webkit-text-stroke:1px rgba(242,242,240,.32)!important}
+/* contato: frase do Senna dentro do cartão do remetente, carro em pontinhos, texto datilografado e "WIN" em grafite */
+.shp.sn{position:relative;flex:1 1 auto;min-height:120px;padding:0;overflow:hidden;gap:0;justify-content:flex-end}
+.sn-stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 16px 0;overflow:hidden}
+.sn-car{width:100%;height:100%;max-height:170px;object-fit:contain;display:block;mix-blend-mode:multiply;filter:contrast(1.05);animation:snbob .18s ease-in-out infinite alternate}
+.sn-car .sn-w{transform-box:fill-box;transform-origin:center;animation:snspin .35s linear infinite}
+.sn-sp{position:absolute;left:-30%;height:1px;width:28%;background:linear-gradient(90deg,transparent,rgba(8,8,8,.45));animation:snsp 1.1s linear infinite}
+.sn-sp:nth-child(1){top:30%}.sn-sp:nth-child(2){top:55%;animation-delay:.4s;width:40%}.sn-sp:nth-child(3){top:72%;animation-delay:.75s}
+@keyframes snbob{to{transform:translateY(-1px)}}@keyframes snspin{to{transform:rotate(360deg)}}@keyframes snsp{from{transform:translateX(480%)}to{transform:translateX(-60%)}}
+.sn-txt{position:relative;z-index:1;padding:0 20px 14px}
+.sn-q{margin:0;font:400 clamp(11px,.95vw,13.5px)/1.55 'Space Mono',monospace;color:#080808;min-height:3.1em}
+.sn-q::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-.18em;background:#080808;animation:snc 1s steps(1) infinite}
+@keyframes snc{50%{opacity:0}}
+.sn-a{display:block;margin:4px 0 0 7.5em;font:400 clamp(11px,.9vw,12.5px)/1 'Space Mono',monospace;color:#555}
+.sn-g{position:absolute;z-index:2;right:22px;bottom:12px;font:400 clamp(36px,5.6vh,56px)/.9 'Rubik Spray Paint',Impact,sans-serif;text-transform:uppercase;color:var(--br);filter:url(#spray);text-shadow:0 0 14px rgba(210,101,47,.35);transform:rotate(-7deg);opacity:0}
+.sn-g.on{opacity:1}
+.sn-g i{position:absolute;left:38%;top:88%;width:3px;height:0;background:var(--br);border-radius:0 0 3px 3px;transition:height 2.2s ease-in .8s}
+.sn-g.on i{height:22px}
+@media (max-width:900px){.shp.sn{min-height:230px}.sn-a{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.sn-q::after,.sn-car,.sn-car .sn-w,.sn-sp{animation:none}}
+/* redes lado a lado no cartão do remetente, para sobrar espaço para a frase */
+.shp-soc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #08080833}
+.shp-soc .shp{border-bottom:0;padding:12px 12px;min-width:0}.shp-soc .shp+.shp{border-left:1px solid #08080833}
+.shp-soc b{font-size:clamp(11px,.85vw,13px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:900px){.shp-soc{grid-template-columns:1fr}.shp-soc .shp+.shp{border-left:0;border-top:1px solid #08080833}.shp-soc b{font-size:16px}}
+/* telas mais baixas: cartão do remetente mais compacto para o carro caber */
+@media (min-width:901px) and (max-height:1000px){
+.shp-from{padding:10px 20px;gap:2px}.shp-from b{font-size:15px}.shp-from span:last-child{font-size:13px}
+.shp-soc .shp{padding:9px 12px}.shp-mail{padding:10px 20px}.shp-mail .bc{display:none}
+.sn-txt{padding-bottom:10px}.sn-q{font-size:12px}.sn-a{margin-top:2px}
+}
+/* ===== celular: versão mais enxuta, mesmo estilo ===== */
+@media (max-width:900px){
+  /* títulos em pé (Projetos, Trajetória) viram uma linha deitada, sem ocupar a tela inteira */
+  .tile:not(.hero):has(> .vt){min-height:0!important;padding:30px 22px 10px!important;align-items:flex-start!important;justify-content:flex-start!important}
+  .tile:not(.hero) > .vt{writing-mode:horizontal-tb!important;transform:none!important;font-size:clamp(54px,16vw,84px)!important;line-height:.9!important}
+  .tile:not(.hero) > .vt .ol{display:none}
+  .tile.pp:has(> .vt) > .lb{position:static!important;margin-top:10px}
+  /* telas 3D menores, para o conteúdo vir antes */
+  .tile.vpt{min-height:44vh}
+  .grid:has(.shp.sn) .tile.vpt{order:10;min-height:38vh}
+  .grid:has([data-tld]) .tile.vpt{display:none}
+  /* "Contato" empilhado: só a linha cheia */
+  .stk span:not([style*="-webkit-text-stroke:0"]){display:none}
+  .tile:has(> .stk){min-height:0;padding:30px 22px 14px!important}
+  .tile:has(> .stk) .stk{font-size:clamp(48px,15vw,72px)!important}
+  /* bloco laranja do Sobre em 2 colunas */
+  .tile.red [style*="repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .tile.red .it{font-size:12px}
+  /* menos enfeite */
+  .tile:has(> .lb.mut.ds:only-of-type){min-height:0}
+  .tile.red .mq{font-size:64px}
+  .rg{min-height:170px}
+  .hz-echo{opacity:.5}
+  [data-tld]{min-height:0}
+  [data-tld] .echo{font-size:84px!important}
+}
+@media (max-width:900px){
+  .tile.nb:has(.marble){display:none!important}
+  [data-tld]{padding:26px 22px!important}
+  .grid:has(.shp.sn) .tile.vpt,.grid:has(.tile.red) .tile.vpt{display:none}
+}
+@media (max-width:900px){
+  .tile.pp[data-w=keys]{min-height:130px}
+  .tile.nb:has(> .mq){min-height:110px}
+}
+/* ===== celular: rolagem nativa (mais confiável no iPhone e dentro de iframes) ===== */
+@media (max-width:900px){
+  html,body{height:auto!important;min-height:100%}
+  body{overflow:visible!important}
+  html{overflow-y:auto;-webkit-overflow-scrolling:touch}
+}
+/* ===== celular: faixa branca com a etiqueta da seção e o ícone de seta, como no desktop ===== */
+@media (max-width:900px){
+  .top{flex-wrap:wrap;height:auto!important}
+  .top > .zpaper.hide-s{display:flex!important;order:20;width:100%;height:44px;flex:0 0 100%;justify-content:flex-start;gap:14px;padding:0 0 0 16px;border-top:1px solid var(--ln)}
+  .zpaper .zl1{width:36px}
+  .zpaper #ztag{padding:6px 14px;font-size:10px}
+  .zpaper .zdrop{display:block!important;position:static!important;margin-left:auto;width:auto;height:44px;transform:none!important;background:none;overflow:hidden}
+  .zpaper .zdrop svg{width:104px;height:68px;margin-right:-28px;display:block}
+  #menu{top:100px!important}
+  .hero{min-height:calc(100vh - 100px)!important}
+  .app{grid-template-rows:auto auto!important}
+}
+/* ===== celular: mantém alguns ícones e fórmulas da capa ===== */
+@media (max-width:900px){
+  .hero .hb-dots{display:block!important}
+  /* capa no celular: só o essencial do desktop (número, MMXXVI, 3D com anel, título, descrição, botões) */
+  .hero .hz-ic,.hero .hx-tg,.hero .hx-x,.hero .hz-type,.hero .ic-ruler,.hero .hz-echo{display:none!important}
+  .hero .pillb{display:inline-flex!important;position:absolute;left:auto!important;right:22px!important;top:calc(5% + 18px)!important;z-index:3;padding:5px 14px;font-size:10.5px}
+  .hero .hb-dots{left:0!important;top:4%!important;width:100%!important;height:52%!important}
+}
+@media (max-width:900px){
+  .app{align-content:start}
+  .top{align-self:start;align-content:flex-start;align-items:stretch}
+  .top > :not(.zpaper){height:56px}
+}

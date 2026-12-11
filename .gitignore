@@ -10,3 +10,6 @@ _backup_antes_do_thr/
 _to_delete/
 layouts_old/
 novo-site/
+
+# arquivos baixados do Claude (inclui currículos com telefone, que não devem ir para o site)
+Claude outputs/

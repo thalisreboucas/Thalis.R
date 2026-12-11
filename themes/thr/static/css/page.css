@@ -174,3 +174,5 @@ a.pcard:hover .duo{opacity:1}a.pcard:hover img{transform:scale(1.05)}
 @media (max-width:1180px){.cv-areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.cv-areas{grid-template-columns:minmax(0,1fr)}}
 .cv-cta{display:flex;flex-wrap:wrap;gap:12px}
+/* celular: sem o botão de voltar flutuante (o logo e o menu já levam de volta) e laboratório mais curto no blog */
+@media (max-width:900px){.pback-m{display:none!important}.plab>.plab-c:last-child{display:none}}

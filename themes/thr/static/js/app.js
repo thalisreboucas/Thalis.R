@@ -453,6 +453,20 @@
         $$('a.proj', grid).forEach(p => gsap.to(p, { opacity: f === '*' || (p.dataset.tags || '').includes('|' + f + '|') ? 1 : 0.15, duration: D(0.4) }));
       });
     },
+    senna(el) { // frase do Senna: carro desenhado em SVG, texto datilografado e "WIN" em grafite
+      const q = el.querySelector('.sn-q'), g = el.querySelector('.sn-g'); let alive = true, tid;
+      const lines = q.dataset.q.split('|'); q.textContent = '';
+      const done = () => { g.classList.add('on'); if (window.gsap) gsap.fromTo(g, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: D(0.9), ease: 'steps(10)' }); };
+      if (window.gsap && !RM) gsap.fromTo(el.querySelector('.sn-car'), { xPercent: -120, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 1.2, ease: 'expo.out', delay: 0.3 });
+      if (RM) { q.innerHTML = lines.join('<br>'); done(); }
+      else {
+        let li = 0, ci = 0; const html = () => lines.slice(0, li).join('<br>') + (li ? '<br>' : '') + (lines[li] || '').slice(0, ci);
+        const type = () => { if (!alive) return; if (li >= lines.length) return done();
+          ci++; if (ci > lines[li].length) { li++; ci = 0; tid = setTimeout(type, 420); } else tid = setTimeout(type, 38 + Math.random() * 50); q.innerHTML = html(); };
+        tid = setTimeout(type, 1300);
+      }
+      return () => { alive = false; clearTimeout(tid); };
+    },
     graf(el) {
       const t = el.querySelector('.gf-t'), dr = el.querySelector('.gf-drip'), ar = el.querySelector('.gf-arrow path');
       gsap.fromTo(t, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: D(1.1), ease: 'steps(14)', delay: D(0.9) });
@@ -507,7 +521,7 @@
       gsap.fromTo($$('.an', grid), { yPercent: 40 * dir, opacity: 0 }, { yPercent: 0, opacity: 1, duration: D(1), ease: 'expo.out', stagger: D(0.04), delay: D(0.1) });
       gsap.fromTo($$('.tile p, .tile .lb, .pill, .btn', grid), { opacity: 0 }, { opacity: 1, duration: D(0.6), stagger: D(0.01), delay: D(0.3), onComplete: () => (busy = false) });
       initWidgets();
-      if (MOBILE() && !first && window.lenis) window.lenis.scrollTo(0, { immediate: true });
+      if (MOBILE() && !first) { if (window.lenis) window.lenis.scrollTo(0, { immediate: true }); else window.scrollTo(0, 0); }
       if (RM) busy = false;
       setTimeout(() => (busy = false), 1600);
     };
@@ -567,7 +581,7 @@
   }
 
   /* Lenis: página inteira no celular, tiles roláveis no desktop */
-  if (MOBILE()) {
+  if (MOBILE() && window.matchMedia('(pointer: fine)').matches) { // no toque, a rolagem nativa do aparelho é mais confiável
     window.lenis = new Lenis({ lerp: 0.1 });
     window.lenis.on('scroll', () => SCENE.focus(viewportRect(), true));
     const raf = t => { window.lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);

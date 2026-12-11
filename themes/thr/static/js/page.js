@@ -97,7 +97,7 @@
 
   /* Lenis + progresso */
   let lenis = null;
-  if (!RM && window.Lenis) { lenis = new Lenis({ lerp: 0.1 }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  if (!RM && window.Lenis && window.matchMedia('(pointer: fine)').matches) { lenis = new Lenis({ lerp: 0.1 }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
   const pct = $('#pgpct');
   const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; if (pct) pct.textContent = Math.round(h > 0 ? (scrollY / h) * 100 : 0) + '%'; };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
