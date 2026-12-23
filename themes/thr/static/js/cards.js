@@ -72,7 +72,7 @@
     const n = word.length;
     el.innerHTML = `<div class="cb-sc"><div class="cb-rg">${word.map((ch, i) => `<span style="transform:rotateY(${(i * 360 / n).toFixed(2)}deg) translateZ(var(--R))">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('')}</div></div>
       ${eight('cb-8 a')}${eight('cb-8 b')}
-      <span class="cb-d">p &lt; ${EN ? "0.05" : "0,05"}<br>n = ${EN ? "15,000" : "15.000"}</span><span class="cb-d2">23·12·2026<br>22:00</span>
+      <span class="cb-d">p &lt; ${EN ? "0.05" : "0,05"}<br>n = ${EN ? "15,000" : "15.000"}</span><span class="cb-d2">${(() => { const d = new Date(), z = v => String(v).padStart(2, "0"); return z(d.getDate()) + "·" + z(d.getMonth() + 1) + "·" + d.getFullYear() + "<br>" + z(d.getHours()) + ":" + z(d.getMinutes()); })()}</span>
       <div class="cb-ft"><span class="ol">${EN ? 'THE' : 'INTERVALO'}</span> <b>95</b><span class="ol">${EN ? '% INTERVAL' : '%'}</span></div>`;
     const rg = el.querySelector('.cb-rg');
     if (RM) return () => {};
@@ -121,7 +121,33 @@
     }, 16);
   }
 
-  const MAKERS = [spiral, erosion, ring, wave];
+  /* 03 · pôster da lua: lua em meio-tom girando devagar */
+  function moon(el) {
+    const ph = [4, 9, 14, null, -14, -9, -4].map(dx => `<svg viewBox="-10 -10 20 20"><circle r="9" fill="#f2f2f0"/>${dx === null ? '' : `<circle cx="${dx}" r="9" fill="#1f2224"/>`}</svg>`).join('');
+    el.innerHTML = `<div class="cm-in"><div class="cm-img"><canvas></canvas></div><div class="cm-tx">
+      <b class="cm-t">${EN ? 'MOON' : 'LUA'}</b><span class="cm-s">${EN ? 'SATELLITE' : 'SATÉLITE'} - #01</span>
+      <p>${EN ? 'The Moon is Earth’s only natural satellite, the fifth largest in the Solar System.' : 'A Lua é o único satélite natural da Terra e o quinto maior do Sistema Solar.'}</p>
+      <span class="cm-d">${EN ? 'EARTH TO MOON - 384,400 KM' : 'TERRA À LUA - 384.400 KM'}</span><div class="cm-ph">${ph}</div></div></div>
+      <div class="cm-ft"><i></i><span>${EN ? 'NEVER STOP EXPLORING' : 'NUNCA PARE DE EXPLORAR'}</span><i></i></div>`;
+    const cv = el.querySelector('canvas');
+    return loop(t => {
+      const { ctx, w, h } = fit(cv); ctx.fillStyle = '#1f2224'; ctx.fillRect(0, 0, w, h);
+      const R = Math.min(w, h) * 0.44, cx = w / 2, cy = h / 2, c = 1.3, rot = t * 0.02;
+      for (let y = -R; y < R; y += c) for (let x = -R; x < R; x += c) {
+        const d2 = (x * x + y * y) / (R * R); if (d2 > 1) continue;
+        const z = Math.sqrt(1 - d2), lon = Math.atan2(x / R, z) + rot, lat = y / R;
+        let v = fbm(lon * 2.2 + 7, lat * 2.4 + 3), cr = vn(lon * 9, lat * 9);
+        let b = 0.8 + (v - 0.47) * 3.6 + (cr > 0.82 ? 0.4 : 0) - (cr < 0.1 ? 0.3 : 0);
+        b = b * (0.7 + 0.3 * z);
+        if (b <= 0.12) continue;
+        ctx.fillStyle = `rgba(242,242,240,${Math.min(1, b)})`;
+        const r = c * 0.55 * Math.min(1, Math.sqrt(b) + 0.1); ctx.fillRect(cx + x, cy + y, r * 1.6, r * 1.6);
+      }
+      ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx + 1.5, cy + 1.5, R + 1, 0.2, 2.4); ctx.stroke();
+    }, 140);
+  }
+
+  const MAKERS = [spiral, erosion, moon, wave];
   function show(i) {
     if (!box) return;
     if (stop) stop(); stop = null;

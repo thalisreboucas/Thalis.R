@@ -814,3 +814,17 @@ body.m-close .cur{opacity:0!important}
 
 /* moldura atrás do 3D: maior e 20% transparente */
 @media (min-width:901px){.hero .hx-frame:not([style*="dashed"]){left:56%!important;top:15%!important;width:28%!important;height:56%!important;opacity:.8!important}}
+/* 03 · pôster da lua */
+.k-2 .cd{background:#f2f2f0;padding:5cqh 4cqw 4cqh;display:flex;flex-direction:column;gap:3cqh;color:#1f2224}
+.cm-in{flex:1;display:grid;grid-template-columns:46% 1fr;gap:4cqw;min-height:0}
+.cm-img{position:relative;min-height:0}
+.cm-tx{display:flex;flex-direction:column;justify-content:flex-end;gap:1.6cqh;min-width:0}
+.cm-t{font:900 27cqh/.82 Montserrat,sans-serif;letter-spacing:-.04em}
+.cm-s{font:400 7cqh/1 Montserrat,sans-serif;letter-spacing:.01em;margin-bottom:1cqh}
+.cm-tx p{margin:0;font:600 max(5.5px,3.6cqh)/1.2 Montserrat,sans-serif}
+.cm-d{font:600 max(5.5px,3.6cqh)/1 Montserrat,sans-serif}
+.cm-ph{background:#1f2224;display:flex;justify-content:space-around;align-items:center;padding:1.6cqh 1.5cqw}.cm-ph svg{width:10%;height:auto}
+.cm-ft{display:flex;align-items:center;gap:3cqw;font:500 6cqh/1 Montserrat,sans-serif;letter-spacing:.02em;white-space:nowrap}.cm-ft i{flex:1;height:1px;background:#1f2224}
+/* número grande do slide: só a borda */
+.pv-big{color:transparent!important;-webkit-text-stroke:1px rgba(242,242,240,.28)!important;paint-order:stroke;text-rendering:geometricPrecision}
+@media (max-width:900px){.hero .pv-big{color:transparent!important;-webkit-text-stroke:1px rgba(242,242,240,.22)!important}}
