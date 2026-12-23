@@ -180,9 +180,9 @@
       svg.setAttribute('aria-label', tr(`Regressão logística com acurácia de ${Math.round(acc / n * 100)}%`, `Logistic regression with ${Math.round(acc / n * 100)}% accuracy`));
     }
     function series() {
-      const m = 58, h = 12, per = 12, tot = m + h, a0 = -1.4, tr = 0.034 + Math.random() * 0.02, amp = 0.55 + Math.random() * 0.3;
+      const m = 58, h = 12, per = 12, tot = m + h, a0 = -1.4, trd = 0.034 + Math.random() * 0.02, amp = 0.55 + Math.random() * 0.3;
       let e = 0; const ys = [];
-      for (let t = 0; t < m; t++) { e = 0.55 * e + 0.22 * randn(); ys.push(a0 + tr * t + amp * Math.sin(2 * Math.PI * t / per) + e); }
+      for (let t = 0; t < m; t++) { e = 0.55 * e + 0.22 * randn(); ys.push(a0 + trd * t + amp * Math.sin(2 * Math.PI * t / per) + e); }
       // ajuste: tendência linear + média sazonal dos resíduos
       const mt = (m - 1) / 2, my = ys.reduce((p, c) => p + c) / m; let sty = 0, stt = 0; ys.forEach((y, t) => { sty += (t - mt) * (y - my); stt += (t - mt) ** 2; });
       const b = sty / stt, a = my - b * mt, S = Array(per).fill(0), C = Array(per).fill(0);

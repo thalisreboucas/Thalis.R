@@ -267,7 +267,7 @@
   const W = {
     hero(el) {
       const S = [
-        { k: tr('Olá, eu sou', 'Hi, I\'m'), t: 'Thalis<br><span class="ol">Rebouças</span>', e: 'Thalis', d: tr('Estatístico, cientista de dados e data hacker. Entendo um pouco de programação e dados.', 'Statistician, data scientist and data hacker. I know a thing or two about programming and data.'), shape: 'network', bg: 'full', pat: null, vw: 'Data hacker', type: { k: 'run', t: tr('Thalis Rebouças ✱ Estatístico ✱ Data hacker ✱ ', 'Thalis Rebouças ✱ Statistician ✱ Data hacker ✱ ') } },
+        { k: tr('Olá, eu sou', 'Hi, I\'m'), t: 'Thalis<br><span class="ol">Rebouças</span>', e: 'Thalis', d: tr('Formado em Estatística, cientista de dados e data hacker. Entendo um pouco de programação e dados.', 'Statistics graduate, data scientist and data hacker. I know a thing or two about programming and data.'), shape: 'network', bg: 'full', pat: null, vw: 'Data hacker', type: { k: 'run', t: tr('Thalis Rebouças ✱ Estatístico ✱ Data hacker ✱ ', 'Thalis Rebouças ✱ Statistician ✱ Data hacker ✱ ') } },
         { k: tr('Análise de dados', 'Data analysis'), t: tr('Estatística<br><span class="ol">aplicada</span>', 'Applied<br><span class="ol">statistics</span>'), e: tr('Dados', 'Data'), d: tr('Probabilidade, programação e análise de dados para entender o que está acontecendo e como os dados se comportam.', 'Probability, programming and data analysis to understand what is going on and how the data behaves.'), shape: 'gauss', bg: 'left', pat: 'dots', vw: tr('Probabilidade', 'Probability'), type: { k: 'stack', t: THR_EN ? ['ST', 'AT', 'S'] : ['ES', 'TA', 'T'], side: 'l' } },
         { k: 'Machine learning', t: tr('Ensinar<br><span class="ol">padrões</span>', 'Teaching<br><span class="ol">patterns</span>'), e: 'Neural', d: tr('Modelagem estatística para ensinar padrões ao computador, com R e Python, em projetos acadêmicos e para empresas.', 'Statistical modelling that teaches computers to find patterns, in R and Python, for academic projects and companies.'), shape: 'brain', bg: 'none', pat: 'fan', vw: tr('Redes neurais', 'Neural networks'), type: { k: 'vw' } },
         { k: tr('Machine learning · R e Python', 'Machine learning · R and Python'), t: tr('Modelos e<br><span class="ol">dashboards</span>', 'Models and<br><span class="ol">dashboards</span>'), e: tr('Modelos', 'Models'), vert: true, d: tr('Machine learning em projetos para empresas, dashboards dinâmicos e RPA para tarefas repetitivas.', 'Machine learning in business projects, dynamic dashboards and RPA for repetitive tasks.'), shape: 'lorenz', bg: 'left', pat: 'grid3d', vw: 'Dashboards', type: { k: 'stack', t: ['DA', 'SH', 'BI'], side: 'r' } }
@@ -493,6 +493,8 @@
   }
 
   function viewportRect() { const vp = $('.vpzone', grid) || $('.vpt', grid); return vp ? vp.getBoundingClientRect() : null; }
+  // celular: sem área 3D visível na tela (ela fica escondida em algumas telas), o canvas some em vez de aparecer solto atrás dos blocos
+  function syncGL() { const c = document.getElementById('gl'); if (!c) return; const r = viewportRect(); c.style.opacity = MOBILE() && (!r || !r.width) ? '0' : ''; }
 
   function setChrome(i) {
     const v = VIEWS[i];
@@ -515,12 +517,13 @@
       cur = i; setChrome(i);
       if (history.replaceState) history.replaceState(null, '', '#' + id);
       SCENE.morph(VIEWS[i].shape);
-      SCENE.focus(viewportRect(), first);
+      SCENE.focus(viewportRect(), first); syncGL();
       const tiles = $$('.tile', grid);
       gsap.fromTo(tiles, { clipPath: dir > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)' }, { clipPath: 'inset(0% 0 0% 0)', duration: D(0.8), ease: 'expo.out', stagger: D(0.06), clearProps: 'clipPath' });
       gsap.fromTo($$('.an', grid), { yPercent: 40 * dir, opacity: 0 }, { yPercent: 0, opacity: 1, duration: D(1), ease: 'expo.out', stagger: D(0.04), delay: D(0.1) });
       gsap.fromTo($$('.tile p, .tile .lb, .pill, .btn', grid), { opacity: 0 }, { opacity: 1, duration: D(0.6), stagger: D(0.01), delay: D(0.3), onComplete: () => (busy = false) });
       initWidgets();
+      document.dispatchEvent(new CustomEvent('thr:rendered'));
       if (MOBILE() && !first) { if (window.lenis) window.lenis.scrollTo(0, { immediate: true }); else window.scrollTo(0, 0); }
       if (RM) busy = false;
       setTimeout(() => (busy = false), 1600);
@@ -551,6 +554,32 @@
       .fromTo(b, { yPercent: 120, opacity: 0 }, { yPercent: -50, opacity: 1, duration: 0.8, ease: 'expo.out' })
       .to(b, { yPercent: -170, opacity: 0, duration: 0.6, ease: 'expo.in', delay: 2.6 })
       .fromTo(a, { yPercent: 120, opacity: 0, rotate: -90 }, { yPercent: -50, opacity: 1, rotate: 0, duration: 0.8, ease: 'expo.out' }); }
+
+  /* celular: o 3D acompanha a rolagem nativa */
+  window.addEventListener('scroll', () => { if (MOBILE() && !window.lenis) SCENE.focus(viewportRect(), true); }, { passive: true });
+  window.addEventListener('resize', () => syncGL());
+
+  /* celular: no fim da página, puxar para cima abre a próxima tela; no topo, puxar para baixo volta */
+  { let sy = null, atEnd = false, atTop = false, lockM = false;
+    const ends = () => { const h = document.documentElement; return [scrollY <= 4, scrollY + innerHeight >= h.scrollHeight - 40]; };
+    window.addEventListener('touchstart', e => { if (!MOBILE() || mOpen) return; sy = e.touches[0].clientY; [atTop, atEnd] = ends(); }, { passive: true });
+    window.addEventListener('touchend', e => {
+      if (!MOBILE() || sy === null || mOpen || busy || lockM) { sy = null; return; }
+      const dy = sy - e.changedTouches[0].clientY; sy = null;
+      const [t2, e2] = ends(); let n = -1;
+      if (dy > 90 && atEnd && e2) n = cur + 1; else if (dy < -110 && atTop && t2 && cur > 0) n = cur - 1;
+      if (n >= 0 && n < VIEWS.length) { lockM = true; go(VIEWS[n].id); setTimeout(() => (lockM = false), 1200); }
+    }, { passive: true });
+  }
+
+  /* celular: cartão "próxima tela" no fim de cada tela */
+  document.addEventListener('thr:rendered', () => {
+    if (!MOBILE()) return;
+    const n = VIEWS[(cur + 1) % VIEWS.length], last = cur === VIEWS.length - 1;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mnext'; b.dataset.go = n.id;
+    b.innerHTML = '<span class="lb">' + (last ? window.tr('Voltar ao início', 'Back to start') : window.tr('Próxima', 'Next') + ' · ' + String((cur + 2)).padStart(2, '0')) + '</span><b class="an">' + n.t + '</b><i aria-hidden="true">' + (last ? '↑' : '↓') + '</i><em class="lb">' + window.tr('ou puxe para cima', 'or pull up') + '</em>';
+    grid.appendChild(b);
+  });
 
   /* rolar para baixo/cima troca de tela (desktop) */
   { let acc = 0, lock = false;

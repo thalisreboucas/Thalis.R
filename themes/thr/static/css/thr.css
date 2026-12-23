@@ -638,7 +638,7 @@ body.m-close .cur{opacity:0!important}
 @media (max-width:900px){
   .tile.nb:has(.marble){display:none!important}
   [data-tld]{padding:26px 22px!important}
-  .grid:has(.shp.sn) .tile.vpt,.grid:has(.tile.red) .tile.vpt{display:none}
+  .grid:has(.shp.sn) .tile.vpt,.grid:has(.tile.red) .tile.vpt,.grid:has(.rg) .tile.vpt{display:none}
 }
 @media (max-width:900px){
   .tile.pp[data-w=keys]{min-height:130px}
@@ -650,28 +650,85 @@ body.m-close .cur{opacity:0!important}
   body{overflow:visible!important}
   html{overflow-y:auto;-webkit-overflow-scrolling:touch}
 }
-/* ===== celular: faixa branca com a etiqueta da seção e o ícone de seta, como no desktop ===== */
+/* ===== celular: painel branco no canto superior direito com a etiqueta da seção e, embaixo, a caixa branca com a seta, como no desktop ===== */
 @media (max-width:900px){
-  .top{flex-wrap:wrap;height:auto!important}
-  .top > .zpaper.hide-s{display:flex!important;order:20;width:100%;height:44px;flex:0 0 100%;justify-content:flex-start;gap:14px;padding:0 0 0 16px;border-top:1px solid var(--ln)}
-  .zpaper .zl1{width:36px}
-  .zpaper #ztag{padding:6px 14px;font-size:10px}
-  .zpaper .zdrop{display:block!important;position:static!important;margin-left:auto;width:auto;height:44px;transform:none!important;background:none;overflow:hidden}
-  .zpaper .zdrop svg{width:104px;height:68px;margin-right:-28px;display:block}
-  #menu{top:100px!important}
-  .hero{min-height:calc(100vh - 100px)!important}
+  .top{flex-wrap:nowrap;height:56px!important}
+  .top .lng{margin-left:auto}
+  .menu-btn{width:72px!important;gap:6px}
+  .menu-btn .lb{font-size:8.5px}
+  .top > .zpaper.hide-s{display:flex!important;flex:0 0 auto;width:auto;min-width:118px;height:56px;justify-content:flex-end;gap:10px;padding:0 12px 0 12px}
+  .zpaper .zl1{width:16px}
+  .zpaper #ztag{padding:6px 10px;font-size:9px;letter-spacing:.14em}
+  .zpaper .zdrop{display:block!important;position:absolute!important;right:0;top:56px;width:118px;height:76px;transform:none!important;background:var(--pp);overflow:hidden;border-left:1px solid var(--ln)}
+  .zpaper .zdrop svg{position:absolute;right:0;top:0;width:230px;height:150px;transform:scale(.5);transform-origin:top right}
+  #menu{top:56px!important}
+  .hero{min-height:calc(100vh - 56px)!important}
   .app{grid-template-rows:auto auto!important}
+  /* "Começar a explorar" no canto inferior direito, como no desktop */
+  .hero .hz-explore{left:auto!important;right:0!important;width:62%!important;height:58px!important;gap:14px}
+  .hero .hz-nav{bottom:76px}
+  /* MMXXVI embaixo do número, à esquerda, como no desktop */
+  .hero .pillb{left:22px!important;right:auto!important;top:118px!important}
 }
+@media (max-width:380px){.lng a{min-width:36px;padding:0 6px}.menu-btn{width:62px!important}}
 /* ===== celular: mantém alguns ícones e fórmulas da capa ===== */
 @media (max-width:900px){
   .hero .hb-dots{display:block!important}
   /* capa no celular: só o essencial do desktop (número, MMXXVI, 3D com anel, título, descrição, botões) */
   .hero .hz-ic,.hero .hx-tg,.hero .hx-x,.hero .hz-type,.hero .ic-ruler,.hero .hz-echo{display:none!important}
-  .hero .pillb{display:inline-flex!important;position:absolute;left:auto!important;right:22px!important;top:calc(5% + 18px)!important;z-index:3;padding:5px 14px;font-size:10.5px}
+  .hero .pillb{display:inline-flex!important;position:absolute;z-index:3;padding:5px 14px;font-size:10.5px}
   .hero .hb-dots{left:0!important;top:4%!important;width:100%!important;height:52%!important}
 }
 @media (max-width:900px){
   .app{align-content:start}
   .top{align-self:start;align-content:flex-start;align-items:stretch}
   .top > :not(.zpaper){height:56px}
+}
+/* celular: cartão "próxima tela" no fim de cada tela + sem puxar-para-atualizar */
+.mnext{display:none}
+@media (max-width:900px){
+  html{overscroll-behavior-y:none}
+  .mnext{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 16px;width:100%;margin:0;padding:26px 22px 30px;background:var(--ink);color:#080808;border:0;text-align:left;cursor:pointer;font:inherit}
+  .mnext .lb{grid-column:1/-1;color:#555;font-size:10px;letter-spacing:.2em}
+  .mnext b{font:400 clamp(44px,13vw,64px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+  .mnext i{font-style:normal;font-size:34px;line-height:1;width:54px;height:54px;border:1.5px solid #080808;border-radius:50%;display:grid;place-items:center;animation:mnb 1.6s ease-in-out infinite}
+  .mnext em{grid-column:1/-1;font-style:normal;color:#777;font-size:9.5px}
+  @keyframes mnb{50%{transform:translateY(5px)}}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.mnext i{animation:none}}
+@media (max-width:900px){
+  .rg b{font-size:clamp(22px,7.2vw,30px)!important;top:calc(50% - 16px)}
+  #gl{transition:opacity .4s}
+}
+@media (max-width:900px){.tile:has(h2.glitch[data-text="Skills"]),.tile:has(h2.glitch[data-text="Skills"]) *{min-height:0}.tile:has(h2.glitch[data-text="Skills"]){padding-top:26px!important;padding-bottom:18px!important;justify-content:flex-end}}
+@media (max-width:1600px) and (min-width:901px){.top .zc:not(.zc1){display:none}}
+.top .zc{flex-shrink:0}
+@media (max-width:900px){.grid:not(:has(> .hero)){padding-top:76px}}
+/* ===== celular/tablet: capa mais compacta, fundo limpo e painel branco maior ===== */
+@media (max-width:900px){
+  /* painel branco do topo mais largo; a caixa da seta fica embaixo dele, à direita */
+  .top > .zpaper.hide-s{flex:0 0 clamp(150px,40vw,320px)!important;width:clamp(150px,40vw,320px)!important;justify-content:flex-end;padding-right:14px}
+  .zpaper .zl1{width:clamp(16px,6vw,46px)}
+  .zpaper .zdrop{width:clamp(110px,24vw,180px)!important;height:clamp(76px,16vw,118px)!important}
+  .zpaper .zdrop svg{transform:scale(clamp(.5,0.0013*100vw,.78))}
+  /* fundo: sem o anel grande, sem o disco escuro e sem o texto circular; relevo e pontos bem discretos */
+  .hero .hz-circ,.hero .badge,.hero .spk,.hero .hz-cline,.hero .pv-cut{display:none!important}
+  .hero .hz-bg [data-topo]{opacity:.28!important}
+  .hero .hz-bg .pat{opacity:.45!important}
+  .hero .hb-dots{opacity:.5}
+  .hero .pv-big{font-size:clamp(70px,20vw,120px)!important;opacity:.35}
+  /* textos e botões menores */
+  .hero .hz-count{font-size:clamp(34px,9vw,52px)!important}
+  .hero .hz-count .mut{font-size:.42em}
+  .hero .pillb{font-size:9.5px!important;padding:4px 12px!important;top:clamp(92px,22vw,120px)!important}
+  .hero .hz-title{font-size:clamp(40px,10vw,62px)!important;line-height:.9}
+  .hero [data-h=kick]{font-size:10px!important}
+  .hero [data-h=desc]{font-size:13.5px!important;line-height:1.55;max-width:34ch}
+  .hero .hz-txt .btn{padding:12px 20px!important;font-size:10.5px!important}
+  .hero .hz-nav .rb{width:40px;height:40px}
+  .hero .hz-pause{width:40px;height:40px}
+  .hero .hz-explore{height:50px!important;font-size:10.5px!important;width:min(62%,300px)!important}
+  .hero .hz-nav{bottom:66px!important}
+  .hero .hz-txt{bottom:122px!important}
+  .vpzone{height:40%!important}
 }
