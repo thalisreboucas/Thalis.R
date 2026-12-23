@@ -713,8 +713,8 @@ body.m-close .cur{opacity:0!important}
   .zpaper .zdrop svg{transform:scale(clamp(.5,0.0013*100vw,.78))}
   /* fundo: sem o anel grande, sem o disco escuro e sem o texto circular; relevo e pontos bem discretos */
   .hero .hz-circ,.hero .badge,.hero .spk,.hero .hz-cline,.hero .pv-cut{display:none!important}
-  .hero .hz-bg [data-topo]{opacity:.28!important}
-  .hero .hz-bg .pat{opacity:.45!important}
+  .hero .hz-bg [data-topo]{opacity:.75!important}
+  .hero .hz-bg .pat{opacity:.3!important}
   .hero .hb-dots{opacity:.5}
   .hero .pv-big{font-size:clamp(70px,20vw,120px)!important;opacity:.35}
   /* textos e botões menores */
@@ -732,3 +732,85 @@ body.m-close .cur{opacity:0!important}
   .hero .hz-txt{bottom:122px!important}
   .vpzone{height:40%!important}
 }
+/* capa no computador: só o que chama atenção (número, MMXXVI, título, 3D com o anel, painel de mármore, controles); sai o excesso de detalhes */
+@media (min-width:901px){
+  .hero .hx-glb,.hero .hx-tg,.hero .hx-x,.hero .spk,.hero .hz-dots,.hero .hz-ic{display:none!important}
+}
+/* capa no computador: sem setas empilhadas e cantos; uma moldura só atrás do 3D */
+@media (min-width:901px){
+  .hero .hx-chv,.hero .hx-br,.hero .hx-frame[style*="dashed"]{display:none!important}
+}
+/* palavras passando: mesma fonte dos títulos (Anton), contorno fino e ritmo mais calmo */
+.hz-type.t-run>div{font:400 clamp(64px,11.5vh,128px)/1 Anton,Impact,sans-serif!important;letter-spacing:.04em!important}
+.hz-type.t-run .tr1{-webkit-text-stroke:1px rgba(242,242,240,.16)!important}
+.hz-type.t-run .tr2{color:transparent!important;-webkit-text-stroke:1px rgba(242,242,240,.08)!important}
+.hz-type.t-stack{font-family:Anton,Impact,sans-serif!important;letter-spacing:0!important}
+/* fórmulas: nítidas, em Space Mono, sem borrão nem spray */
+.hb-f span,.hb-f span.gf{font:400 13px/1.2 'Space Mono',monospace!important;font-style:normal!important;letter-spacing:.06em;color:#7a7a78!important;filter:none!important;text-shadow:none!important}
+.hero .hb-f span{opacity:.7!important}
+/* palavras de fundo quase invisíveis */
+.hz-type.t-run .tr1{-webkit-text-stroke:1px rgba(242,242,240,.05)!important}
+.hz-type.t-run .tr2{-webkit-text-stroke:1px rgba(242,242,240,.035)!important}
+.hz-type.t-stack,.hero .hz-type.t-stack{color:rgba(242,242,240,.03)!important;opacity:1!important}
+.hero .hz-vw{color:rgba(242,242,240,.02)!important}
+.hero .hz-vw .ol{-webkit-text-stroke:1px rgba(242,242,240,.06)!important}
+.hz-echo .ol{-webkit-text-stroke:1px rgba(242,242,240,.05)!important}.hz-echo .sd{color:rgba(242,242,240,.025)!important}
+/* painel da capa: mármore no slide 1, fogo em caracteres nos outros */
+.hx-panel .marble{transition:opacity .6s}
+.hx-panel canvas.fire{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.hx-panel.is-fire .marble{opacity:0}
+.hx-panel.is-fire canvas.fire{opacity:1}
+/* fórmulas do fundo: cinza bem escuro, quase se confundindo com o fundo */
+.hb-f span,.hb-f span.gf,.hero .hb-f span{color:#2b2b2b!important;opacity:1!important}
+/* moldura atrás do 3D: menor e com 90% de transparência */
+@media (min-width:901px){.hero .hx-frame:not([style*="dashed"]){left:61%!important;top:24%!important;width:19%!important;height:40%!important;opacity:.1!important}}
+/* número vazado grande do slide: contorno mais nítido */
+.pv-big{-webkit-text-stroke:1.25px rgba(242,242,240,.55)!important;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;backface-visibility:hidden}
+@media (max-width:900px){.hero .pv-big{opacity:.55!important}}
+/* painel em todos os slides (inclusive o 4) e moldura do painel 50% mais transparente */
+.hero.vmode .hx-panel{opacity:1!important}
+.hx-panel{border-color:rgba(242,242,240,.35)!important}
+/* número grande do slide: menor, preenchido (fica nítido em qualquer tela) e bem transparente */
+.pv-big{font-family:'Barlow Condensed',Anton,sans-serif!important;font-weight:500!important;font-size:clamp(110px,21vh,200px)!important;line-height:.8!important;letter-spacing:-.02em;color:rgba(242,242,240,.07)!important;-webkit-text-stroke:0!important;bottom:-1%!important}
+@media (max-width:900px){.hero .pv-big{font-size:clamp(70px,20vw,110px)!important;opacity:1!important;color:rgba(242,242,240,.06)!important}}
+/* caixa de baixo da capa: um cartão por slide (cards.js) */
+.hero .hx-wave{left:53%!important;top:68%!important;width:18%!important;height:16%!important;container-type:size;overflow:hidden}
+.hero.vmode .hx-wave{opacity:1!important}
+.hx-wave canvas[data-wave]{display:none}
+.hx-wave .cd{position:absolute;inset:0;transition:opacity .5s;color:#f2f2f0}
+.cd canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.k-0 .cd-l,.k-0 .cd-r{position:absolute;font:400 max(8px,3.1cqh)/1 'Space Mono',monospace;color:rgba(242,242,240,.45);letter-spacing:.04em}
+.k-0 .cd-l{left:4%;top:7%;text-transform:uppercase}.k-0 .cd-r{right:4%;bottom:7%}
+/* 02 erosion */
+.k-1 .cd{padding:6cqh 5cqw 5cqh;display:flex;flex-direction:column;gap:3.5cqh}
+.ce-top{display:flex;align-items:flex-start;position:relative}
+.ce-t{font:600 21cqh/.9 Montserrat,sans-serif;letter-spacing:-.045em;background:linear-gradient(180deg,#fff 20%,#a9a9a6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 2.5px rgba(255,255,255,.55)) blur(.25px)}
+.ce-top sup{font:400 7cqh/1 Montserrat,sans-serif;color:#cfcfcc;margin:1.5cqh 0 0 1cqw;filter:drop-shadow(0 0 2px rgba(255,255,255,.4))}
+.ce-head{position:absolute;right:0;top:-1cqh;height:27cqh;fill:none;stroke:#cfcfcc;stroke-width:2.6;stroke-linejoin:round;filter:drop-shadow(0 0 2px rgba(255,255,255,.35))}
+.ce-p{margin:0;width:72%;font:500 max(6px,3.15cqh)/1.25 Montserrat,sans-serif;color:#e8e8e5;letter-spacing:-.01em}
+.ce-img{flex:1;position:relative;border:1px solid rgba(242,242,240,.85);min-height:0}
+/* 03 blessing */
+.k-2 .cd{--R:26cqw}
+.cb-sc{position:absolute;inset:0;perspective:90cqw;display:grid;place-items:center}
+.cb-rg{position:relative;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-14deg) rotateZ(-24deg)}
+.cb-rg span{position:absolute;left:0;top:0;margin:-12cqh 0 0 -5.5cqw;width:11cqw;text-align:center;font:900 24cqh/1 Montserrat,sans-serif;color:#f2f2f0;backface-visibility:visible}
+.cb-8{position:absolute;width:15cqw;fill:none;stroke:#f2f2f0;stroke-width:3.2}
+.cb-8.a{left:6%;top:10%;transform:rotate(-24deg)}.cb-8.b{right:6%;bottom:20%;width:10cqw;transform:rotate(156deg)}
+.cb-d,.cb-d2{position:absolute;font:400 max(7px,3.6cqh)/1.15 Montserrat,sans-serif;color:rgba(242,242,240,.75);letter-spacing:.02em}
+.cb-d{right:5%;top:9%;text-align:right}.cb-d2{left:5%;bottom:21%;transform:rotate(-24deg);transform-origin:left bottom}
+.cb-ft{position:absolute;left:0;right:0;bottom:4%;text-align:center;font:900 10cqh/1 Montserrat,sans-serif;letter-spacing:.06em;white-space:nowrap}
+.cb-ft .ol{color:transparent;-webkit-text-stroke:1px #f2f2f0}.cb-ft b{font-weight:900}
+/* 04 everything: três blocos do mesmo tamanho */
+.k-3 .cd{padding:5cqh 4.5cqw;display:flex;flex-direction:column}
+.cp-hd{display:flex;justify-content:space-between;font:900 max(6px,3.4cqh)/1 Montserrat,sans-serif;letter-spacing:.08em;color:#cfcfcc}
+.cp-t{display:block;width:100%;height:18cqh;margin:1.6cqh 0 3cqh}
+.cp-t text{font:900 34px Montserrat,sans-serif;fill:#f2f2f0}
+.cp-bd{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;min-height:0}
+.cp-b{position:relative;border:1px solid rgba(242,242,240,.9);overflow:hidden;min-height:0}
+.cp-b svg,.cp-b canvas{position:absolute;inset:0;width:100%;height:100%}
+.cp-vt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5cqh}
+.cp-vt b{writing-mode:vertical-rl;transform:rotate(180deg);font:900 6cqh/1 Montserrat,sans-serif;letter-spacing:.04em;white-space:nowrap}
+.cp-vt svg{position:static;width:34%;height:auto;fill:none;stroke:#f2f2f0;stroke-width:1.6}
+
+/* moldura atrás do 3D: maior e 20% transparente */
+@media (min-width:901px){.hero .hx-frame:not([style*="dashed"]){left:56%!important;top:15%!important;width:28%!important;height:56%!important;opacity:.8!important}}

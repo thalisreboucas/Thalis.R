@@ -11,19 +11,26 @@
       const l = (a, b, t) => a + (b - a) * t;
       return l(l(l(h(X, Y, Z), h(X + 1, Y, Z), u), l(h(X, Y + 1, Z), h(X + 1, Y + 1, Z), u), v), l(l(h(X, Y, Z + 1), h(X + 1, Y, Z + 1), u), l(h(X, Y + 1, Z + 1), h(X + 1, Y + 1, Z + 1), u), v), w); }; })();
   function topo(cv, opt = {}) {
-    const ctx = cv.getContext('2d'), cell = opt.cell || 14, levels = opt.levels || 14; let alive = true, t = Math.random() * 10, last = 0;
+    // curvas de nível nítidas (resolução de tela), muitas linhas finas, uma a cada 5 mais forte e uma linha de destaque em brasa
+    if (!cv) return () => {};
+    const ctx = cv.getContext('2d'), cell = opt.cell || 10, levels = opt.levels || 24, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const acc = opt.accent || null, accL = Math.round(levels * 0.62);
+    let alive = true, t = Math.random() * 10, last = 0;
     const draw = now => {
       if (!alive) return;
-      if (now - last > 70 || !last) {
+      if (now - last > (opt.every || 110) || !last) {
         last = now;
         const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) { requestAnimationFrame(draw); return; }
-        if (cv.width !== w) { cv.width = w; cv.height = h; }
-        const nx = Math.ceil(w / cell) + 1, ny = Math.ceil(h / cell) + 1, F = new Float32Array(nx * ny), sc = opt.scale || 0.012;
-        for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = i * cell * sc, y = j * cell * sc; F[j * nx + i] = NZ(x, y, t) * 0.65 + NZ(x * 2.1, y * 2.1, t * 1.3) * 0.35; }
-        ctx.clearRect(0, 0, w, h);
+        if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const nx = Math.ceil(w / cell) + 1, ny = Math.ceil(h / cell) + 1, F = new Float32Array(nx * ny), sc = opt.scale || 0.0075;
+        for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = i * cell * sc, y = j * cell * sc; F[j * nx + i] = NZ(x, y, t) * 0.6 + NZ(x * 2.03, y * 2.03, t * 1.2) * 0.28 + NZ(x * 4.1, y * 4.1, t) * 0.12; }
+        ctx.clearRect(0, 0, w, h); ctx.lineJoin = ctx.lineCap = 'round';
         for (let L = 1; L < levels; L++) {
-          const th = L / levels; ctx.beginPath();
-          ctx.strokeStyle = L % 4 === 0 ? (opt.hi || 'rgba(242,242,240,.28)') : (opt.lo || 'rgba(242,242,240,.11)'); ctx.lineWidth = L % 4 === 0 ? 1.2 : 0.8;
+          const th = 0.18 + 0.64 * L / levels; ctx.beginPath();
+          const strong = L % 5 === 0, isAcc = acc && L === accL;
+          ctx.strokeStyle = isAcc ? acc : strong ? (opt.hi || 'rgba(242,242,240,.32)') : (opt.lo || 'rgba(242,242,240,.12)');
+          ctx.lineWidth = isAcc ? 1.3 : strong ? 1.2 : 0.7;
           for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
             const a = F[j * nx + i], b = F[j * nx + i + 1], c = F[(j + 1) * nx + i + 1], d = F[(j + 1) * nx + i];
             const k = (a > th ? 8 : 0) | (b > th ? 4 : 0) | (c > th ? 2 : 0) | (d > th ? 1 : 0);
@@ -35,7 +42,7 @@
           }
           ctx.stroke();
         }
-        t += RM ? 0 : (opt.speed || 0.012);
+        t += RM ? 0 : (opt.speed || 0.0045);
       }
       if (!RM) requestAnimationFrame(draw);
     };
@@ -105,7 +112,7 @@
   $$('#toTop,[data-top]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); toTop(); }));
 
   /* relevo */
-  $$('[data-topo]').forEach(cv => topo(cv, { lo: 'rgba(242,242,240,.07)', hi: 'rgba(242,242,240,.2)' }));
+  $$('[data-topo]').forEach(cv => topo(cv, { lo: 'rgba(242,242,240,.1)', hi: 'rgba(242,242,240,.26)', scale: 0.0055 }));
 
   /* entrada do título */
   gsap.from('.ph-in > *', { y: 40, opacity: 0, duration: D(0.9), stagger: D(0.08), ease: 'expo.out', delay: 0.1 });

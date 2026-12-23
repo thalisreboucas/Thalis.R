@@ -87,19 +87,26 @@
       const l = (a, b, t) => a + (b - a) * t;
       return l(l(l(h(X, Y, Z), h(X + 1, Y, Z), u), l(h(X, Y + 1, Z), h(X + 1, Y + 1, Z), u), v), l(l(h(X, Y, Z + 1), h(X + 1, Y, Z + 1), u), l(h(X, Y + 1, Z + 1), h(X + 1, Y + 1, Z + 1), u), v), w); }; })();
   function topo(cv, opt = {}) {
-    const ctx = cv.getContext('2d'), cell = opt.cell || 14, levels = opt.levels || 14; let alive = true, t = Math.random() * 10, last = 0;
+    // curvas de nível nítidas (resolução de tela), muitas linhas finas, uma a cada 5 mais forte e uma linha de destaque em brasa
+    if (!cv) return () => {};
+    const ctx = cv.getContext('2d'), cell = opt.cell || 10, levels = opt.levels || 24, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const acc = opt.accent || null, accL = Math.round(levels * 0.62);
+    let alive = true, t = Math.random() * 10, last = 0;
     const draw = now => {
       if (!alive) return;
-      if (now - last > 70 || !last) {
+      if (now - last > (opt.every || 110) || !last) {
         last = now;
         const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) { requestAnimationFrame(draw); return; }
-        if (cv.width !== w) { cv.width = w; cv.height = h; }
-        const nx = Math.ceil(w / cell) + 1, ny = Math.ceil(h / cell) + 1, F = new Float32Array(nx * ny), sc = opt.scale || 0.012;
-        for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = i * cell * sc, y = j * cell * sc; F[j * nx + i] = NZ(x, y, t) * 0.65 + NZ(x * 2.1, y * 2.1, t * 1.3) * 0.35; }
-        ctx.clearRect(0, 0, w, h);
+        if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const nx = Math.ceil(w / cell) + 1, ny = Math.ceil(h / cell) + 1, F = new Float32Array(nx * ny), sc = opt.scale || 0.0075;
+        for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = i * cell * sc, y = j * cell * sc; F[j * nx + i] = NZ(x, y, t) * 0.6 + NZ(x * 2.03, y * 2.03, t * 1.2) * 0.28 + NZ(x * 4.1, y * 4.1, t) * 0.12; }
+        ctx.clearRect(0, 0, w, h); ctx.lineJoin = ctx.lineCap = 'round';
         for (let L = 1; L < levels; L++) {
-          const th = L / levels; ctx.beginPath();
-          ctx.strokeStyle = L % 4 === 0 ? (opt.hi || 'rgba(242,242,240,.28)') : (opt.lo || 'rgba(242,242,240,.11)'); ctx.lineWidth = L % 4 === 0 ? 1.2 : 0.8;
+          const th = 0.18 + 0.64 * L / levels; ctx.beginPath();
+          const strong = L % 5 === 0, isAcc = acc && L === accL;
+          ctx.strokeStyle = isAcc ? acc : strong ? (opt.hi || 'rgba(242,242,240,.32)') : (opt.lo || 'rgba(242,242,240,.12)');
+          ctx.lineWidth = isAcc ? 1.3 : strong ? 1.2 : 0.7;
           for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
             const a = F[j * nx + i], b = F[j * nx + i + 1], c = F[(j + 1) * nx + i + 1], d = F[(j + 1) * nx + i];
             const k = (a > th ? 8 : 0) | (b > th ? 4 : 0) | (c > th ? 2 : 0) | (d > th ? 1 : 0);
@@ -111,7 +118,7 @@
           }
           ctx.stroke();
         }
-        t += RM ? 0 : (opt.speed || 0.012);
+        t += RM ? 0 : (opt.speed || 0.0045);
       }
       if (!RM) requestAnimationFrame(draw);
     };
@@ -267,7 +274,7 @@
   const W = {
     hero(el) {
       const S = [
-        { k: tr('Olá, eu sou', 'Hi, I\'m'), t: 'Thalis<br><span class="ol">Rebouças</span>', e: 'Thalis', d: tr('Formado em Estatística, cientista de dados e data hacker. Entendo um pouco de programação e dados.', 'Statistics graduate, data scientist and data hacker. I know a thing or two about programming and data.'), shape: 'network', bg: 'full', pat: null, vw: 'Data hacker', type: { k: 'run', t: tr('Thalis Rebouças ✱ Estatístico ✱ Data hacker ✱ ', 'Thalis Rebouças ✱ Statistician ✱ Data hacker ✱ ') } },
+        { k: tr('Olá, eu sou', 'Hi, I\'m'), t: 'Thalis<br><span class="ol">Rebouças</span>', e: 'Thalis', d: tr('Formado em Estatística, cientista de dados e data hacker. Entendo um pouco de programação e dados.', 'Statistics graduate, data scientist and data hacker. I know a thing or two about programming and data.'), shape: 'network', bg: 'full', pat: null, vw: 'Data hacker', type: { k: 'none' } },
         { k: tr('Análise de dados', 'Data analysis'), t: tr('Estatística<br><span class="ol">aplicada</span>', 'Applied<br><span class="ol">statistics</span>'), e: tr('Dados', 'Data'), d: tr('Probabilidade, programação e análise de dados para entender o que está acontecendo e como os dados se comportam.', 'Probability, programming and data analysis to understand what is going on and how the data behaves.'), shape: 'gauss', bg: 'left', pat: 'dots', vw: tr('Probabilidade', 'Probability'), type: { k: 'stack', t: THR_EN ? ['ST', 'AT', 'S'] : ['ES', 'TA', 'T'], side: 'l' } },
         { k: 'Machine learning', t: tr('Ensinar<br><span class="ol">padrões</span>', 'Teaching<br><span class="ol">patterns</span>'), e: 'Neural', d: tr('Modelagem estatística para ensinar padrões ao computador, com R e Python, em projetos acadêmicos e para empresas.', 'Statistical modelling that teaches computers to find patterns, in R and Python, for academic projects and companies.'), shape: 'brain', bg: 'none', pat: 'fan', vw: tr('Redes neurais', 'Neural networks'), type: { k: 'vw' } },
         { k: tr('Machine learning · R e Python', 'Machine learning · R and Python'), t: tr('Modelos e<br><span class="ol">dashboards</span>', 'Models and<br><span class="ol">dashboards</span>'), e: tr('Modelos', 'Models'), vert: true, d: tr('Machine learning em projetos para empresas, dashboards dinâmicos e RPA para tarefas repetitivas.', 'Machine learning in business projects, dynamic dashboards and RPA for repetitive tasks.'), shape: 'lorenz', bg: 'left', pat: 'grid3d', vw: 'Dashboards', type: { k: 'stack', t: ['DA', 'SH', 'BI'], side: 'r' } }
@@ -349,14 +356,14 @@
       setTimeout(() => placeVW(true), 60);
       const c6 = plexus(el.querySelector('[data-plexus]'));
       const gid = setInterval(() => { if (S[i].glitch || Math.random() < 0.35) glitch(S[i].glitch ? 10 : 5); }, 3200);
-      const c1 = floaters(el.querySelector('.hb-f'), 5, 46), c2 = parallax(el.querySelector('.hz-bg')), c3 = topo(el.querySelector('[data-topo]'), { lo: 'rgba(242,242,240,.1)', hi: 'rgba(242,242,240,.26)' }), c4 = wave(el.querySelector('[data-wave]')), c5 = topo(el.querySelector('[data-topo2]'), { cell: 16, levels: 16, lo: 'rgba(242,242,240,.18)', hi: 'rgba(242,242,240,.45)', scale: 0.009, speed: 0.016 });
+      const c1 = floaters(el.querySelector('.hb-f'), 5, 46), c2 = parallax(el.querySelector('.hz-bg')), c3 = topo(el.querySelector('[data-topo]'), { lo: 'rgba(242,242,240,.1)', hi: 'rgba(242,242,240,.3)' }), c4 = wave(el.querySelector('[data-wave]')), c5 = topo(el.querySelector('[data-topo2]'), { cell: 16, levels: 16, accent: null, lo: 'rgba(242,242,240,.18)', hi: 'rgba(242,242,240,.45)', scale: 0.009, speed: 0.016 });
       return () => { clearInterval(id); clearInterval(gid); if (tw) tw.kill(); if (tring) gsap.set(tring, { strokeDashoffset: TL }); pat.stop(); c1(); c2(); c3(); c4(); c5(); c6(); };
     },
     bgfx(el) {
       const w = el.dataset.words.repeat(3);
       el.innerHTML = `<div class="hz-bg" aria-hidden="true">${el.dataset.pat ? '<canvas class="pat" data-pat></canvas>' : ''}<canvas class="topo" data-topo></canvas><div class="pw" data-depth="8"><canvas class="topo tilt" data-topo2></canvas></div><div class="pw" data-depth="12"><div class="hb-marq hb-m1"><span>${w}</span><span>${w}</span></div></div><div class="pw" data-depth="18"><div class="hb-marq hb-m2"><span>${w}</span><span>${w}</span></div></div><div class="hb-dots" data-depth="8"></div><div class="pw" data-depth="24" style="left:auto;right:6%;top:10%;width:170px;height:170px">${GLYPHS[(Math.random() * 3) | 0]}</div><div class="pw" data-depth="14" style="left:40%;top:60%;width:130px;height:130px">${GLYPHS[(Math.random() * 3) | 0]}</div><div class="hb-f" data-depth="12"></div><div class="hb-scan"></div></div>`;
       el.querySelectorAll('.pw .hb-g').forEach(g => (g.style.cssText = 'position:absolute;inset:0;width:100%'));
-      const c1 = floaters(el.querySelector('.hb-f'), 6), c2 = parallax(el), c3 = topo(el.querySelector('[data-topo]'), { lo: 'rgba(242,242,240,.06)', hi: 'rgba(242,242,240,.16)', levels: 12 }), c4 = topo(el.querySelector('[data-topo2]'), { cell: 16, levels: 16, lo: 'rgba(242,242,240,.16)', hi: 'rgba(242,242,240,.42)', scale: 0.009, speed: 0.016 });
+      const c1 = floaters(el.querySelector('.hb-f'), 6), c2 = parallax(el), c3 = topo(el.querySelector('[data-topo]'), { lo: 'rgba(242,242,240,.06)', hi: 'rgba(242,242,240,.16)', levels: 12 }), c4 = topo(el.querySelector('[data-topo2]'), { cell: 16, levels: 16, accent: null, lo: 'rgba(242,242,240,.16)', hi: 'rgba(242,242,240,.42)', scale: 0.009, speed: 0.016 });
       const pt = el.dataset.pat ? pattern(el.querySelector('[data-pat]')) : null; if (pt) pt.set(el.dataset.pat);
       return () => { c1(); c2(); c3(); c4(); if (pt) pt.stop(); };
     },
